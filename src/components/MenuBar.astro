@@ -1,0 +1,211 @@
+---
+import { NAV, SITE } from '../config';
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+
+interface Props {
+  progress?: boolean;
+}
+const { progress = false } = Astro.props;
+const path = Astro.url.pathname;
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+
+<header class="menubar" data-menubar>
+  <nav class="menubar__left" aria-label="Hauptnavigation">
+    <a href="/" class="menubar__brand" aria-label={`${SITE.title} – Startseite`}>
+      <Logo size={18} />
+      <span>{SITE.title}</span>
+    </a>
+    <ul class="menubar__menu">
+      {
+        NAV.filter((n) => n.href !== '/').map((item) => (
+          <li>
+            <a href={item.href} class="menubar__item" aria-current={isActive(item.href) ? 'page' : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+
+  <div class="menubar__right">
+    <button type="button" class="menubar__icon" data-spotlight-open aria-label="Suche öffnen (Cmd/Ctrl + K)" title="Suche (⌘K)">
+      <Icon name="search" size={15} stroke={2} />
+    </button>
+    <button type="button" class="menubar__icon" data-theme-toggle aria-label="Darstellung wechseln">
+      <span class="theme-icon theme-icon--auto"><Icon name="auto" size={15} stroke={2} /></span>
+      <span class="theme-icon theme-icon--light"><Icon name="sun" size={15} stroke={2} /></span>
+      <span class="theme-icon theme-icon--dark"><Icon name="moon" size={15} stroke={2} /></span>
+    </button>
+    <time class="menubar__clock" data-clock aria-hidden="true"></time>
+  </div>
+
+  {progress && <div class="menubar__progress" data-progress aria-hidden="true" />}
+</header>
+
+<style>
+  .menubar {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 100;
+    height: var(--menubar-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10px;
+    background: var(--menubar-bg);
+    -webkit-backdrop-filter: var(--blur);
+    backdrop-filter: var(--blur);
+    box-shadow: 0 0.5px 0 var(--separator);
+    font-size: 13px;
+    view-transition-name: menubar;
+  }
+
+  .menubar__left,
+  .menubar__right {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    height: 100%;
+  }
+
+  .menubar__brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 24px;
+    padding: 0 9px 0 6px;
+    border-radius: 6px;
+    color: var(--text);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+  }
+
+  .menubar__menu {
+    display: flex;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .menubar__item {
+    display: flex;
+    align-items: center;
+    height: 24px;
+    padding: 0 10px;
+    border-radius: 6px;
+    color: var(--text);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .menubar__brand:hover,
+  .menubar__item:hover,
+  .menubar__icon:hover {
+    background: var(--hover);
+    text-decoration: none;
+  }
+
+  .menubar__item[aria-current='page'] {
+    background: var(--hover);
+    box-shadow: inset 0 0 0 0.5px var(--separator);
+  }
+
+  .menubar__icon {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  .menubar__clock {
+    padding: 0 8px 0 6px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .theme-icon {
+    display: none;
+  }
+
+  :global(:root:not([data-theme-pref])) .theme-icon--auto,
+  :global(:root[data-theme-pref='auto']) .theme-icon--auto,
+  :global(:root[data-theme-pref='light']) .theme-icon--light,
+  :global(:root[data-theme-pref='dark']) .theme-icon--dark {
+    display: grid;
+  }
+
+  .menubar__progress {
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    height: 2px;
+    width: 100%;
+    transform-origin: left;
+    transform: scaleX(var(--p, 0));
+    background: linear-gradient(90deg, var(--purple), var(--accent), #40c8e0);
+  }
+
+  @media (max-width: 767px) {
+    .menubar {
+      padding-top: env(safe-area-inset-top);
+    }
+
+    .menubar__menu,
+    .menubar__clock {
+      display: none;
+    }
+
+    .menubar__brand {
+      font-size: 16px;
+    }
+
+    .menubar__icon {
+      width: 40px;
+      height: 34px;
+    }
+  }
+</style>
+
+<script>
+  import { initTheme } from '../scripts/theme';
+
+  initTheme();
+
+  // Uhr im macOS-Stil: "Mi. 25. Nov. 19:30"
+  const clock = document.querySelector<HTMLTimeElement>('[data-clock]');
+  if (clock) {
+    const day = new Intl.DateTimeFormat('de-CH', { weekday: 'short', day: 'numeric', month: 'short' });
+    const time = new Intl.DateTimeFormat('de-CH', { hour: '2-digit', minute: '2-digit' });
+    const tick = () => {
+      const now = new Date();
+      clock.textContent = `${day.format(now)}  ${time.format(now)}`;
+      clock.dateTime = now.toISOString();
+    };
+    tick();
+    setInterval(tick, 15_000);
+  }
+
+  // Lesefortschritt (nur auf Beitragsseiten)
+  const bar = document.querySelector<HTMLElement>('[data-progress]');
+  if (bar) {
+    const update = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.setProperty('--p', String(max > 0 ? Math.min(1, window.scrollY / max) : 0));
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+  }
+</script>

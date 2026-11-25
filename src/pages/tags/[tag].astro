@@ -1,0 +1,48 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Window from '../../components/Window.astro';
+import BlogSidebar from '../../components/BlogSidebar.astro';
+import PostGrid from '../../components/PostGrid.astro';
+import { collectTags, getPosts, tagSlug, type Post } from '../../lib/posts';
+
+export const getStaticPaths = (async () => {
+  const posts = await getPosts();
+  return [...collectTags(posts).entries()].map(([slug, { label }]) => ({
+    params: { tag: slug },
+    props: { label, posts: posts.filter((p) => p.data.tags.some((t) => tagSlug(t) === slug)), all: posts },
+  }));
+}) satisfies GetStaticPaths;
+
+const { label, posts, all } = Astro.props as { label: string; posts: Post[]; all: Post[] };
+const { tag } = Astro.params;
+---
+
+<BaseLayout title={`#${label}`} description={`Beiträge mit dem Tag ${label}.`}>
+  <Window title={`#${label}`} subtitle={`${posts.length} Beiträge`} width="wide" main>
+    <BlogSidebar slot="sidebar" posts={all} active={`tag:${tag}`} />
+    <header class="list-head">
+      <h1>#{label}</h1>
+      <p class="muted">Alle Beiträge mit diesem Tag.</p>
+    </header>
+    <PostGrid posts={posts} />
+  </Window>
+</BaseLayout>
+
+<style>
+  .list-head {
+    margin-bottom: 22px;
+  }
+
+  .list-head h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 30px;
+    font-weight: 750;
+    letter-spacing: -0.025em;
+  }
+
+  .list-head p {
+    margin: 4px 0 0;
+  }
+</style>

@@ -1,0 +1,287 @@
+---
+/**
+ * macOS-Fenster mit funktionierenden Ampel-Buttons:
+ * rot = zurück, gelb = minimieren, grün = Vollbreite.
+ */
+interface Props {
+  title?: string;
+  subtitle?: string;
+  width?: 'narrow' | 'normal' | 'wide';
+  class?: string;
+  /** Haupt-Fenster der Seite bekommt einen View-Transition-Namen */
+  main?: boolean;
+  id?: string;
+}
+
+const { title, subtitle, width = 'normal', class: className, main = false, id } = Astro.props;
+const hasSidebar = Astro.slots.has('sidebar');
+const hasToolbar = Astro.slots.has('toolbar');
+---
+
+<section
+  id={id}
+  class:list={['window', `window--${width}`, { 'window--sidebar': hasSidebar, 'window--main': main }, className]}
+  data-window
+>
+  <div class="window__titlebar">
+    <div class="traffic" role="group" aria-label="Fenstersteuerung">
+      <button type="button" class="traffic__btn traffic__btn--close" data-action="close" aria-label="Schliessen (zurück)">
+        <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 3.5l5 5M8.5 3.5l-5 5"></path></svg>
+      </button>
+      <button type="button" class="traffic__btn traffic__btn--min" data-action="minimize" aria-label="Minimieren" aria-expanded="true">
+        <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6h7"></path></svg>
+      </button>
+      <button type="button" class="traffic__btn traffic__btn--max" data-action="zoom" aria-label="Fensterbreite umschalten" aria-pressed="false">
+        <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.2 7.6V3.2h4.4zM8.8 4.4v4.4H4.4z" fill="currentColor" stroke="none"></path></svg>
+      </button>
+    </div>
+    {
+      title && (
+        <div class="window__title">
+          <span class="window__title-text">{title}</span>
+          {subtitle && <span class="window__subtitle">{subtitle}</span>}
+        </div>
+      )
+    }
+    <div class="window__toolbar">{hasToolbar && <slot name="toolbar" />}</div>
+  </div>
+
+  <div class="window__body" data-window-body>
+    {
+      hasSidebar && (
+        <aside class="window__sidebar">
+          <slot name="sidebar" />
+        </aside>
+      )
+    }
+    <div class="window__content">
+      <slot />
+    </div>
+  </div>
+</section>
+
+<style>
+  .window {
+    width: 100%;
+    max-width: var(--w);
+    border-radius: var(--radius-window);
+    background: var(--window-bg);
+    -webkit-backdrop-filter: saturate(180%) blur(40px);
+    backdrop-filter: saturate(180%) blur(40px);
+    box-shadow: var(--shadow-window);
+    overflow: clip;
+    transition: max-width 0.45s var(--ease-out);
+    animation: window-open 0.45s var(--ease-out) both;
+  }
+
+  .window--main {
+    view-transition-name: main-window;
+  }
+
+  @keyframes window-open {
+    from {
+      opacity: 0;
+      transform: translateY(14px) scale(0.985);
+    }
+  }
+
+  .window--narrow {
+    --w: 720px;
+  }
+  .window--normal {
+    --w: 980px;
+  }
+  .window--wide {
+    --w: 1180px;
+  }
+
+  .window[data-zoomed] {
+    --w: 1440px;
+  }
+
+  .window__titlebar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 52px;
+    padding: 0 16px 0 18px;
+    border-bottom: 1px solid var(--separator);
+    background: var(--titlebar-bg);
+  }
+
+  .traffic {
+    display: flex;
+    gap: 8px;
+    flex: none;
+  }
+
+  .traffic__btn {
+    display: grid;
+    place-items: center;
+    width: 13px;
+    height: 13px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.2);
+  }
+
+  .traffic__btn svg {
+    width: 9px;
+    height: 9px;
+    stroke: rgb(0 0 0 / 0.55);
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    color: rgb(0 0 0 / 0.55);
+    opacity: 0;
+    transition: opacity 0.1s;
+  }
+
+  .traffic:hover svg,
+  .traffic__btn:focus-visible svg {
+    opacity: 1;
+  }
+
+  .traffic__btn--close {
+    background: #ff5f57;
+  }
+  .traffic__btn--min {
+    background: #febc2e;
+  }
+  .traffic__btn--max {
+    background: #28c840;
+  }
+
+  .traffic__btn:active {
+    filter: brightness(0.8);
+  }
+
+  .window__title {
+    position: absolute;
+    left: 50%;
+    translate: -50% 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: calc(100% - 260px);
+    line-height: 1.2;
+    pointer-events: none;
+  }
+
+  .window__title-text {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .window__subtitle {
+    font-size: 11px;
+    color: var(--text-3);
+  }
+
+  .window__toolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+  }
+
+  .window__body {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition: grid-template-rows 0.35s var(--ease-out);
+  }
+
+  .window--sidebar .window__body {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+
+  .window__sidebar {
+    padding: 16px 10px;
+    border-right: 1px solid var(--separator);
+    background: var(--sidebar-bg);
+    min-height: 0;
+  }
+
+  .window__content {
+    min-width: 0;
+    min-height: 0;
+    padding: clamp(20px, 4vw, 40px);
+  }
+
+  .window[data-minimized] .window__body {
+    grid-template-rows: 0fr;
+  }
+
+  .window[data-minimized] .window__body > * {
+    overflow: hidden;
+    padding-block: 0;
+  }
+
+  .window[data-minimized] .window__titlebar {
+    border-bottom-color: transparent;
+  }
+
+  @media (max-width: 860px) {
+    .window--sidebar .window__body {
+      grid-template-columns: 1fr;
+    }
+
+    .window__sidebar {
+      border-right: 0;
+      border-bottom: 1px solid var(--separator);
+      padding: 10px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .window {
+      border-radius: 14px;
+    }
+
+    .window__titlebar {
+      min-height: 44px;
+      padding-inline: 14px;
+    }
+
+    .window__title {
+      position: static;
+      translate: none;
+      flex: 1;
+      min-width: 0;
+      max-width: none;
+      padding-right: 52px;
+    }
+
+    .window__toolbar {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-window]').forEach((win) => {
+    win.querySelectorAll<HTMLButtonElement>('.traffic__btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const action = btn.dataset.action;
+        if (action === 'close') {
+          const sameOrigin = document.referrer && new URL(document.referrer).origin === location.origin;
+          if (sameOrigin && history.length > 1) history.back();
+          else location.href = '/';
+        } else if (action === 'minimize') {
+          const min = win.toggleAttribute('data-minimized');
+          btn.setAttribute('aria-expanded', String(!min));
+        } else if (action === 'zoom') {
+          const zoomed = win.toggleAttribute('data-zoomed');
+          btn.setAttribute('aria-pressed', String(zoomed));
+        }
+      });
+    });
+  });
+</script>

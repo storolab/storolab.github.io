@@ -1,0 +1,141 @@
+---
+/**
+ * Consent-Banner im Stil einer macOS-Mitteilung.
+ * Wird nur gerendert, wenn in src/config.ts ein Analytics-Anbieter eingetragen ist.
+ * Ohne Zustimmung wird kein Tracking-Script geladen.
+ */
+import { ANALYTICS } from '../config';
+import Logo from './Logo.astro';
+
+const enabled = ANALYTICS.provider !== null && ANALYTICS.src !== '';
+---
+
+{
+  enabled && (
+    <div
+      class="consent"
+      data-consent
+      data-provider={ANALYTICS.provider}
+      data-src={ANALYTICS.src}
+      data-site-id={ANALYTICS.siteId}
+      role="dialog"
+      aria-labelledby="consent-title"
+      aria-describedby="consent-text"
+      hidden
+    >
+      <div class="consent__head">
+        <Logo size={20} />
+        <strong id="consent-title">Statistik erlauben?</strong>
+      </div>
+      <p id="consent-text">
+        Ich möchte anonym messen, welche Beiträge gelesen werden. Das ist freiwillig – ohne Zustimmung wird nichts
+        geladen. <a href="/datenschutz/">Datenschutz</a>
+      </p>
+      <div class="consent__actions">
+        <button type="button" class="btn" data-consent-choice="denied">
+          Ablehnen
+        </button>
+        <button type="button" class="btn btn--primary" data-consent-choice="granted">
+          Erlauben
+        </button>
+      </div>
+    </div>
+  )
+}
+
+<style>
+  .consent {
+    position: fixed;
+    top: calc(var(--menubar-h) + 10px);
+    right: 12px;
+    z-index: 120;
+    width: min(360px, calc(100vw - 24px));
+    padding: 14px 16px;
+    border-radius: 18px;
+    background: var(--window-bg);
+    -webkit-backdrop-filter: var(--blur);
+    backdrop-filter: var(--blur);
+    box-shadow: var(--shadow-pop);
+    font-size: 13px;
+    animation: slide-in 0.4s var(--ease-spring);
+  }
+
+  .consent[hidden] {
+    display: none;
+  }
+
+  @keyframes slide-in {
+    from {
+      opacity: 0;
+      transform: translateX(30px);
+    }
+  }
+
+  .consent__head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .consent p {
+    margin: 8px 0 12px;
+    color: var(--text-2);
+  }
+
+  .consent__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+</style>
+
+<script>
+  const KEY = 'consent-analytics';
+  const box = document.querySelector<HTMLElement>('[data-consent]');
+
+  function load(): void {
+    if (!box?.dataset.src || document.querySelector('script[data-analytics]')) return;
+    const s = document.createElement('script');
+    s.defer = true;
+    s.src = box.dataset.src;
+    s.dataset.analytics = '';
+    if (box.dataset.provider === 'plausible') s.dataset.domain = location.hostname;
+    if (box.dataset.provider === 'umami' && box.dataset.siteId) s.dataset.websiteId = box.dataset.siteId;
+    document.head.append(s);
+  }
+
+  function read(): string | null {
+    try {
+      return localStorage.getItem(KEY);
+    } catch {
+      return null;
+    }
+  }
+
+  if (box) {
+    const choice = read();
+    if (choice === 'granted') load();
+    else if (choice !== 'denied') box.hidden = false;
+
+    box.querySelectorAll<HTMLButtonElement>('[data-consent-choice]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const value = btn.dataset.consentChoice ?? 'denied';
+        try {
+          localStorage.setItem(KEY, value);
+        } catch {
+          /* ignore */
+        }
+        box.hidden = true;
+        if (value === 'granted') load();
+      });
+    });
+
+    // Link "Cookie-Einstellungen" im Footer öffnet das Banner erneut
+    document.querySelectorAll('[data-consent-open]').forEach((el) =>
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        box.hidden = false;
+      }),
+    );
+  }
+</script>

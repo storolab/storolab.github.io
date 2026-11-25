@@ -1,0 +1,119 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Window from '../../components/Window.astro';
+import Icon from '../../components/Icon.astro';
+import { CATEGORIES } from '../../config';
+import { getPosts } from '../../lib/posts';
+
+const posts = await getPosts();
+const countFor = (slug: string) => posts.filter((p) => p.data.category === slug).length;
+---
+
+<BaseLayout title="Kategorien" description="Alle Kategorien im Überblick.">
+  <Window title="Kategorien" subtitle={`${CATEGORIES.length} Ordner`} width="normal" main>
+    <h1 class="sr-only">Kategorien</h1>
+    <ul class="folders">
+      {
+        CATEGORIES.map((c) => (
+          <li>
+            <a href={`/kategorien/${c.slug}/`} class="folder" data-color={c.color}>
+              <span class="folder__icon" aria-hidden="true">
+                <svg viewBox="0 0 96 76">
+                  <path d="M6 14a8 8 0 0 1 8-8h22l8 8h38a8 8 0 0 1 8 8v4H6z" class="folder__back" />
+                  <rect x="4" y="20" width="88" height="52" rx="7" class="folder__front" />
+                </svg>
+                <span class="folder__badge">
+                  <span class="tag-dot" />
+                </span>
+              </span>
+              <span class="folder__name">{c.label}</span>
+              <span class="folder__desc">{c.description}</span>
+              <span class="folder__count">
+                <Icon name="doc" size={12} /> {countFor(c.slug)} {countFor(c.slug) === 1 ? 'Beitrag' : 'Beiträge'}
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </Window>
+</BaseLayout>
+
+<style>
+  .folders {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .folder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 22px 14px 18px;
+    border-radius: 14px;
+    color: var(--text);
+    text-align: center;
+    text-decoration: none;
+    transition: background 0.15s;
+  }
+
+  .folder:hover {
+    background: var(--hover);
+    text-decoration: none;
+  }
+
+  .folder__icon {
+    position: relative;
+    width: 96px;
+    transition: transform 0.3s var(--ease-spring);
+  }
+
+  .folder:hover .folder__icon {
+    transform: translateY(-3px) scale(1.04);
+  }
+
+  .folder__back {
+    fill: color-mix(in srgb, var(--dot) 78%, black);
+  }
+
+  .folder__front {
+    fill: color-mix(in srgb, var(--dot) 82%, white);
+    filter: drop-shadow(0 -1px 0 rgb(255 255 255 / 0.5));
+  }
+
+  .folder__badge {
+    position: absolute;
+    right: 8px;
+    bottom: 10px;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.85);
+  }
+
+  .folder__name {
+    margin-top: 6px;
+    font-weight: 650;
+    font-size: 15px;
+  }
+
+  .folder__desc {
+    font-size: 13px;
+    color: var(--text-2);
+  }
+
+  .folder__count {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    color: var(--text-3);
+  }
+</style>

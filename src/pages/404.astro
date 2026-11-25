@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Window from '../components/Window.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<BaseLayout title="Nicht gefunden" noindex>
+  <Window width="narrow" main>
+    <div class="nf">
+      <div class="nf__icon" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="88" height="88">
+          <circle cx="32" cy="32" r="28" fill="var(--yellow)"></circle>
+          <path d="M32 18v18" stroke="#000" stroke-opacity=".75" stroke-width="5" stroke-linecap="round"></path>
+          <circle cx="32" cy="45" r="3.2" fill="#000" fill-opacity=".75"></circle>
+        </svg>
+      </div>
+      <h1>Seite nicht gefunden</h1>
+      <p class="muted">Die Datei wurde verschoben, gelöscht oder hat nie existiert. Fehlercode 404.</p>
+      <div class="nf__actions">
+        <button type="button" class="btn" data-spotlight-open><Icon name="search" size={14} /> Suchen</button>
+        <a href="/" class="btn btn--primary">Zur Startseite</a>
+      </div>
+    </div>
+  </Window>
+</BaseLayout>
+
+<style>
+  .nf {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 10px 0;
+  }
+
+  .nf__icon {
+    animation: wobble 2.4s ease-in-out infinite;
+  }
+
+  @keyframes wobble {
+    0%,
+    100% {
+      transform: rotate(0);
+    }
+    10% {
+      transform: rotate(-8deg);
+    }
+    20% {
+      transform: rotate(6deg);
+    }
+    30% {
+      transform: rotate(0);
+    }
+  }
+
+  h1 {
+    margin: 18px 0 4px;
+    font-family: var(--font-display);
+    font-size: 26px;
+    letter-spacing: -0.02em;
+  }
+
+  .nf__actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+  }
+</style>

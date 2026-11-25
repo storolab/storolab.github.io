@@ -1,0 +1,56 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Window from '../../components/Window.astro';
+import BlogSidebar from '../../components/BlogSidebar.astro';
+import PostGrid from '../../components/PostGrid.astro';
+import { CATEGORIES, type Category } from '../../config';
+import { getPosts, type Post } from '../../lib/posts';
+
+export const getStaticPaths = (async () => {
+  const posts = await getPosts();
+  return CATEGORIES.map((category) => ({
+    params: { category: category.slug },
+    props: { category, posts: posts.filter((p) => p.data.category === category.slug), all: posts },
+  }));
+}) satisfies GetStaticPaths;
+
+const { category, posts, all } = Astro.props as { category: Category; posts: Post[]; all: Post[] };
+---
+
+<BaseLayout title={category.label} description={category.description}>
+  <Window title={category.label} subtitle={`${posts.length} Beiträge`} width="wide" main>
+    <BlogSidebar slot="sidebar" posts={all} active={`cat:${category.slug}`} />
+    <header class="list-head" data-color={category.color}>
+      <h1><span class="tag-dot"></span>{category.label}</h1>
+      <p class="muted">{category.description}</p>
+    </header>
+    <PostGrid posts={posts} />
+  </Window>
+</BaseLayout>
+
+<style>
+  .list-head {
+    margin-bottom: 22px;
+  }
+
+  .list-head h1 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 30px;
+    font-weight: 750;
+    letter-spacing: -0.025em;
+  }
+
+  .list-head .tag-dot {
+    width: 16px;
+    height: 16px;
+  }
+
+  .list-head p {
+    margin: 4px 0 0;
+  }
+</style>

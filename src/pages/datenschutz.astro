@@ -1,0 +1,121 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Window from '../components/Window.astro';
+import LegalField from '../components/LegalField.astro';
+import '../styles/prose.css';
+import { ANALYTICS, CONTACT, LEGAL, SITE } from '../config';
+import { formatDate } from '../lib/posts';
+
+const analytics = ANALYTICS.provider !== null && ANALYTICS.src !== '';
+const contactActive = CONTACT.web3formsKey.length > 0;
+---
+
+<BaseLayout title="Datenschutz" description="Datenschutzerklärung">
+  <Window title="Datenschutz" width="normal" main>
+    <article class="prose legal">
+      <h1>Datenschutzerklärung</h1>
+      <p>
+        Diese Website wird privat betrieben. Ich bearbeite Personendaten nur, soweit es für den Betrieb der Seite und die
+        Beantwortung von Anfragen nötig ist – nach dem Schweizer Datenschutzgesetz (DSG) und, soweit anwendbar, der
+        EU-Datenschutz-Grundverordnung (DSGVO).
+      </p>
+
+      <h2>Verantwortlich</h2>
+      <p>
+        <LegalField value={LEGAL.name} placeholder="Name" /><br />
+        <LegalField value={LEGAL.street} placeholder="Strasse, Nr." /><br />
+        <LegalField value={LEGAL.zipCity} placeholder="PLZ Ort" />, {LEGAL.country}<br />
+        E-Mail: <LegalField value={LEGAL.email} placeholder="E-Mail-Adresse" />
+      </p>
+
+      <h2>Hosting über GitHub Pages</h2>
+      <p>
+        Die Seite wird von GitHub Pages ausgeliefert (GitHub, Inc., USA). Beim Aufruf verarbeitet GitHub technisch
+        notwendige Daten wie IP-Adresse, Zeitpunkt und aufgerufene Seite, um die Seite bereitzustellen und abzusichern.
+        Dabei können Daten in die USA übermittelt werden. Ich habe auf diese Protokolle keinen Zugriff. Details:
+        <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">
+          Datenschutzerklärung von GitHub</a
+        >.
+      </p>
+
+      <h2>Kontaktformular</h2>
+      <p>
+        Wenn du das Kontaktformular nutzt, werden Name, E-Mail-Adresse, Betreff und Nachricht an den Dienst
+        <a href="https://web3forms.com/privacy" rel="noopener">Web3Forms</a> übermittelt, der sie mir per E-Mail weiterleitet.
+        Ich verwende die Angaben ausschliesslich, um deine Anfrage zu beantworten, und lösche sie, wenn sie dafür nicht mehr
+        nötig sind. Rechtsgrundlage ist deine Einwilligung, die du jederzeit widerrufen kannst.
+        {!contactActive && <em>(Das Formular ist derzeit noch nicht aktiv.)</em>}
+      </p>
+
+      <h2>Cookies und lokale Speicherung</h2>
+      {
+        analytics ? (
+          <p>
+            Ich setze eine Besucherstatistik ein, die erst nach deiner Zustimmung geladen wird. Deine Wahl wird lokal in
+            deinem Browser gespeichert und kann jederzeit über «Cookie-Einstellungen» im Seitenfuss geändert werden.
+          </p>
+        ) : (
+          <p>
+            Diese Website setzt <strong>keine Cookies</strong> und verwendet <strong>kein Tracking</strong>. Deshalb gibt es
+            auch kein Cookie-Banner.
+          </p>
+        )
+      }
+      <p>
+        Wenn du die Darstellung (hell/dunkel) umschaltest, wird diese Einstellung im lokalen Speicher deines Browsers
+        abgelegt. Sie verlässt dein Gerät nicht und kann über die Browser-Einstellungen gelöscht werden.
+      </p>
+
+      <h2>Schriften und Suche</h2>
+      <p>
+        Schriften werden direkt von dieser Website geladen, es besteht keine Verbindung zu Google Fonts oder anderen
+        Drittanbietern. Die Suche (Pagefind) läuft vollständig in deinem Browser; Suchbegriffe werden nicht übertragen.
+      </p>
+
+      <h2>Externe Links</h2>
+      <p>
+        Links zu anderen Websites (z. B. GitHub) führen zu Angeboten Dritter. Für deren Umgang mit Daten gelten die
+        jeweiligen Datenschutzerklärungen.
+      </p>
+
+      <h2>Deine Rechte</h2>
+      <p>
+        Du kannst Auskunft über deine bei mir gespeicherten Daten verlangen sowie deren Berichtigung oder Löschung. Schreib
+        mir dazu über die oben genannte Adresse. Zudem kannst du dich beim Eidgenössischen Datenschutz- und
+        Öffentlichkeitsbeauftragten (<a href="https://www.edoeb.admin.ch" rel="noopener">EDÖB</a>) beschweren.
+      </p>
+
+      <h2>Änderungen</h2>
+      <p>
+        Diese Erklärung kann angepasst werden, wenn sich die Website ändert. Es gilt die jeweils hier veröffentlichte
+        Fassung.
+      </p>
+      <p class="legal__date">Stand: {formatDate(new Date(LEGAL.lastUpdated))} · {SITE.title}</p>
+    </article>
+  </Window>
+</BaseLayout>
+
+<style>
+  .legal {
+    margin-inline: auto;
+    font-size: 15.5px;
+  }
+
+  .legal h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 32px;
+    letter-spacing: -0.025em;
+    color: var(--text);
+  }
+
+  .legal h2 {
+    font-size: 1.15em;
+    margin-top: 1.8em;
+  }
+
+  .legal__date {
+    font-size: 13px;
+    color: var(--text-3);
+  }
+</style>

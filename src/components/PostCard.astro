@@ -1,0 +1,234 @@
+---
+import { Image } from 'astro:assets';
+import { formatDate, getCategory, postUrl, readingTime, type Post } from '../lib/posts';
+import Icon from './Icon.astro';
+
+interface Props {
+  post: Post;
+  featured?: boolean;
+}
+
+const { post, featured = false } = Astro.props;
+const cat = getCategory(post.data.category);
+const minutes = readingTime(post.body);
+---
+
+<article class:list={['card', { 'card--featured': featured }]} data-color={cat.color}>
+  <a href={postUrl(post)} class="card__link">
+    <div class="card__cover">
+      {
+        post.data.cover ? (
+          <Image src={post.data.cover} alt={post.data.coverAlt ?? ''} widths={[400, 800]} sizes="(max-width: 700px) 100vw, 400px" />
+        ) : (
+          <div class="card__art" aria-hidden="true">
+            <span />
+            <span />
+            <span />
+          </div>
+        )
+      }
+      {post.data.draft && <span class="card__draft">Entwurf</span>}
+    </div>
+    <div class="card__body">
+      <span class="tag card__cat"><span class="tag-dot"></span>{cat.label}</span>
+      <h3 class="card__title">{post.data.title}</h3>
+      <p class="card__desc">{post.data.description}</p>
+      <p class="card__meta">
+        <Icon name="calendar" size={13} />
+        <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+        <span aria-hidden="true">·</span>
+        <Icon name="clock" size={13} />
+        <span>{minutes} Min.</span>
+      </p>
+    </div>
+  </a>
+</article>
+
+<style>
+  .card {
+    border-radius: var(--radius-card);
+    background: var(--card-bg);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    transition:
+      transform 0.25s var(--ease-out),
+      box-shadow 0.25s;
+  }
+
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      0 0 0 0.5px var(--separator),
+      0 18px 40px -16px rgb(0 0 0 / 0.35);
+  }
+
+  .card__link {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .card__link:hover {
+    text-decoration: none;
+  }
+
+  .card__cover {
+    position: relative;
+    aspect-ratio: 16 / 8;
+    overflow: hidden;
+    background: color-mix(in srgb, var(--dot) 22%, var(--window-solid));
+  }
+
+  .card__cover :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Generatives Cover in Kategoriefarbe */
+  .card__art {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(80% 120% at 0% 0%, color-mix(in srgb, var(--dot) 70%, white) 0%, transparent 60%),
+      radial-gradient(70% 100% at 100% 100%, color-mix(in srgb, var(--dot) 85%, black) 0%, transparent 65%),
+      color-mix(in srgb, var(--dot) 70%, var(--window-solid));
+  }
+
+  :global(:root[data-theme='dark']) .card__art {
+    filter: saturate(1.15) brightness(0.92);
+  }
+
+  .card__art span {
+    position: absolute;
+    border-radius: 50%;
+    border: 1.5px solid rgb(255 255 255 / 0.35);
+    transition: transform 0.6s var(--ease-out);
+  }
+
+  .card__art span:nth-child(1) {
+    width: 60%;
+    aspect-ratio: 1;
+    right: -12%;
+    top: -40%;
+  }
+
+  .card__art span:nth-child(2) {
+    width: 38%;
+    aspect-ratio: 1;
+    right: 6%;
+    top: -8%;
+  }
+
+  .card__art span:nth-child(3) {
+    width: 20%;
+    aspect-ratio: 1;
+    left: 8%;
+    bottom: -12%;
+    background: rgb(255 255 255 / 0.18);
+    border: 0;
+  }
+
+  .card:hover .card__art span:nth-child(1) {
+    transform: rotate(18deg) scale(1.06);
+  }
+
+  .card:hover .card__art span:nth-child(2) {
+    transform: translate(-8px, 6px);
+  }
+
+  .card__draft {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--yellow);
+    color: #000;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .card__body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+    padding: 16px 18px 18px;
+  }
+
+  .card__cat {
+    align-self: flex-start;
+  }
+
+  .card__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    color: var(--text);
+  }
+
+  .card__desc {
+    margin: 0;
+    color: var(--text-2);
+    font-size: 14px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .card__meta {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin: auto 0 0;
+    padding-top: 6px;
+    font-size: 12px;
+    color: var(--text-3);
+  }
+
+  .card--featured .card__link {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+  }
+
+  .card--featured .card__cover {
+    aspect-ratio: auto;
+    min-height: 240px;
+  }
+
+  .card--featured .card__title {
+    font-size: 26px;
+  }
+
+  .card--featured .card__body {
+    padding: 28px;
+    justify-content: center;
+  }
+
+  @media (max-width: 700px) {
+    .card--featured .card__link {
+      grid-template-columns: 1fr;
+    }
+
+    .card--featured .card__cover {
+      min-height: 0;
+      aspect-ratio: 16 / 8;
+    }
+
+    .card--featured .card__title {
+      font-size: 21px;
+    }
+
+    .card--featured .card__body {
+      padding: 18px;
+    }
+  }
+</style>

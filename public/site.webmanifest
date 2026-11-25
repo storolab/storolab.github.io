@@ -1,0 +1,12 @@
+{
+  "name": "storolab",
+  "short_name": "storolab",
+  "icons": [
+    { "src": "/favicon.svg", "type": "image/svg+xml", "sizes": "any" },
+    { "src": "/icon-512.png", "type": "image/png", "sizes": "512x512" }
+  ],
+  "theme_color": "#0a84ff",
+  "background_color": "#f5f5f7",
+  "display": "standalone",
+  "start_url": "/"
+}

@@ -1,0 +1,55 @@
+---
+import type { GetStaticPaths, PaginateFunction } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Window from '../../components/Window.astro';
+import BlogSidebar from '../../components/BlogSidebar.astro';
+import PostGrid from '../../components/PostGrid.astro';
+import Pagination from '../../components/Pagination.astro';
+import Icon from '../../components/Icon.astro';
+import { SITE } from '../../config';
+import { getPosts, type Post } from '../../lib/posts';
+
+export const getStaticPaths = (async ({ paginate }: { paginate: PaginateFunction }) => {
+  const posts = await getPosts();
+  return paginate(posts, { pageSize: SITE.postsPerPage, props: { all: posts } });
+}) satisfies GetStaticPaths;
+
+const { page, all } = Astro.props as {
+  page: { data: Post[]; currentPage: number; lastPage: number; url: { prev?: string; next?: string } };
+  all: Post[];
+};
+const title = page.currentPage > 1 ? `Blog – Seite ${page.currentPage}` : 'Blog';
+---
+
+<BaseLayout title={title} description={`Alle Beiträge auf ${SITE.title}.`}>
+  <Window title="Blog" subtitle={`${all.length} Beiträge`} width="wide" main>
+    <BlogSidebar slot="sidebar" posts={all} active="all" />
+    <Fragment slot="toolbar">
+      <button type="button" class="btn" data-spotlight-open><Icon name="search" size={14} /> Suchen</button>
+    </Fragment>
+    <header class="list-head">
+      <h1>Alle Beiträge</h1>
+      <p class="muted">Neueste zuerst.</p>
+    </header>
+    <PostGrid posts={page.data} />
+    <Pagination prev={page.url.prev} next={page.url.next} current={page.currentPage} last={page.lastPage} />
+  </Window>
+</BaseLayout>
+
+<style>
+  .list-head {
+    margin-bottom: 22px;
+  }
+
+  .list-head h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 30px;
+    font-weight: 750;
+    letter-spacing: -0.025em;
+  }
+
+  .list-head p {
+    margin: 4px 0 0;
+  }
+</style>

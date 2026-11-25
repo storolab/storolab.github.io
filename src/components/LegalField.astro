@@ -1,0 +1,19 @@
+---
+/** Zeigt einen Wert aus LEGAL oder einen gut sichtbaren Platzhalter */
+interface Props {
+  value: string;
+  placeholder: string;
+}
+const { value, placeholder } = Astro.props;
+---
+
+{value ? <>{value}</> : <mark class="todo">[{placeholder}]</mark>}
+
+<style>
+  .todo {
+    padding: 0 4px;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--yellow) 45%, transparent);
+    color: var(--text);
+  }
+</style>
