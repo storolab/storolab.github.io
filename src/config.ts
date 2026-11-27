@@ -17,11 +17,11 @@ export interface Category {
 }
 
 export const SITE = {
-  title: 'Storo',
+  title: 'Storo Lab',
   /** Kurzer Untertitel für Startseite und Meta-Tags */
   tagline: 'Microsoft 365, KI und Erfahrungen aus dem IT-Betrieb.',
   description:
-    'Storo schreibt über Microsoft 365, KI und den IT-Betrieb: Praxisberichte aus echten Projekten, was funktioniert hat und was nicht.',
+    'Storo Lab: Leitfäden und Erfahrungen zu Microsoft 365, KI und IT-Betrieb. Praxisnah und ehrlich aufgeschrieben.',
   /** Öffentlich angezeigter Autorenname (bewusst kein Klarname) */
   author: 'Storo',
   locale: 'de-CH',
@@ -87,7 +87,7 @@ export const NAV = [
  */
 export const CONTACT = {
   web3formsKey: import.meta.env.PUBLIC_WEB3FORMS_KEY || '',
-  subjectPrefix: '[Storo] ',
+  subjectPrefix: '[Storo Lab] ',
 } as const;
 
 /**

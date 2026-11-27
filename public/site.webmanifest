@@ -1,12 +1,20 @@
 {
-  "name": "storolab",
-  "short_name": "storolab",
+  "name": "Storo Lab",
+  "short_name": "Storo Lab",
   "icons": [
-    { "src": "/favicon.svg", "type": "image/svg+xml", "sizes": "any" },
-    { "src": "/icon-512.png", "type": "image/png", "sizes": "512x512" }
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
   ],
-  "theme_color": "#0b0d12",
-  "background_color": "#0b0d12",
+  "theme_color": "#000000",
+  "background_color": "#000000",
   "display": "standalone",
   "start_url": "/"
 }

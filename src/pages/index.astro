@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
 import Icon from '../components/Icon.astro';
-import { CATEGORIES } from '../config';
+import { CATEGORIES, SITE } from '../config';
 import { getPosts } from '../lib/posts';
 
 const posts = await getPosts();
@@ -15,7 +15,7 @@ const count = (slug: string) => posts.filter((p) => p.data.category === slug).le
   <!-- Wo bin ich gelandet? -->
   <section class="hero">
     <div class="container">
-      <p class="hero__brand">Storo</p>
+      <p class="hero__brand">{SITE.title}</p>
       <h1 class="hero__title">
         Microsoft 365, KI und IT&#8209;Betrieb. <span class="hero__muted">Aus der Praxis.</span>
       </h1>

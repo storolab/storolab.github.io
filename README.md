@@ -1,4 +1,4 @@
-# Storo
+# Storo Lab
 
 Persönliche Website & Blog zu Microsoft 365, KI und IT-Betrieb – schlichtes Design im Stil von apple.com, gebaut mit [Astro](https://astro.build) und TypeScript, gehostet auf GitHub Pages.
 
