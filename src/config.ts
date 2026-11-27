@@ -20,12 +20,13 @@ export interface Category {
 }
 
 export const SITE = {
-  title: 'storolab',
+  title: 'Storo',
   /** Kurzer Untertitel für Startseite und Meta-Tags */
-  tagline: 'Notizen, Projekte und Experimente.',
-  description: 'Persönlicher Blog von storo – Notizen, Projekte und Experimente rund um Technik.',
+  tagline: 'Microsoft 365, KI und Erfahrungen aus dem IT-Betrieb.',
+  description:
+    'Storo schreibt über Microsoft 365, KI und den IT-Betrieb: Praxisberichte aus echten Projekten, was funktioniert hat und was nicht.',
   /** Öffentlich angezeigter Autorenname (bewusst kein Klarname) */
-  author: 'storo',
+  author: 'Storo',
   locale: 'de-CH',
   lang: 'de',
   /** Beiträge pro Seite in der Blog-Übersicht */
@@ -42,9 +43,34 @@ export const SOCIAL = {
  * Kategorien. Neue Kategorie = neuer Eintrag hier, danach im Beitrag `category: <slug>` setzen.
  */
 export const CATEGORIES: readonly Category[] = [
-  { slug: 'tech', label: 'Tech', description: 'Software, Cloud und alles mit Kabeln.', color: 'blue', signal: 'square' },
-  { slug: 'projekte', label: 'Projekte', description: 'Eigene Projekte, Builds und Experimente.', color: 'green', signal: 'saw' },
-  { slug: 'notizen', label: 'Notizen', description: 'Kurze Gedanken, Learnings und Fundstücke.', color: 'orange', signal: 'sine' },
+  {
+    slug: 'm365',
+    label: 'Microsoft 365',
+    description: 'Exchange, SharePoint, Intune, Teams und der Betrieb eines Tenants.',
+    color: 'blue',
+    signal: 'square',
+  },
+  {
+    slug: 'ki',
+    label: 'KI',
+    description: 'Copilot, Claude, ChatGPT und Automatisierung im Arbeitsalltag.',
+    color: 'orange',
+    signal: 'sine',
+  },
+  {
+    slug: 'betrieb',
+    label: 'Betrieb',
+    description: 'Patching, Backups, Prozesse und was im IT-Betrieb wirklich zählt.',
+    color: 'green',
+    signal: 'saw',
+  },
+  {
+    slug: 'notizen',
+    label: 'Notizen',
+    description: 'Kurze Learnings, Fehlersuchen und Fundstücke.',
+    color: 'purple',
+    signal: 'triangle',
+  },
 ] as const;
 
 export const CATEGORY_SLUGS = CATEGORIES.map((c) => c.slug) as [string, ...string[]];
@@ -64,7 +90,7 @@ export const NAV = [
  */
 export const CONTACT = {
   web3formsKey: import.meta.env.PUBLIC_WEB3FORMS_KEY || '',
-  subjectPrefix: '[storolab] ',
+  subjectPrefix: '[Storo] ',
 } as const;
 
 /**

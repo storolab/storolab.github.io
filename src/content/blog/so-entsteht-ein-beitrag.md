@@ -2,7 +2,7 @@
 title: 'Vom Markdown zur Live-Seite: der Workflow hinter diesem Blog'
 description: Astro, TypeScript und GitHub Actions – wie aus einer Textdatei eine veröffentlichte Seite wird.
 pubDate: 2026-11-25T17:00:00+01:00
-category: projekte
+category: notizen
 tags: [Astro, GitHub, Website]
 ---
 
@@ -27,7 +27,7 @@ Diese Seite ist bewusst einfach gehalten: keine Datenbank, kein Server, keine la
 title: Mein Beitrag
 description: Worum es geht, in einem Satz.
 pubDate: 2026-12-01
-category: tech
+category: m365
 tags: [Beispiel]
 draft: true # erst veröffentlichen, wenn auf false
 ---

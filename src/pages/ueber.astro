@@ -9,6 +9,7 @@ const since = posts.length ? Math.min(...posts.map((p) => p.data.pubDate.getFull
 // Eckdaten – frei anpassbar
 const facts = [
   ['Autor', SITE.author],
+  ['Themen', 'Microsoft 365, KI, Betrieb'],
   ['Online seit', String(since)],
   ['Beiträge', String(posts.length)],
   ['Gebaut mit', 'Astro und TypeScript'],
@@ -21,11 +22,11 @@ const facts = [
     <div class="about__text">
       <h1 class="page-title">Über {SITE.title}</h1>
       <p class="about__lead">
-        Hier schreibt {SITE.author} über Technik, eigene Projekte und Dinge, die beim Arbeiten und Basteln auffallen.
+        Hier schreibt {SITE.author} über Microsoft 365, KI und den IT-Betrieb, aus dem Alltag im Betrieb und aus Kundenprojekten.
       </p>
       <p>
-        Der Name ist Programm: ein kleines Labor, in dem Ideen ausprobiert, gemessen und aufgeschrieben werden. Manches
-        funktioniert auf Anhieb, vieles nicht. Beides landet hier.
+        Es geht um Migrationen, Patching, Automatisierung und KI-Werkzeuge: was funktioniert hat, was nicht, und was andere
+        daraus mitnehmen können. Kunden und Firmen bleiben dabei ungenannt.
       </p>
       <p>Kein Newsletter, kein Tracking. Wer dranbleiben will, nimmt den <a href="/rss.xml">RSS-Feed</a>.</p>
       <div class="about__actions">

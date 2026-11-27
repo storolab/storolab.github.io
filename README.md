@@ -1,4 +1,4 @@
-# storolab
+# Storo
 
 Persönliche Website & Blog – dunkles Design mit Oszilloskop-Startseite, gebaut mit [Astro](https://astro.build) und TypeScript, gehostet auf GitHub Pages.
 
@@ -17,7 +17,7 @@ Persönliche Website & Blog – dunkles Design mit Oszilloskop-Startseite, gebau
    title: Mein Beitrag
    description: Worum es geht, in einem Satz.
    pubDate: 2026-12-01
-   category: tech        # tech | projekte | notizen
+   category: m365        # m365 | ki | betrieb | notizen
    tags: [Beispiel]
    draft: false          # true = noch nicht veröffentlichen
    ---
@@ -31,7 +31,7 @@ Persönliche Website & Blog – dunkles Design mit Oszilloskop-Startseite, gebau
 
 ```bash
 npm install
-npm run new -- "Mein Beitrag" --category tech   # legt Datei als Entwurf an
+npm run new -- "Mein Beitrag" --category m365   # legt Datei als Entwurf an
 npm run dev                                      # Vorschau auf http://localhost:4321
 git add . && git commit -m "Neuer Beitrag" && git push
 ```
@@ -84,7 +84,7 @@ Das Formular nutzt [Web3Forms](https://web3forms.com) (gratis bis 250 Nachrichte
 | `npm run build` | Produktions-Build inkl. Suchindex nach `dist/` |
 | `npm run preview` | Build lokal ansehen |
 | `npm run check` | TypeScript-/Astro-Prüfung |
-| `npm run new -- "Titel" --category tech` | Neuen Beitrag als Entwurf anlegen |
+| `npm run new -- "Titel" --category m365` | Neuen Beitrag als Entwurf anlegen |
 
 ## Deployment
 

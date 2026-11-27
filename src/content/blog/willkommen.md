@@ -1,31 +1,26 @@
 ---
-title: Willkommen auf storolab
-description: Die Seite ist live. Was hier entsteht, wie sie gebaut ist und was als Nächstes kommt.
+title: Willkommen bei Storo
+description: Worum es hier geht. Microsoft 365, KI und Erfahrungen aus dem IT-Betrieb, ehrlich aufgeschrieben.
 pubDate: 2026-11-25T19:00:00+01:00
 category: notizen
-tags: [Meta, Website]
-featured: true
+tags: [Meta]
 ---
 
-Hallo und willkommen! Das hier ist der erste Beitrag auf **storolab** – meinem kleinen Labor für Notizen, Projekte und Experimente.
+Hallo! Hier schreibe ich über die Themen, die mich im Arbeitsalltag beschäftigen.
 
-## Was dich hier erwartet
+## Worum es geht
 
-- **Tech:** Software, Cloud, Automatisierung und alles, was mit Kabeln zu tun hat.
-- **Projekte:** Dinge, die ich baue – inklusive der Stellen, an denen es nicht auf Anhieb geklappt hat.
-- **Notizen:** Kurze Learnings und Fundstücke, die zu schade zum Vergessen sind.
+- **Microsoft 365:** Exchange, SharePoint, Intune, Teams und der Betrieb eines Tenants. Migrationen, Stolpersteine und was sich bewährt hat.
+- **KI:** Copilot, Claude, ChatGPT und Automatisierung. Nicht als Hype, sondern als Werkzeug: was im Alltag wirklich hilft und was es kostet.
+- **Betrieb:** Patching, Backups, Prozesse und Reporting. Die Arbeit, die niemand sieht, solange sie funktioniert.
+- **Notizen:** kurze Fehlersuchen und Fundstücke.
 
-## Wie die Seite funktioniert
+## Wie ich schreibe
 
-Die Website ist komplett statisch und läuft auf GitHub Pages. Jeder Beitrag ist eine Markdown-Datei im Repository. Sobald eine neue Datei gepusht wird, baut GitHub Actions die Seite neu und veröffentlicht sie automatisch.
+Die Beiträge kommen aus echten Projekten und aus dem Betrieb. Kunden und Firmen nenne ich nicht. Wo ich mich auf Herstellerangaben stütze, steht die Quelle dabei.
 
-Ein paar Details, auf die ich Wert gelegt habe:
+Wenn etwas nicht funktioniert hat, steht das auch drin. Davon lernt man meistens mehr.
 
-- **Kein Tracking, keine Cookies.** Darum gibt es auch kein Cookie-Banner.
-- **Dunkles Design** als Standard, oben rechts auf hell umschaltbar.
-- **Suche** mit <kbd>⌘</kbd> <kbd>K</kbd> (bzw. <kbd>Ctrl</kbd> <kbd>K</kbd>), komplett im Browser.
-- **RSS-Feed**, falls du lieber im Feed-Reader liest.
+## Wie du dranbleibst
 
-> Tipp: Fahr auf der Startseite mit der Maus über die Signale. Jedes Thema hat seinen eigenen Kanal mit eigener Signalform.
-
-Bis bald!
+Es gibt keinen Newsletter und kein Tracking. Wer neue Beiträge nicht verpassen will, abonniert den [RSS-Feed](/rss.xml). Fragen oder Hinweise auf Fehler gerne über das [Kontaktformular](/kontakt/).

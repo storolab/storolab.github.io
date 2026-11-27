@@ -227,3 +227,17 @@
     font-size: 17px;
   }
 }
+
+/* Aufgabenlisten (Checklisten) */
+.prose li:has(> input[type='checkbox']) {
+  list-style: none;
+  margin-left: -1.3em;
+}
+
+.prose li > input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  margin: 0 10px 0 0;
+  vertical-align: -2px;
+  accent-color: var(--ch, var(--ch-blue));
+}

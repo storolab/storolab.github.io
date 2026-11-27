@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Neuen Beitrag anlegen:  npm run new -- "Titel des Beitrags" --category tech
+// Neuen Beitrag anlegen:  npm run new -- "Titel des Beitrags" --category m365
 import { existsSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -9,7 +9,7 @@ const catIndex = args.indexOf('--category');
 const category = catIndex >= 0 ? args[catIndex + 1] : 'notizen';
 
 if (!title) {
-  console.error('Bitte einen Titel angeben:  npm run new -- "Mein Titel" --category tech');
+  console.error('Bitte einen Titel angeben:  npm run new -- "Mein Titel" --category m365');
   process.exit(1);
 }
 
