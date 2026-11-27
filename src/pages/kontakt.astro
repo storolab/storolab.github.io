@@ -7,9 +7,9 @@ const configured = CONTACT.web3formsKey.length > 0;
 
 <BaseLayout title="Kontakt" description={`Nachricht an ${SITE.author} senden.`}>
   <div class="container page contact">
-    <div class="contact__intro">
-      <h1 class="page-title">Kontakt</h1>
-      <p class="page-lead">Fragen, Ideen oder ein Fehler in einem Beitrag? Schreib mir, ich antworte so bald wie möglich.</p>
+    <div class="page-hero contact__intro">
+      <h1 class="page-title">Kontakt.</h1>
+      <p class="page-lead">Fragen, Ideen oder ein Fehler in einem Beitrag? Schreib mir.</p>
       {
         !configured && (
           <p class="contact__notice">Das Kontaktformular wird gerade eingerichtet. Nachrichten können noch nicht gesendet werden.</p>
@@ -54,25 +54,22 @@ const configured = CONTACT.web3formsKey.length > 0;
 </BaseLayout>
 
 <style>
-  .contact {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
-    gap: clamp(40px, 7vw, 96px);
-    align-items: start;
-  }
-
   .contact__notice {
+    display: inline-block;
     margin: 24px 0 0;
-    padding: 12px 16px;
-    border-left: 2px solid var(--ch-orange);
+    padding: 10px 18px;
+    border-radius: 980px;
+    background: var(--ink-2);
     color: var(--text-2);
-    font-size: 15px;
+    font-size: 14px;
   }
 
   .contact__form {
     display: flex;
     flex-direction: column;
     gap: 22px;
+    max-width: 680px;
+    margin: 0 auto;
   }
 
   .contact__row {
@@ -90,7 +87,9 @@ const configured = CONTACT.web3formsKey.length > 0;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
+    justify-content: center;
     gap: 12px 20px;
+    margin-top: 8px;
   }
 
   .contact__submit .btn[disabled] {
@@ -110,12 +109,6 @@ const configured = CONTACT.web3formsKey.length > 0;
 
   .contact__status[data-type='error'] {
     color: var(--ch-red);
-  }
-
-  @media (max-width: 860px) {
-    .contact {
-      grid-template-columns: minmax(0, 1fr);
-    }
   }
 
   @media (max-width: 560px) {

@@ -1,6 +1,6 @@
 # Storo
 
-Persönliche Website & Blog zu Microsoft 365, KI und IT-Betrieb – schlichtes, dunkles Design, gebaut mit [Astro](https://astro.build) und TypeScript, gehostet auf GitHub Pages.
+Persönliche Website & Blog zu Microsoft 365, KI und IT-Betrieb – schlichtes Design im Stil von apple.com, gebaut mit [Astro](https://astro.build) und TypeScript, gehostet auf GitHub Pages.
 
 **Live:** https://storolab.github.io
 
@@ -64,9 +64,9 @@ Das Formular nutzt [Web3Forms](https://web3forms.com) (gratis bis 250 Nachrichte
 
 ## Features
 
-- Übersichtliche Startseite: Einleitung, Themenkarten, Raster mit den neuesten Beiträgen
+- Startseite im Apple-Stil: klare Aussage, «Das erwartet dich» mit Themen-Kacheln, neueste Beiträge, «Wer hier schreibt»
 - Über-mich-Seite mit Werdegang, Ausbildung und Schwerpunkten (`src/pages/ueber.astro`)
-- Dunkles Design als Standard, hell umschaltbar, ohne Aufblitzen beim Laden
+- Dunkles Design (Schwarz wie Apples Pro-Seiten) als Standard, hell umschaltbar, ohne Aufblitzen beim Laden
 - Suche (⌘K / Ctrl+K / `/`) mit Volltextindex via Pagefind
 - Kategorien, Tags, Pagination, Entwürfe, Lesezeit, Inhaltsverzeichnis, Lesefortschritt
 - Code-Blöcke mit Sprachangabe, Kopieren-Button und Syntax-Highlighting für beide Designs
@@ -74,7 +74,7 @@ Das Formular nutzt [Web3Forms](https://web3forms.com) (gratis bis 250 Nachrichte
 - Kein Tracking, keine Cookies, Schriften self-hosted → kein Cookie-Banner nötig
 - Consent-Banner wird automatisch aktiv, sobald Analytics konfiguriert ist
 - View Transitions zwischen Seiten, `prefers-reduced-motion` wird respektiert
-- Schriften: Geist und Geist Mono, self-hosted
+- Schrift: Systemschrift (auf Apple-Geräten SF Pro), sonst Inter (self-hosted). SF Pro selbst darf laut Apple-Lizenz nicht eingebunden werden.
 
 ## Befehle
 

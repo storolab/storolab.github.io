@@ -25,11 +25,12 @@ const { posts, hideCategory = false } = Astro.props;
   .grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
-    gap: 16px;
+    gap: 20px;
   }
 
   .empty {
     padding: 32px 0;
     color: var(--text-2);
+    text-align: center;
   }
 </style>

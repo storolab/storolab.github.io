@@ -10,8 +10,10 @@ export interface Category {
   slug: string;
   label: string;
   description: string;
-  /** Themenfarbe (Punkt neben dem Namen) */
+  /** Themenfarbe */
   color: CategoryColor;
+  /** Symbol auf der Startseite */
+  icon: 'grid' | 'sparkles' | 'server' | 'note';
 }
 
 export const SITE = {
@@ -43,24 +45,28 @@ export const CATEGORIES: readonly Category[] = [
     label: 'Microsoft 365',
     description: 'Exchange, SharePoint, Intune, Teams und der Betrieb eines Tenants.',
     color: 'blue',
+    icon: 'grid',
   },
   {
     slug: 'ki',
     label: 'KI',
     description: 'Copilot, Claude, ChatGPT und Automatisierung im Arbeitsalltag.',
     color: 'orange',
+    icon: 'sparkles',
   },
   {
     slug: 'betrieb',
     label: 'Betrieb',
     description: 'Patching, Backups, Prozesse und was im IT-Betrieb wirklich zählt.',
     color: 'green',
+    icon: 'server',
   },
   {
     slug: 'notizen',
     label: 'Notizen',
     description: 'Kurze Learnings, Fehlersuchen und Fundstücke.',
     color: 'purple',
+    icon: 'note',
   },
 ] as const;
 

@@ -21,9 +21,9 @@ const title = page.currentPage > 1 ? `Blog, Seite ${page.currentPage}` : 'Blog';
 
 <BaseLayout title={title} description={`Alle Beiträge auf ${SITE.title}.`}>
   <div class="container page">
-    <header class="list-head">
-      <h1 class="page-title">Blog</h1>
-      <p class="page-lead">Alle Beiträge, die neuesten zuerst. Filtere nach Thema oder durchsuche alles mit ⌘K.</p>
+    <header class="page-hero">
+      <h1 class="page-title">Blog.</h1>
+      <p class="page-lead">Alle Beiträge, die neuesten zuerst.</p>
     </header>
     <div class="list-filter">
       <CategoryFilter posts={all} active="all" />
@@ -34,11 +34,7 @@ const title = page.currentPage > 1 ? `Blog, Seite ${page.currentPage}` : 'Blog';
 </BaseLayout>
 
 <style>
-  .list-head {
-    margin-bottom: 28px;
-  }
-
   .list-filter {
-    margin-bottom: 24px;
+    margin-bottom: 40px;
   }
 </style>

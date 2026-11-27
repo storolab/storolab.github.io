@@ -12,7 +12,7 @@ const { prev, next, current, last } = Astro.props;
   last > 1 && (
     <nav class="pager" aria-label="Seiten">
       {prev ? (
-        <a class="btn btn--sm" href={prev} rel="prev">
+        <a class="more" href={prev} rel="prev">
           Neuere Beiträge
         </a>
       ) : (
@@ -22,7 +22,7 @@ const { prev, next, current, last } = Astro.props;
         Seite {current} von {last}
       </span>
       {next ? (
-        <a class="btn btn--sm" href={next} rel="next">
+        <a class="more" href={next} rel="next">
           Ältere Beiträge
         </a>
       ) : (

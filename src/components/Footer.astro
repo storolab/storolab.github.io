@@ -1,108 +1,104 @@
 ---
 import { ANALYTICS, NAV, SITE, SOCIAL } from '../config';
-import Mark from './Mark.astro';
 
 const year = new Date().getFullYear();
 const analytics = ANALYTICS.provider !== null && ANALYTICS.src !== '';
 ---
 
 <footer class="footer">
-  <div class="container footer__inner">
-    <div class="footer__brand">
-      <a href="/" class="footer__logo"><Mark size={22} /> {SITE.title}</a>
-      <p>{SITE.tagline}</p>
-    </div>
-
-    <nav class="footer__col" aria-label="Seiten">
-      {NAV.map((n) => <a href={n.href}>{n.label}</a>)}
-    </nav>
-
-    <nav class="footer__col" aria-label="Weiteres">
-      <a href="/rss.xml">RSS-Feed</a>
-      <a href={SOCIAL.linkedin} rel="me noopener" target="_blank">LinkedIn</a>
-      <a href={SOCIAL.github} rel="me noopener" target="_blank">GitHub</a>
-      <a href="/impressum/">Impressum</a>
-      <a href="/datenschutz/">Datenschutz</a>
-      {
-        analytics && (
-          <a href="#" data-consent-open>
-            Cookie-Einstellungen
-          </a>
-        )
-      }
-    </nav>
-  </div>
   <div class="container">
-    <div class="footer__base">
-      <span>© {year} {SITE.title}</span>
-      <span>Ohne Tracking und ohne Cookies.</span>
+    <p class="footer__note">
+      {SITE.title} ist ein privater Blog. Beiträge geben persönliche Erfahrungen wieder, Kunden werden nicht genannt. Keine
+      Cookies, kein Tracking.
+    </p>
+
+    <div class="footer__cols">
+      <nav aria-label="Seiten">
+        <h2>Entdecken</h2>
+        {NAV.map((n) => <a href={n.href}>{n.label}</a>)}
+      </nav>
+      <nav aria-label="Folgen">
+        <h2>Folgen</h2>
+        <a href="/rss.xml">RSS-Feed</a>
+        <a href={SOCIAL.linkedin} rel="me noopener" target="_blank">LinkedIn</a>
+        <a href={SOCIAL.github} rel="me noopener" target="_blank">GitHub</a>
+      </nav>
+      <nav aria-label="Rechtliches">
+        <h2>Rechtliches</h2>
+        <a href="/impressum/">Impressum</a>
+        <a href="/datenschutz/">Datenschutz</a>
+        {
+          analytics && (
+            <a href="#" data-consent-open>
+              Cookie-Einstellungen
+            </a>
+          )
+        }
+      </nav>
     </div>
+
+    <p class="footer__base">Copyright © {year} {SITE.title}. Alle Rechte vorbehalten.</p>
   </div>
 </footer>
 
 <style>
   .footer {
     margin-top: auto;
-    border-top: 1px solid var(--rule);
-    font-size: 14px;
-  }
-
-  .footer__inner {
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr;
-    gap: 32px;
-    padding-block: 48px 36px;
-  }
-
-  .footer__logo {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    color: var(--text);
-    font-size: 17px;
-    font-weight: 650;
-    letter-spacing: -0.02em;
-    text-decoration: none;
-  }
-
-  .footer__brand p {
-    margin: 10px 0 0;
+    padding-block: 20px 24px;
+    background: var(--ink-2);
     color: var(--text-3);
+    font-size: 12px;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
   }
 
-  .footer__col {
+  :global(:root[data-theme='dark']) .footer {
+    background: #161617;
+  }
+
+  .footer__note {
+    margin: 0;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .footer__cols {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    padding-block: 20px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .footer__cols nav {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
   }
 
-  .footer__col a {
+  .footer__cols h2 {
+    margin: 0 0 2px;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .footer__cols a {
     color: var(--text-2);
-    text-decoration: none;
   }
 
-  .footer__col a:hover {
+  .footer__cols a:hover {
     color: var(--text);
   }
 
   .footer__base {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 8px 24px;
-    padding-block: 18px 28px;
-    border-top: 1px solid var(--rule);
-    color: var(--text-3);
-    font-size: 13px;
+    margin: 16px 0 0;
   }
 
-  @media (max-width: 700px) {
-    .footer__inner {
+  @media (max-width: 560px) {
+    .footer__cols {
       grid-template-columns: 1fr 1fr;
-    }
-
-    .footer__brand {
-      grid-column: 1 / -1;
     }
   }
 </style>

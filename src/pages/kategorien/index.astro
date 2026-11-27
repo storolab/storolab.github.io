@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
 import { CATEGORIES } from '../../config';
 import { getPosts, postUrl } from '../../lib/posts';
 
@@ -12,21 +13,17 @@ const topics = CATEGORIES.map((c) => {
 
 <BaseLayout title="Themen" description="Alle Themen im Überblick.">
   <div class="container page">
-    <header class="list-head">
-      <h1 class="page-title">Themen</h1>
-      <p class="page-lead">Alle Beiträge nach Thema geordnet.</p>
+    <header class="page-hero">
+      <h1 class="page-title">Themen.</h1>
+      <p class="page-lead">Alle Beiträge, nach Thema geordnet.</p>
     </header>
 
     <ul class="topics">
       {
         topics.map((t) => (
           <li class="topic" data-color={t.color}>
-            <a href={`/kategorien/${t.slug}/`} class="topic__head">
-              <h2 class="channel topic__name">{t.label}</h2>
-              <span class="topic__count">
-                {t.count} {t.count === 1 ? 'Beitrag' : 'Beiträge'}
-              </span>
-            </a>
+            <Icon name={t.icon} size={36} stroke={1.6} class="topic__icon" />
+            <h2 class="topic__name">{t.label}</h2>
             <p class="topic__desc">{t.description}</p>
             {t.latest.length > 0 ? (
               <ul class="topic__posts">
@@ -39,6 +36,9 @@ const topics = CATEGORIES.map((c) => {
             ) : (
               <p class="topic__empty">Noch keine Beiträge.</p>
             )}
+            <a href={`/kategorien/${t.slug}/`} class="more topic__more">
+              Alle {t.count} {t.count === 1 ? 'Beitrag' : 'Beiträge'} ansehen
+            </a>
           </li>
         ))
       }
@@ -47,96 +47,71 @@ const topics = CATEGORIES.map((c) => {
 </BaseLayout>
 
 <style>
-  .list-head {
-    margin-bottom: 28px;
-  }
-
   .topics {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
+    gap: 20px;
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
   .topic {
-    padding: 22px;
-    border: 1px solid var(--rule);
+    display: flex;
+    flex-direction: column;
+    padding: clamp(28px, 4vw, 40px);
     border-radius: var(--radius-l);
     background: var(--ink-2);
   }
 
-  .topic__head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 12px;
-    color: inherit;
-    text-decoration: none;
-  }
-
-  .topic__head:hover .topic__name {
-    color: var(--link);
+  .topic :global(.topic__icon) {
+    color: var(--ch);
+    margin-bottom: 16px;
   }
 
   .topic__name {
     margin: 0;
-    color: var(--text);
-    font-size: 20px;
-    font-weight: 600;
-  }
-
-  .topic__name::before {
-    width: 10px;
-    height: 10px;
-  }
-
-  .topic__count {
-    color: var(--text-3);
-    font-size: 13px;
-    white-space: nowrap;
+    font-size: 28px;
+    line-height: 1.14;
   }
 
   .topic__desc {
-    margin: 8px 0 16px;
+    margin: 8px 0 20px;
     color: var(--text-2);
-    font-size: 15px;
   }
 
   .topic__posts {
-    margin: 0;
+    margin: 0 0 20px;
     padding: 0;
     list-style: none;
-    border-top: 1px solid var(--rule);
   }
 
   .topic__posts li {
-    border-bottom: 1px solid var(--rule);
-  }
-
-  .topic__posts li:last-child {
-    border-bottom: 0;
+    border-top: 1px solid var(--rule);
   }
 
   .topic__posts a {
     display: block;
-    padding: 10px 0;
+    padding: 12px 0;
     color: var(--text);
     font-size: 15px;
-    text-decoration: none;
   }
 
   .topic__posts a:hover {
     color: var(--link);
+    text-decoration: none;
   }
 
   .topic__empty {
-    margin: 0;
+    margin: 0 0 20px;
     padding-top: 12px;
     border-top: 1px solid var(--rule);
     color: var(--text-3);
-    font-size: 14px;
+    font-size: 15px;
+  }
+
+  .topic__more {
+    margin-top: auto;
   }
 
   @media (max-width: 760px) {

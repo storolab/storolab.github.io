@@ -15,21 +15,22 @@ export const getStaticPaths = (async () => {
 const { label, posts } = Astro.props as { label: string; posts: Post[] };
 ---
 
-<BaseLayout title={`#${label}`} description={`Beiträge mit dem Schlagwort ${label}.`}>
+<BaseLayout title={label} description={`Beiträge mit dem Schlagwort ${label}.`}>
   <div class="container page">
-    <header class="list-head">
-      <h1 class="page-title">#{label}</h1>
+    <header class="page-hero">
+      <h1 class="page-title">{label}.</h1>
       <p class="page-lead">
         {posts.length}
-        {posts.length === 1 ? 'Beitrag' : 'Beiträge'} mit diesem Schlagwort. <a href="/blog/">Alle Beiträge ansehen</a>
+        {posts.length === 1 ? 'Beitrag' : 'Beiträge'} mit diesem Schlagwort.
       </p>
+      <p class="back"><a href="/blog/" class="more">Alle Beiträge</a></p>
     </header>
     <PostGrid posts={posts} />
   </div>
 </BaseLayout>
 
 <style>
-  .list-head {
-    margin-bottom: 28px;
+  .back {
+    margin: 16px 0 0;
   }
 </style>

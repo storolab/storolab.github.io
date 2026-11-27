@@ -1,11 +1,10 @@
 ---
 import { NAV, SITE } from '../config';
 import Icon from './Icon.astro';
-import Mark from './Mark.astro';
 
 interface Props {
   progress?: boolean;
-  /** Kanalfarbe für den Lesefortschritt */
+  /** Themenfarbe für den Lesefortschritt */
   color?: string | undefined;
 }
 const { progress = false, color } = Astro.props;
@@ -15,10 +14,7 @@ const isActive = (href: string) => path.startsWith(href);
 
 <header class="header" data-header data-color={color}>
   <div class="header__inner container">
-    <a href="/" class="brand" aria-label={`${SITE.title}, zur Startseite`}>
-      <Mark size={26} />
-      <span>{SITE.title}</span>
-    </a>
+    <a href="/" class="brand" aria-label={`${SITE.title}, zur Startseite`}>{SITE.title}</a>
 
     <nav class="nav" aria-label="Hauptnavigation">
       <ul>
@@ -35,14 +31,12 @@ const isActive = (href: string) => path.startsWith(href);
     </nav>
 
     <div class="header__tools">
-      <button type="button" class="search-btn" data-search-open aria-label="Suche öffnen">
-        <Icon name="search" size={16} stroke={2} />
-        <span class="search-btn__label">Suchen</span>
-        <kbd class="search-btn__kbd" data-kbd>Ctrl K</kbd>
+      <button type="button" class="icon-btn" data-search-open aria-label="Suche öffnen">
+        <Icon name="search" size={16} stroke={1.8} />
       </button>
       <button type="button" class="icon-btn" data-theme-toggle aria-label="Design umschalten">
-        <span class="theme-ico theme-ico--sun"><Icon name="sun" size={17} stroke={1.9} /></span>
-        <span class="theme-ico theme-ico--moon"><Icon name="moon" size={17} stroke={1.9} /></span>
+        <span class="theme-ico theme-ico--sun"><Icon name="sun" size={16} stroke={1.8} /></span>
+        <span class="theme-ico theme-ico--moon"><Icon name="moon" size={16} stroke={1.8} /></span>
       </button>
       <button type="button" class="icon-btn menu-btn" data-menu-toggle aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobile-nav">
         <span class="menu-btn__bars" aria-hidden="true"></span>
@@ -73,41 +67,27 @@ const isActive = (href: string) => path.startsWith(href);
     top: 0;
     z-index: 100;
     height: var(--header-h);
-    border-bottom: 1px solid transparent;
-    transition:
-      background 0.2s,
-      border-color 0.2s;
+    background: color-mix(in srgb, var(--ink-2) 80%, transparent);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
     view-transition-name: header;
   }
 
-  .header {
-    background: color-mix(in srgb, var(--ink) 82%, transparent);
-    -webkit-backdrop-filter: blur(16px) saturate(140%);
-    backdrop-filter: blur(16px) saturate(140%);
-  }
-
-  .header[data-scrolled],
-  .header:has([data-mobile-nav]:not([hidden])) {
-    background: color-mix(in srgb, var(--ink) 82%, transparent);
-    -webkit-backdrop-filter: blur(16px) saturate(140%);
-    backdrop-filter: blur(16px) saturate(140%);
-    border-bottom-color: var(--rule);
+  :global(:root[data-theme='light']) .header {
+    background: rgb(255 255 255 / 0.8);
+    box-shadow: 0 1px 0 var(--rule);
   }
 
   .header__inner {
     display: flex;
     align-items: center;
-    gap: 32px;
     height: 100%;
   }
 
   .brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
     color: var(--text);
-    font-size: 17px;
-    font-weight: 650;
+    font-size: 19px;
+    font-weight: 600;
     letter-spacing: -0.02em;
     text-decoration: none;
   }
@@ -117,85 +97,53 @@ const isActive = (href: string) => path.startsWith(href);
   }
 
   .nav {
-    margin-left: auto;
+    flex: 1;
   }
 
   .nav ul {
     display: flex;
-    gap: 4px;
+    justify-content: center;
+    gap: clamp(18px, 3vw, 36px);
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
   .nav a {
-    display: block;
-    padding: 8px 12px;
-    border-radius: var(--radius-s);
-    color: var(--text-2);
-    font-size: 14px;
-    font-weight: 500;
+    color: color-mix(in srgb, var(--text) 80%, transparent);
+    font-size: 12.5px;
+    letter-spacing: -0.01em;
     text-decoration: none;
-    transition: color 0.15s;
+    transition: color 0.2s;
   }
 
-  .nav a:hover {
-    color: var(--text);
-  }
-
+  .nav a:hover,
   .nav a[aria-current='page'] {
     color: var(--text);
-    background: var(--ink-3);
   }
 
   .header__tools {
     display: flex;
     align-items: center;
-    gap: 8px;
-  }
-
-  .search-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    height: 36px;
-    padding: 0 8px 0 12px;
-    border: 1px solid var(--rule);
-    border-radius: var(--radius-m);
-    background: var(--ink-2);
-    color: var(--text-3);
-    font-size: 14px;
-    cursor: pointer;
-    transition:
-      border-color 0.15s,
-      color 0.15s;
-  }
-
-  .search-btn:hover {
-    border-color: var(--rule-strong);
-    color: var(--text-2);
-  }
-
-  .search-btn__label {
-    margin-right: 18px;
+    gap: 4px;
   }
 
   .icon-btn {
     display: grid;
     place-items: center;
-    width: 36px;
-    height: 36px;
+    width: 34px;
+    height: 34px;
     padding: 0;
-    border: 1px solid transparent;
-    border-radius: var(--radius-m);
+    border: 0;
+    border-radius: 50%;
     background: transparent;
-    color: var(--text-2);
+    color: color-mix(in srgb, var(--text) 80%, transparent);
     cursor: pointer;
+    transition: color 0.2s;
   }
 
   .icon-btn:hover {
     color: var(--text);
-    border-color: var(--rule);
   }
 
   .theme-ico {
@@ -216,7 +164,7 @@ const isActive = (href: string) => path.startsWith(href);
   .menu-btn__bars::after {
     display: block;
     width: 16px;
-    height: 1.75px;
+    height: 1.5px;
     border-radius: 2px;
     background: currentColor;
     transition:
@@ -256,67 +204,46 @@ const isActive = (href: string) => path.startsWith(href);
   }
 
   .mobile-nav {
-    border-bottom: 1px solid var(--rule);
     background: var(--ink);
+    border-bottom: 1px solid var(--rule);
   }
 
   .mobile-nav ul {
     display: flex;
     flex-direction: column;
     margin: 0 auto;
-    padding-block: 8px 16px;
+    padding-block: 12px 24px;
     list-style: none;
   }
 
   .mobile-nav a {
     display: block;
-    padding: 14px 0;
-    border-bottom: 1px solid var(--rule);
+    padding: 10px 0;
     color: var(--text);
-    font-size: 18px;
-    font-weight: 550;
-    letter-spacing: -0.01em;
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
     text-decoration: none;
-  }
-
-  .mobile-nav li:last-child a {
-    border-bottom: 0;
-  }
-
-  .mobile-nav a[aria-current='page'] {
-    color: var(--link);
   }
 
   .progress {
     position: absolute;
     left: 0;
-    bottom: -1px;
+    bottom: 0;
     height: 2px;
     width: 100%;
     transform-origin: left;
     transform: scaleX(var(--p, 0));
-    background: var(--ch, var(--ch-blue));
+    background: var(--ch, var(--link));
   }
 
-  @media (max-width: 860px) {
-    .nav,
-    .search-btn__label,
-    .search-btn__kbd {
+  @media (max-width: 760px) {
+    .nav {
       display: none;
     }
 
     .header__tools {
       margin-left: auto;
-      gap: 4px;
-    }
-
-    .search-btn {
-      width: 36px;
-      padding: 0;
-      justify-content: center;
-      border-color: transparent;
-      background: transparent;
-      color: var(--text-2);
     }
 
     .menu-btn {
@@ -329,16 +256,6 @@ const isActive = (href: string) => path.startsWith(href);
   import { initTheme } from '../scripts/theme';
 
   initTheme();
-
-  const header = document.querySelector<HTMLElement>('[data-header]');
-  const onScroll = () => header?.toggleAttribute('data-scrolled', window.scrollY > 8);
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
-
-  // Tastenkürzel passend zum System anzeigen
-  if (/Mac|iPhone|iPad/.test(navigator.userAgent)) {
-    document.querySelectorAll('[data-kbd]').forEach((k) => (k.textContent = '⌘K'));
-  }
 
   // Mobiles Menü
   const menuBtn = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');

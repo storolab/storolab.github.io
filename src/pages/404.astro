@@ -16,7 +16,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <style>
   .nf {
-    max-width: 900px;
+    max-width: 720px;
+    text-align: center;
+  }
+
+  .nf .page-lead {
+    margin-inline: auto;
   }
 
   .nf__code {
@@ -29,7 +34,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   .nf__title {
     margin: 0;
     font-size: clamp(34px, 5vw, 48px);
-    font-weight: 650;
+    font-weight: 600;
     line-height: 1.1;
     letter-spacing: -0.035em;
   }
@@ -37,6 +42,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   .nf__actions {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 12px;
     margin-top: 32px;
   }

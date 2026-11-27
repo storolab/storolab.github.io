@@ -3,6 +3,7 @@ import type { GetStaticPaths } from 'astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostGrid from '../../components/PostGrid.astro';
 import CategoryFilter from '../../components/CategoryFilter.astro';
+import Icon from '../../components/Icon.astro';
 import { CATEGORIES, type Category } from '../../config';
 import { getPosts, type Post } from '../../lib/posts';
 
@@ -19,8 +20,9 @@ const { category, posts, all } = Astro.props as { category: Category; posts: Pos
 
 <BaseLayout title={category.label} description={category.description} color={category.color}>
   <div class="container page" data-color={category.color}>
-    <header class="list-head">
-      <h1 class="page-title cat-title">{category.label}</h1>
+    <header class="page-hero">
+      <Icon name={category.icon} size={48} stroke={1.5} class="cat-icon" />
+      <h1 class="page-title">{category.label}.</h1>
       <p class="page-lead">{category.description}</p>
     </header>
     <div class="list-filter">
@@ -31,25 +33,12 @@ const { category, posts, all } = Astro.props as { category: Category; posts: Pos
 </BaseLayout>
 
 <style>
-  .list-head {
-    margin-bottom: 28px;
+  .page-hero :global(.cat-icon) {
+    margin: 0 auto 20px;
+    color: var(--ch);
   }
 
   .list-filter {
-    margin-bottom: 24px;
-  }
-
-  .cat-title {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
-
-  .cat-title::before {
-    content: '';
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    background: var(--ch);
+    margin-bottom: 40px;
   }
 </style>

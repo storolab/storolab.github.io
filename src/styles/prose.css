@@ -1,8 +1,9 @@
 /* Typografie für Beiträge und Textseiten */
 
 .prose {
-  font-size: 17px;
-  line-height: 1.75;
+  font-size: 19px;
+  line-height: 1.58;
+  letter-spacing: -0.005em;
   color: var(--text-2);
   overflow-wrap: break-word;
 }
@@ -26,11 +27,12 @@
 
 .prose h2 {
   font-size: 1.45em;
-  font-weight: 650;
+  font-weight: 600;
+  letter-spacing: -0.015em;
 }
 
 .prose h3 {
-  font-size: 1.2em;
+  font-size: 1.15em;
   font-weight: 600;
 }
 
@@ -49,15 +51,11 @@
 }
 
 .prose a {
-  color: var(--text);
-  text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--ch, var(--link)) 70%, transparent);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
+  color: var(--link);
 }
 
 .prose a:hover {
-  text-decoration-color: var(--ch, var(--link));
+  text-decoration: underline;
 }
 
 .prose ul,
@@ -70,7 +68,7 @@
 }
 
 .prose li::marker {
-  color: var(--ch, var(--text-3));
+  color: var(--text-3);
 }
 
 .prose ol > li::marker {
@@ -79,10 +77,10 @@
 
 .prose blockquote {
   margin-inline: 0;
-  padding: 4px 0 4px 22px;
-  border-left: 2px solid var(--ch, var(--rule-strong));
+  padding: 20px 24px;
+  border-radius: var(--radius-m);
+  background: var(--ink-2);
   color: var(--text);
-  font-size: 1.05em;
 }
 
 .prose hr {
@@ -124,7 +122,6 @@
 
 .prose :not(pre) > code {
   padding: 0.12em 0.4em;
-  border: 1px solid var(--rule);
   border-radius: 5px;
   background: var(--ink-2);
   color: var(--text);
@@ -139,7 +136,6 @@
 
 .prose details {
   padding: 14px 18px;
-  border: 1px solid var(--rule);
   border-radius: var(--radius-m);
   background: var(--ink-2);
 }
@@ -168,7 +164,6 @@
 
 .prose .code {
   margin-top: 1.5em;
-  border: 1px solid var(--rule);
   border-radius: var(--radius-m);
   background: var(--ink-2);
   overflow: hidden;
@@ -217,7 +212,6 @@
 
 .prose > pre {
   margin-top: 1.5em;
-  border: 1px solid var(--rule);
   border-radius: var(--radius-m);
   background: var(--ink-2) !important;
 }
@@ -239,5 +233,5 @@
   height: 16px;
   margin: 0 10px 0 0;
   vertical-align: -2px;
-  accent-color: var(--ch, var(--ch-blue));
+  accent-color: var(--btn-bg);
 }

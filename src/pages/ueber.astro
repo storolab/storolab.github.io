@@ -24,23 +24,22 @@ const focus = [
 ---
 
 <BaseLayout title="Über mich" description={`Wer hinter ${SITE.title} steht: beruflicher Werdegang und Schwerpunkte.`}>
-  <div class="container page about">
-    <header class="about__head">
-      <h1 class="page-title">Über mich</h1>
+  <div class="container page">
+    <header class="page-hero">
+      <h1 class="page-title">Über mich.</h1>
       <p class="page-lead">
-        Ich leite den Bereich Operations & Support bei einem Schweizer IT-Dienstleister. Mein Alltag dreht sich um
-        Microsoft 365, den Betrieb von Kundenumgebungen und zunehmend um KI. Unter dem Namen {SITE.author} schreibe ich auf,
-        was ich dabei lerne.
+        Ich leite den Bereich Operations & Support bei einem Schweizer IT-Dienstleister. Unter dem Namen {SITE.author}
+        schreibe ich auf, was ich dabei lerne.
       </p>
       <div class="about__actions">
         <a href={SOCIAL.linkedin} class="btn btn--primary" rel="me noopener" target="_blank">LinkedIn-Profil</a>
-        <a href="/kontakt/" class="btn">Kontakt</a>
+        <a href="/kontakt/" class="more">Kontakt aufnehmen</a>
       </div>
     </header>
 
     <div class="about__grid">
-      <section aria-labelledby="career-title">
-        <h2 id="career-title" class="about__h2">Werdegang</h2>
+      <section class="panel" aria-labelledby="career-title">
+        <h2 id="career-title" class="panel__title">Werdegang</h2>
         <ol class="timeline">
           {
             career.map((c) => (
@@ -52,28 +51,32 @@ const focus = [
             ))
           }
         </ol>
+      </section>
 
-        <h2 class="about__h2 about__h2--spaced">Ausbildung</h2>
-        <ul class="plain">
+      <section class="panel" aria-labelledby="focus-title">
+        <h2 id="focus-title" class="panel__title">Schwerpunkte</h2>
+        <ul class="list">
+          {focus.map((f) => <li>{f}</li>)}
+        </ul>
+      </section>
+
+      <section class="panel" aria-labelledby="edu-title">
+        <h2 id="edu-title" class="panel__title">Ausbildung</h2>
+        <ul class="list">
           {
             education.map((e) => (
               <li>
-                <span class="plain__title">{e.title}</span>
-                {e.detail && <span class="plain__detail">{e.detail}</span>}
+                <span class="list__title">{e.title}</span>
+                {e.detail && <span class="list__detail">{e.detail}</span>}
               </li>
             ))
           }
         </ul>
       </section>
 
-      <section aria-labelledby="focus-title">
-        <h2 id="focus-title" class="about__h2">Schwerpunkte</h2>
-        <ul class="focus">
-          {focus.map((f) => <li>{f}</li>)}
-        </ul>
-
-        <h2 class="about__h2 about__h2--spaced">Über diese Seite</h2>
-        <p class="about__text">
+      <section class="panel" aria-labelledby="site-title">
+        <h2 id="site-title" class="panel__title">Über diese Seite</h2>
+        <p class="panel__text">
           Die Beiträge stammen aus echten Projekten und aus dem Betrieb. Kunden nenne ich nicht, und wo ich mich auf
           Herstellerangaben stütze, steht die Quelle dabei. Kein Newsletter, kein Tracking. Neue Beiträge gibt es im <a
             href="/rss.xml">RSS-Feed</a
@@ -85,69 +88,50 @@ const focus = [
 </BaseLayout>
 
 <style>
-  .about__head {
-    padding-bottom: 32px;
-    margin-bottom: 40px;
-    border-bottom: 1px solid var(--rule);
-  }
-
   .about__actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 24px;
+    align-items: center;
+    justify-content: center;
+    gap: 16px 28px;
+    margin-top: 32px;
   }
 
   .about__grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: clamp(32px, 6vw, 72px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
   }
 
-  .about__h2 {
-    margin: 0 0 16px;
-    font-size: 18px;
-    font-weight: 600;
+  .panel {
+    padding: clamp(28px, 4vw, 40px);
+    border-radius: var(--radius-l);
+    background: var(--ink-2);
   }
 
-  .about__h2--spaced {
-    margin-top: 40px;
+  .panel__title {
+    margin: 0 0 20px;
+    font-size: 24px;
+    line-height: 1.17;
   }
 
   .timeline {
     margin: 0;
     padding: 0;
     list-style: none;
-    border-left: 1px solid var(--rule-strong);
   }
 
   .timeline__item {
-    position: relative;
     display: flex;
     flex-direction: column;
     gap: 2px;
-    padding: 0 0 22px 22px;
+    padding: 14px 0;
+    border-top: 1px solid var(--rule);
   }
 
-  .timeline__item:last-child {
-    padding-bottom: 0;
-  }
-
-  .timeline__item::before {
-    content: '';
-    position: absolute;
-    left: -5px;
-    top: 6px;
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: var(--ink);
-    border: 2px solid var(--text-3);
-  }
-
-  .timeline__item:first-child::before {
-    border-color: var(--ch-blue);
-    background: var(--ch-blue);
+  .timeline__item:first-child {
+    padding-top: 0;
+    border-top: 0;
   }
 
   .timeline__period {
@@ -165,56 +149,35 @@ const focus = [
     font-size: 15px;
   }
 
-  .plain {
+  .list {
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .plain li {
+  .list li {
     display: flex;
     flex-direction: column;
     gap: 2px;
     padding: 12px 0;
     border-top: 1px solid var(--rule);
-  }
-
-  .plain li:last-child {
-    border-bottom: 1px solid var(--rule);
-  }
-
-  .plain__title {
     color: var(--text);
-    font-weight: 500;
+    font-size: 17px;
   }
 
-  .plain__detail {
+  .list li:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .list__detail {
     color: var(--text-3);
     font-size: 14px;
   }
 
-  .focus {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .focus li {
-    padding: 12px 16px;
-    border: 1px solid var(--rule);
-    border-radius: var(--radius-m);
-    background: var(--ink-2);
-    color: var(--text);
-    font-size: 15px;
-  }
-
-  .about__text {
+  .panel__text {
     margin: 0;
     color: var(--text-2);
-    font-size: 16px;
   }
 
   @media (max-width: 760px) {

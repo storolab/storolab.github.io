@@ -17,9 +17,8 @@ const count = (slug: string) => posts.filter((p) => p.data.category === slug).le
   </a>
   {
     CATEGORIES.map((c) => (
-      <a href={`/kategorien/${c.slug}/`} class="pill" data-color={c.color} aria-current={active === c.slug ? 'page' : undefined}>
-        <span class="channel">{c.label}</span>
-        <span class="filter__n">{count(c.slug)}</span>
+      <a href={`/kategorien/${c.slug}/`} class="pill" aria-current={active === c.slug ? 'page' : undefined}>
+        {c.label} <span class="filter__n">{count(c.slug)}</span>
       </a>
     ))
   }
@@ -29,19 +28,24 @@ const count = (slug: string) => posts.filter((p) => p.data.category === slug).le
   .filter {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .filter .pill {
-    gap: 8px;
-  }
-
-  .filter .channel {
-    color: inherit;
+    justify-content: center;
+    gap: 4px;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 4px;
+    border-radius: 980px;
+    background: var(--ink-2);
   }
 
   .filter__n {
-    color: var(--text-3);
+    opacity: 0.6;
     font-variant-numeric: tabular-nums;
+  }
+
+  @media (max-width: 560px) {
+    .filter {
+      border-radius: var(--radius-l);
+    }
   }
 </style>

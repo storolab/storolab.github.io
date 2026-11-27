@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Storo – Design-System
-   Dunkles Nachtblau als Grund, drei Kanalfarben = Kategorien.
+   Storo – Design-System im Stil von apple.com
+   Schrift: Systemschrift (auf Apple-Geräten SF Pro), sonst Inter.
    ========================================================================== */
 
 @view-transition {
@@ -10,41 +10,45 @@
 :root {
   color-scheme: dark;
 
-  --font-sans: 'Geist Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-display: var(--font-sans);
-  --font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Helvetica Neue', 'Inter Variable',
+    'Segoe UI', Arial, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', 'Inter Variable', 'Segoe UI',
+    Arial, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, 'Cascadia Code', Consolas, monospace;
 
-  /* Grundfarben (dunkel = Standard) */
-  --ink: #0b0d12;
-  --ink-2: #12151c;
-  --ink-3: #1a1e27;
-  --rule: #232733;
-  --rule-strong: #343a49;
-  --text: #ecedf1;
-  --text-2: #a4a9b6;
-  --text-3: #6f7584;
-  --link: #8ab4ff;
-  --focus: #8ab4ff;
+  /* Dunkel (Standard) – wie Apples Pro-Seiten */
+  --ink: #000000;
+  --ink-2: #1d1d1f;
+  --ink-3: #2c2c2e;
+  --rule: #333336;
+  --rule-strong: #48484a;
+  --text: #f5f5f7;
+  --text-2: #a1a1a6;
+  --text-3: #86868b;
+  --link: #2997ff;
+  --focus: #2997ff;
 
-  /* Themenfarben */
-  --ch-blue: #60a5fa;
-  --ch-green: #34d399;
-  --ch-orange: #fbbf24;
-  --ch-red: #f87171;
-  --ch-yellow: #facc15;
-  --ch-purple: #a78bfa;
-  --ch-gray: #94a3b8;
+  /* Themenfarben (Apple-Systemfarben) */
+  --ch-blue: #2997ff;
+  --ch-green: #30d158;
+  --ch-orange: #ff9f0a;
+  --ch-red: #ff453a;
+  --ch-yellow: #ffd60a;
+  --ch-purple: #bf5af2;
+  --ch-gray: #98989d;
 
-  --btn-bg: #ecedf1;
-  --btn-text: #0b0d12;
+  --btn-bg: #0071e3;
+  --btn-text: #ffffff;
 
-  --radius-s: 6px;
-  --radius-m: 10px;
-  --radius-l: 14px;
+  --radius-s: 8px;
+  --radius-m: 12px;
+  --radius-l: 18px;
+  --radius-xl: 28px;
 
-  --container: 1120px;
+  --container: 1024px;
+  --container-wide: 1200px;
   --gutter: clamp(20px, 4vw, 32px);
-  --header-h: 64px;
+  --header-h: 48px;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -52,26 +56,23 @@
 :root[data-theme='light'] {
   color-scheme: light;
   --ink: #ffffff;
-  --ink-2: #f6f7f9;
-  --ink-3: #eef0f3;
-  --rule: #e4e7ec;
-  --rule-strong: #cfd4dc;
-  --text: #0f1219;
-  --text-2: #4b5262;
-  --text-3: #737a8a;
-  --link: #2563eb;
-  --focus: #2563eb;
+  --ink-2: #f5f5f7;
+  --ink-3: #e8e8ed;
+  --rule: #d2d2d7;
+  --rule-strong: #b0b0b5;
+  --text: #1d1d1f;
+  --text-2: #6e6e73;
+  --text-3: #86868b;
+  --link: #0066cc;
+  --focus: #0071e3;
 
-  --ch-blue: #2563eb;
-  --ch-green: #059669;
-  --ch-orange: #d97706;
-  --ch-red: #dc2626;
-  --ch-yellow: #ca8a04;
-  --ch-purple: #7c3aed;
-  --ch-gray: #64748b;
-
-  --btn-bg: #0f1219;
-  --btn-text: #ffffff;
+  --ch-blue: #0071e3;
+  --ch-green: #248a3d;
+  --ch-orange: #bf4800;
+  --ch-red: #d70015;
+  --ch-yellow: #b25000;
+  --ch-purple: #8944ab;
+  --ch-gray: #6e6e73;
 }
 
 /* ---------- Reset & Basis ---------- */
@@ -95,8 +96,9 @@ body {
   display: flex;
   flex-direction: column;
   font-family: var(--font-sans);
-  font-size: 16px;
-  line-height: 1.6;
+  font-size: 17px;
+  line-height: 1.47;
+  letter-spacing: -0.012em;
   color: var(--text);
   background: var(--ink);
   -webkit-font-smoothing: antialiased;
@@ -108,14 +110,12 @@ main {
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--ch-blue) 40%, transparent);
-  color: var(--text);
+  background: color-mix(in srgb, var(--link) 35%, transparent);
 }
 
 img,
 svg,
-video,
-canvas {
+video {
   display: block;
   max-width: 100%;
 }
@@ -127,7 +127,6 @@ a {
 
 a:hover {
   text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 button,
@@ -136,6 +135,7 @@ textarea,
 select {
   font: inherit;
   color: inherit;
+  letter-spacing: inherit;
 }
 
 :focus-visible {
@@ -149,7 +149,8 @@ h2,
 h3 {
   font-family: var(--font-display);
   color: var(--text);
-  letter-spacing: -0.025em;
+  font-weight: 600;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 
@@ -167,14 +168,14 @@ h3 {
 
 .skip-link {
   position: fixed;
-  top: 10px;
-  left: 10px;
+  top: 8px;
+  left: 8px;
   z-index: 1000;
   padding: 8px 14px;
-  border-radius: var(--radius-s);
+  border-radius: 980px;
   background: var(--btn-bg);
   color: var(--btn-text);
-  font-weight: 600;
+  font-size: 14px;
   translate: 0 -200%;
   transition: translate 0.2s var(--ease-out);
 }
@@ -192,33 +193,34 @@ h3 {
   padding-inline: var(--gutter);
 }
 
-.page {
-  padding-block: clamp(40px, 6vw, 72px) clamp(56px, 8vw, 96px);
+.container--wide {
+  max-width: var(--container-wide);
 }
 
-.page-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 20px 40px;
-  padding-bottom: 28px;
-  margin-bottom: 8px;
-  border-bottom: 1px solid var(--rule);
+.page {
+  padding-block: clamp(48px, 8vw, 96px) clamp(64px, 9vw, 112px);
+}
+
+/* Zentrierter Seitenkopf wie auf apple.com */
+.page-hero {
+  max-width: 760px;
+  margin: 0 auto clamp(40px, 6vw, 64px);
+  text-align: center;
 }
 
 .page-title {
   margin: 0;
-  font-size: clamp(34px, 5vw, 48px);
-  font-weight: 650;
-  line-height: 1.1;
-  letter-spacing: -0.035em;
+  font-size: clamp(40px, 6vw, 64px);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
 }
 
 .page-lead {
-  margin: 12px 0 0;
-  max-width: 60ch;
-  font-size: 17px;
+  margin: 16px auto 0;
+  max-width: 40ch;
+  font-size: clamp(19px, 2.2vw, 24px);
+  line-height: 1.35;
+  letter-spacing: 0;
   color: var(--text-2);
 }
 
@@ -226,7 +228,7 @@ h3 {
   color: var(--text-3);
 }
 
-/* ---------- Kanal-Farben ---------- */
+/* ---------- Themenfarben ---------- */
 
 [data-color='blue'] {
   --ch: var(--ch-blue);
@@ -250,58 +252,62 @@ h3 {
   --ch: var(--ch-gray);
 }
 
-/* Kategorie-Kennzeichnung: farbiger Punkt + Name */
+/* Thema als farbige Überzeile, wie «Neu» auf apple.com */
 .channel {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--text-2);
+  display: inline-block;
+  color: var(--ch, var(--text-2));
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
+  letter-spacing: -0.005em;
   text-decoration: none;
-  white-space: nowrap;
-}
-
-.channel::before {
-  content: '';
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--ch, var(--ch-gray));
 }
 
 a.channel:hover {
-  color: var(--text);
-  text-decoration: none;
+  text-decoration: underline;
 }
 
-/* ---------- Buttons ---------- */
+/* ---------- Links & Buttons ---------- */
+
+/* «Mehr erfahren ›» */
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--link);
+  font-size: 17px;
+  white-space: nowrap;
+}
+
+.more::after {
+  content: '›';
+  font-size: 1.15em;
+  line-height: 1;
+  translate: 0 -0.03em;
+}
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  height: 40px;
-  padding: 0 16px;
-  border: 1px solid var(--rule-strong);
-  border-radius: var(--radius-m);
-  background: transparent;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 980px;
+  background: var(--ink-3);
   color: var(--text);
-  font-size: 14px;
-  font-weight: 550;
+  font-size: 17px;
+  font-weight: 400;
   text-decoration: none;
   cursor: pointer;
   transition:
-    background 0.15s,
-    border-color 0.15s,
+    background 0.2s,
     transform 0.1s;
 }
 
 .btn:hover {
-  background: var(--ink-3);
-  border-color: var(--text-3);
   text-decoration: none;
+  background: color-mix(in srgb, var(--ink-3) 85%, var(--text));
 }
 
 .btn:active {
@@ -309,46 +315,42 @@ a.channel:hover {
 }
 
 .btn--primary {
-  border-color: transparent;
   background: var(--btn-bg);
   color: var(--btn-text);
 }
 
 .btn--primary:hover {
-  background: color-mix(in srgb, var(--btn-bg) 88%, var(--ch-blue));
-  border-color: transparent;
+  background: #0077ed;
 }
 
 .btn--sm {
-  height: 34px;
-  padding: 0 12px;
-  font-size: 13px;
+  min-height: 34px;
+  padding: 0 16px;
+  font-size: 14px;
 }
 
+/* Segment-Steuerung (Filter) */
 .pill {
   display: inline-flex;
   align-items: center;
-  height: 32px;
-  padding: 0 12px;
-  border: 1px solid var(--rule);
-  border-radius: 999px;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 16px;
+  border-radius: 980px;
   color: var(--text-2);
-  font-size: 13.5px;
-  font-weight: 500;
+  font-size: 14px;
   text-decoration: none;
   transition:
-    border-color 0.15s,
+    background 0.15s,
     color 0.15s;
 }
 
 a.pill:hover {
-  border-color: var(--rule-strong);
   color: var(--text);
   text-decoration: none;
 }
 
 .pill[aria-current='page'] {
-  border-color: var(--text);
   background: var(--text);
   color: var(--ink);
 }
@@ -367,7 +369,7 @@ kbd {
   border-radius: 5px;
   font-family: var(--font-sans);
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-3);
 }
 
@@ -381,18 +383,18 @@ kbd {
 
 .field label {
   font-size: 14px;
-  font-weight: 550;
+  font-weight: 500;
   color: var(--text-2);
 }
 
 .input,
 .textarea {
   width: 100%;
-  padding: 12px 14px;
+  padding: 14px 16px;
   border: 1px solid var(--rule);
   border-radius: var(--radius-m);
   background: var(--ink-2);
-  font-size: 16px;
+  font-size: 17px;
   transition:
     border-color 0.15s,
     box-shadow 0.15s;
@@ -401,7 +403,7 @@ kbd {
 .textarea {
   min-height: 200px;
   resize: vertical;
-  line-height: 1.55;
+  line-height: 1.47;
 }
 
 .input::placeholder,
@@ -413,7 +415,7 @@ kbd {
 .textarea:focus {
   outline: none;
   border-color: var(--focus);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 25%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--focus) 25%, transparent);
 }
 
 .input[aria-invalid='true'],
@@ -432,9 +434,9 @@ kbd {
 .checkbox input {
   width: 18px;
   height: 18px;
-  margin-top: 2px;
+  margin-top: 1px;
   flex: none;
-  accent-color: var(--ch-blue);
+  accent-color: var(--btn-bg);
 }
 
 /* ---------- Reduced Motion ---------- */
