@@ -1,5 +1,5 @@
 ---
-title: Willkommen bei Storo
+title: Willkommen im Storo Lab
 description: Worum es hier geht. Microsoft 365, KI und Erfahrungen aus dem IT-Betrieb, ehrlich aufgeschrieben.
 pubDate: 2026-11-25T19:00:00+01:00
 category: notizen
