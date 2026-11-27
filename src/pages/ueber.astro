@@ -1,119 +1,111 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Window from '../components/Window.astro';
-import Logo from '../components/Logo.astro';
-import Icon from '../components/Icon.astro';
 import { SITE, SOCIAL } from '../config';
 import { getPosts } from '../lib/posts';
 
 const posts = await getPosts();
 const since = posts.length ? Math.min(...posts.map((p) => p.data.pubDate.getFullYear())) : new Date().getFullYear();
 
-// Fakten im Stil von "Über diesen Mac" – frei anpassbar
-const specs = [
+// Eckdaten – frei anpassbar
+const facts = [
   ['Autor', SITE.author],
   ['Online seit', String(since)],
   ['Beiträge', String(posts.length)],
-  ['Gebaut mit', 'Astro · TypeScript'],
+  ['Gebaut mit', 'Astro und TypeScript'],
   ['Gehostet auf', 'GitHub Pages'],
 ];
 ---
 
 <BaseLayout title="Über" description={`Über ${SITE.title} und ${SITE.author}.`}>
-  <Window width="narrow" main>
-    <div class="about">
-      <Logo size={128} class="about__logo" />
-      <h1 class="about__title">{SITE.title}</h1>
-      <p class="about__version">Version 1.0 · {SITE.tagline}</p>
-
-      <dl class="about__specs">
-        {
-          specs.map(([k, v]) => (
-            <div>
-              <dt>{k}</dt>
-              <dd>{v}</dd>
-            </div>
-          ))
-        }
-      </dl>
-
-      <div class="about__text">
-        <p>
-          Hallo! Hier schreibt {SITE.author} über Technik, eigene Projekte und Dinge, die beim Arbeiten und Basteln
-          auffallen. Kein Newsletter, kein Tracking – einfach Beiträge.
-        </p>
-      </div>
-
+  <div class="container page about">
+    <div class="about__text">
+      <h1 class="page-title">Über {SITE.title}</h1>
+      <p class="about__lead">
+        Hier schreibt {SITE.author} über Technik, eigene Projekte und Dinge, die beim Arbeiten und Basteln auffallen.
+      </p>
+      <p>
+        Der Name ist Programm: ein kleines Labor, in dem Ideen ausprobiert, gemessen und aufgeschrieben werden. Manches
+        funktioniert auf Anhieb, vieles nicht. Beides landet hier.
+      </p>
+      <p>Kein Newsletter, kein Tracking. Wer dranbleiben will, nimmt den <a href="/rss.xml">RSS-Feed</a>.</p>
       <div class="about__actions">
-        <a href="/kontakt/" class="btn"><Icon name="mail" size={14} /> Kontakt</a>
-        <a href={SOCIAL.github} class="btn" rel="me noopener" target="_blank"><Icon name="github" size={14} /> GitHub</a>
+        <a href="/kontakt/" class="btn btn--primary">Nachricht schreiben</a>
+        <a href={SOCIAL.github} class="btn" rel="me noopener" target="_blank">GitHub</a>
       </div>
     </div>
-  </Window>
+
+    <dl class="facts">
+      {
+        facts.map(([k, v]) => (
+          <div>
+            <dt>{k}</dt>
+            <dd>{v}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
 </BaseLayout>
 
 <style>
   .about {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    padding: 12px 0 6px;
-  }
-
-  .about :global(.about__logo) {
-    border-radius: 28px;
-    filter: drop-shadow(0 16px 30px rgb(10 132 255 / 0.3));
-  }
-
-  .about__title {
-    margin: 20px 0 2px;
-    font-family: var(--font-display);
-    font-size: 34px;
-    font-weight: 750;
-    letter-spacing: -0.03em;
-  }
-
-  .about__version {
-    margin: 0;
-    font-size: 13px;
-    color: var(--text-3);
-  }
-
-  .about__specs {
     display: grid;
-    gap: 6px;
-    margin: 26px 0;
-    font-size: 13px;
-  }
-
-  .about__specs div {
-    display: grid;
-    grid-template-columns: 120px 1fr;
-    gap: 14px;
-    text-align: left;
-  }
-
-  .about__specs dt {
-    text-align: right;
-    font-weight: 600;
-    color: var(--text);
-  }
-
-  .about__specs dd {
-    margin: 0;
-    color: var(--text-2);
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: clamp(40px, 7vw, 96px);
+    align-items: start;
   }
 
   .about__text {
-    max-width: 52ch;
+    max-width: 60ch;
+    font-size: 18px;
     color: var(--text-2);
-    font-size: 15px;
+  }
+
+  .about__text p {
+    margin: 0 0 1em;
+  }
+
+  .about__lead {
+    margin-top: 28px !important;
+    font-size: clamp(21px, 2.4vw, 26px);
+    line-height: 1.4;
+    color: var(--text);
   }
 
   .about__actions {
     display: flex;
-    gap: 10px;
-    margin-top: 18px;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  .facts {
+    margin: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .facts div {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .facts dt {
+    color: var(--text-3);
+  }
+
+  .facts dd {
+    margin: 0;
+    color: var(--text);
+    font-weight: 500;
+    text-align: right;
+  }
+
+  @media (max-width: 860px) {
+    .about {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 </style>

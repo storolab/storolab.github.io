@@ -3,7 +3,7 @@ import type { GetStaticPaths } from 'astro';
 import { render } from 'astro:content';
 import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Window from '../../components/Window.astro';
+import Signal from '../../components/Signal.astro';
 import Icon from '../../components/Icon.astro';
 import '../../styles/prose.css';
 import { SITE } from '../../config';
@@ -22,107 +22,98 @@ const { Content, headings } = await render(post);
 const cat = getCategory(post.data.category);
 const minutes = readingTime(post.body);
 const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
-const ogImage = post.data.cover?.src;
+const showToc = toc.length > 2;
 ---
 
 <BaseLayout
   title={post.data.title}
   description={post.data.description}
   type="article"
-  image={ogImage}
+  image={post.data.cover?.src}
   publishedTime={post.data.pubDate}
   modifiedTime={post.data.updatedDate}
+  color={cat.color}
   progress
 >
-  <Window title={post.data.title} subtitle={cat.label} width="wide" main>
-    <Fragment slot="toolbar">
-      <button type="button" class="btn" data-share aria-label="Link teilen">
-        <Icon name="link" size={14} /> <span data-share-label>Link kopieren</span>
-      </button>
-    </Fragment>
-
-    <div class:list={['post', { 'post--toc': toc.length > 2 }]}>
-      <article class="post__article" data-pagefind-body data-pagefind-meta={`category:${cat.label}`}>
-        <header class="post__header">
-          <a class="tag" href={`/kategorien/${cat.slug}/`} data-color={cat.color} data-pagefind-ignore>
-            <span class="tag-dot"></span>{cat.label}
-          </a>
-          <h1 class="post__title">{post.data.title}</h1>
-          <p class="post__lead">{post.data.description}</p>
-          <p class="post__meta" data-pagefind-ignore>
-            <span>{SITE.author}</span>
-            <span aria-hidden="true">·</span>
-            <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
-            {
-              post.data.updatedDate && (
-                <>
-                  <span aria-hidden="true">·</span>
-                  <span>
-                    aktualisiert <time datetime={post.data.updatedDate.toISOString()}>{formatDate(post.data.updatedDate)}</time>
-                  </span>
-                </>
-              )
-            }
-            <span aria-hidden="true">·</span>
-            <span>{minutes} Min. Lesezeit</span>
-          </p>
-        </header>
-
+  <article class="article" data-color={cat.color}>
+    <header class="article__head container">
+      <a class="channel" href={`/kategorien/${cat.slug}/`}>{cat.label}</a>
+      <h1 class="article__title" data-pagefind-meta="title">{post.data.title}</h1>
+      <p class="article__lead">{post.data.description}</p>
+      <div class="article__meta">
+        <span>{SITE.author}</span>
+        <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
         {
-          post.data.cover && (
-            <figure class="post__cover">
-              <Image src={post.data.cover} alt={post.data.coverAlt ?? ''} widths={[800, 1400]} sizes="(max-width: 900px) 100vw, 900px" loading="eager" />
-            </figure>
+          post.data.updatedDate && (
+            <span>
+              Aktualisiert am <time datetime={post.data.updatedDate.toISOString()}>{formatDate(post.data.updatedDate)}</time>
+            </span>
           )
         }
+        <span>{minutes} Min. Lesezeit</span>
+        <button type="button" class="share" data-share>
+          <Icon name="link" size={15} /> <span data-share-label>Link kopieren</span>
+        </button>
+      </div>
+    </header>
 
-        <div class="prose">
-          <Content />
+    <div class="container">
+      <figure class="article__cover">
+        {
+          post.data.cover ? (
+            <Image src={post.data.cover} alt={post.data.coverAlt ?? ''} widths={[800, 1400, 2000]} sizes="(max-width: 1240px) 100vw, 1160px" loading="eager" />
+          ) : (
+            <Signal seed={post.id} shape={cat.signal} color={cat.color} />
+          )
+        }
+      </figure>
+
+      <div class:list={['article__body', { 'article__body--toc': showToc }]}>
+        <div class="article__content" data-pagefind-body data-pagefind-meta={`category:${cat.label}`}>
+          <div class="prose">
+            <Content />
+          </div>
+
+          {
+            post.data.tags.length > 0 && (
+              <footer class="article__tags" data-pagefind-ignore>
+                <span class="muted">Schlagwörter</span>
+                {post.data.tags.map((t) => (
+                  <a class="pill" href={`/tags/${tagSlug(t)}/`}>
+                    #{t}
+                  </a>
+                ))}
+              </footer>
+            )
+          }
         </div>
 
         {
-          post.data.tags.length > 0 && (
-            <footer class="post__tags" data-pagefind-ignore>
-              {post.data.tags.map((t) => (
-                <a class="tag" href={`/tags/${tagSlug(t)}/`}>
-                  #{t}
-                </a>
-              ))}
-            </footer>
+          showToc && (
+            <aside class="toc" aria-label="Inhaltsverzeichnis">
+              <p class="toc__title">Auf dieser Seite</p>
+              <ol>
+                {toc.map((h) => (
+                  <li class={`toc__d${h.depth}`}>
+                    <a href={`#${h.slug}`} data-toc-link={h.slug}>
+                      {h.text}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </aside>
           )
         }
-      </article>
-
-      {
-        toc.length > 2 && (
-          <aside class="toc" aria-label="Inhaltsverzeichnis">
-            <p class="eyebrow">Inhalt</p>
-            <ol>
-              {toc.map((h) => (
-                <li class={`toc__d${h.depth}`}>
-                  <a href={`#${h.slug}`} data-toc-link={h.slug}>
-                    {h.text}
-                  </a>
-                </li>
-              ))}
-            </ol>
-            <a href="#inhalt" class="toc__top">
-              <Icon name="arrow-up" size={13} /> Nach oben
-            </a>
-          </aside>
-        )
-      }
+      </div>
     </div>
-  </Window>
+  </article>
 
   {
     (newer || older) && (
-      <nav class="sibling-nav" aria-label="Weitere Beiträge">
+      <nav class="siblings container" aria-label="Weitere Beiträge">
         {older ? (
           <a href={postUrl(older)} class="sibling">
-            <span class="sibling__dir">
-              <Icon name="arrow-left" size={13} /> Älter
-            </span>
+            <span class="sibling__dir">Älterer Beitrag</span>
             <span class="sibling__title">{older.data.title}</span>
           </a>
         ) : (
@@ -130,9 +121,7 @@ const ogImage = post.data.cover?.src;
         )}
         {newer ? (
           <a href={postUrl(newer)} class="sibling sibling--next">
-            <span class="sibling__dir">
-              Neuer <Icon name="arrow-right" size={13} />
-            </span>
+            <span class="sibling__dir">Neuerer Beitrag</span>
             <span class="sibling__title">{newer.data.title}</span>
           </a>
         ) : (
@@ -144,102 +133,126 @@ const ogImage = post.data.cover?.src;
 </BaseLayout>
 
 <style>
-  .post {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    justify-content: center;
-    gap: 48px;
-  }
-
-  .post--toc {
-    grid-template-columns: minmax(0, 70ch) 220px;
-  }
-
-  .post__article {
-    min-width: 0;
-    max-width: 70ch;
-    margin-inline: auto;
-    width: 100%;
-  }
-
-  .post__header {
+  .article__head {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 12px;
-    padding-bottom: 26px;
-    margin-bottom: 30px;
-    border-bottom: 1px solid var(--separator);
+    gap: 18px;
+    padding-top: clamp(40px, 7vw, 88px);
   }
 
-  .post__title {
-    margin: 4px 0 0;
-    font-family: var(--font-display);
-    font-size: clamp(30px, 5vw, 46px);
-    font-weight: 800;
-    line-height: 1.08;
-    letter-spacing: -0.035em;
-    text-wrap: balance;
-  }
-
-  .post__lead {
+  .article__title {
     margin: 0;
-    font-size: 19px;
-    line-height: 1.5;
+    max-width: 22ch;
+    font-size: clamp(38px, 6.2vw, 76px);
+    font-weight: 780;
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  .article__lead {
+    margin: 0;
+    max-width: 52ch;
+    font-size: clamp(18px, 2vw, 22px);
+    line-height: 1.45;
     color: var(--text-2);
     text-wrap: pretty;
   }
 
-  .post__meta {
+  .article__meta {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
-    margin: 4px 0 0;
-    font-size: 13px;
+    align-items: center;
+    gap: 8px 24px;
     color: var(--text-3);
+    font-size: 14px;
   }
 
-  .post__cover {
-    margin: 0 0 32px;
+  .share {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text-2);
+    font-size: 14px;
+    cursor: pointer;
   }
 
-  .post__cover :global(img) {
+  .share:hover {
+    border-color: var(--rule-strong);
+    color: var(--text);
+  }
+
+  .article__cover {
+    height: clamp(140px, 18vw, 220px);
+    margin: 40px 0 clamp(40px, 6vw, 64px);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-l);
+    overflow: hidden;
+  }
+
+  .article__cover :global(img) {
     width: 100%;
-    height: auto;
-    border-radius: var(--radius-card);
-    box-shadow: var(--shadow-card);
+    height: 100%;
+    object-fit: cover;
   }
 
-  .post__tags {
+  .article__body {
+    display: grid;
+    grid-template-columns: minmax(0, 68ch);
+    gap: 64px;
+  }
+
+  .article__body--toc {
+    grid-template-columns: minmax(0, 68ch) 240px;
+    justify-content: space-between;
+  }
+
+  .article__tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 40px;
-    padding-top: 20px;
-    border-top: 1px solid var(--separator);
+    align-items: center;
+    gap: 8px;
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    font-size: 14px;
+  }
+
+  .article__tags .muted {
+    margin-right: 6px;
   }
 
   .toc {
     position: sticky;
-    top: calc(var(--menubar-h) + 24px);
+    top: calc(var(--header-h) + 32px);
     align-self: start;
-    font-size: 13px;
+    font-size: 14px;
+  }
+
+  .toc__title {
+    margin: 0 0 10px;
+    color: var(--text);
+    font-weight: 600;
   }
 
   .toc ol {
-    margin: 8px 0 14px;
+    margin: 0;
     padding: 0;
     list-style: none;
-    border-left: 1px solid var(--separator);
+    border-left: 1px solid var(--rule);
   }
 
   .toc a {
     display: block;
-    padding: 4px 0 4px 12px;
     margin-left: -1px;
+    padding: 5px 0 5px 14px;
     border-left: 2px solid transparent;
     color: var(--text-3);
-    line-height: 1.35;
+    line-height: 1.4;
     text-decoration: none;
   }
 
@@ -248,71 +261,57 @@ const ogImage = post.data.cover?.src;
   }
 
   .toc a[aria-current='true'] {
-    color: var(--accent);
-    border-left-color: var(--accent);
-    font-weight: 600;
+    border-left-color: var(--ch);
+    color: var(--text);
   }
 
   .toc__d3 a {
-    padding-left: 24px;
+    padding-left: 28px;
   }
 
-  .toc__top {
-    display: inline-flex !important;
-    align-items: center;
-    gap: 5px;
-    padding-left: 0 !important;
-    border: 0 !important;
-  }
-
-  .sibling-nav {
-    width: 100%;
-    max-width: 1180px;
+  .siblings {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 18px;
+    gap: 24px;
+    padding-block: clamp(56px, 8vw, 96px);
   }
 
   .sibling {
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    padding: 16px 20px;
-    border-radius: var(--radius-card);
-    background: var(--window-bg);
-    -webkit-backdrop-filter: var(--blur);
-    backdrop-filter: var(--blur);
-    box-shadow: var(--shadow-card);
+    gap: 6px;
+    padding: 24px 0;
+    border-top: 1px solid var(--rule-strong);
     color: var(--text);
     text-decoration: none;
-    transition: transform 0.2s var(--ease-out);
   }
 
   .sibling:hover {
     text-decoration: none;
-    transform: translateY(-2px);
+    border-top-color: var(--text);
   }
 
   .sibling--next {
-    text-align: right;
     align-items: flex-end;
+    text-align: right;
   }
 
   .sibling__dir {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    font-size: 12px;
     color: var(--text-3);
+    font-size: 14px;
   }
 
   .sibling__title {
-    font-weight: 650;
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
   }
 
   @media (max-width: 1100px) {
-    .post--toc {
-      grid-template-columns: minmax(0, 1fr);
+    .article__body--toc {
+      grid-template-columns: minmax(0, 68ch);
     }
 
     .toc {
@@ -320,41 +319,41 @@ const ogImage = post.data.cover?.src;
     }
   }
 
-  @media (max-width: 600px) {
-    .sibling-nav {
+  @media (max-width: 640px) {
+    .siblings {
       grid-template-columns: 1fr;
+    }
+
+    .sibling--next {
+      align-items: flex-start;
+      text-align: left;
     }
   }
 </style>
 
 <script>
-  // Code-Blöcke als Terminal-Fenster mit Kopieren-Button
+  // Code-Blöcke: Sprache anzeigen und Kopieren-Button ergänzen
   document.querySelectorAll<HTMLPreElement>('.prose pre').forEach((pre) => {
     const wrap = document.createElement('div');
-    wrap.className = 'code-window';
+    wrap.className = 'code';
     const bar = document.createElement('div');
-    bar.className = 'code-window__bar';
-    bar.innerHTML = '<span class="code-window__dots"><span></span><span></span><span></span></span>';
+    bar.className = 'code__bar';
     const lang = document.createElement('span');
-    lang.className = 'code-window__lang';
+    lang.className = 'code__lang';
     const l = pre.dataset.language;
-    lang.textContent = l && l !== 'plaintext' ? l : '';
+    lang.textContent = l && l !== 'plaintext' ? l : 'Code';
     const copy = document.createElement('button');
     copy.type = 'button';
-    copy.className = 'code-window__copy';
+    copy.className = 'code__copy';
     copy.textContent = 'Kopieren';
     copy.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(pre.innerText);
-        copy.textContent = 'Kopiert ✓';
-        copy.toggleAttribute('data-copied', true);
+        copy.textContent = 'Kopiert';
       } catch {
-        copy.textContent = 'Fehler';
+        copy.textContent = 'Kopieren nicht möglich';
       }
-      setTimeout(() => {
-        copy.textContent = 'Kopieren';
-        copy.removeAttribute('data-copied');
-      }, 1800);
+      setTimeout(() => (copy.textContent = 'Kopieren'), 1800);
     });
     bar.append(lang, copy);
     pre.replaceWith(wrap);
@@ -365,10 +364,9 @@ const ogImage = post.data.cover?.src;
   document.querySelectorAll<HTMLButtonElement>('[data-share]').forEach((btn) => {
     const label = btn.querySelector('[data-share-label]');
     btn.addEventListener('click', async () => {
-      const data = { title: document.title, url: location.href };
       if (navigator.share && matchMedia('(pointer: coarse)').matches) {
         try {
-          await navigator.share(data);
+          await navigator.share({ title: document.title, url: location.href });
         } catch {
           /* abgebrochen */
         }
@@ -376,7 +374,7 @@ const ogImage = post.data.cover?.src;
       }
       try {
         await navigator.clipboard.writeText(location.href);
-        if (label) label.textContent = 'Kopiert ✓';
+        if (label) label.textContent = 'Link kopiert';
         setTimeout(() => label && (label.textContent = 'Link kopieren'), 1800);
       } catch {
         /* ignore */
@@ -388,7 +386,7 @@ const ogImage = post.data.cover?.src;
   const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]')];
   if (links.length) {
     const map = new Map(links.map((a) => [a.dataset.tocLink, a]));
-    const observer = new IntersectionObserver(
+    const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
           if (!e.isIntersecting) continue;
@@ -400,7 +398,7 @@ const ogImage = post.data.cover?.src;
     );
     links.forEach((a) => {
       const el = document.getElementById(a.dataset.tocLink ?? '');
-      if (el) observer.observe(el);
+      if (el) io.observe(el);
     });
   }
 </script>

@@ -1,166 +1,126 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Window from '../components/Window.astro';
-import Icon from '../components/Icon.astro';
 import { CONTACT, SITE } from '../config';
 
 const configured = CONTACT.web3formsKey.length > 0;
 ---
 
 <BaseLayout title="Kontakt" description={`Nachricht an ${SITE.author} senden.`}>
-  <Window title="Neue Nachricht" width="narrow" main>
-    <h1 class="sr-only">Kontakt</h1>
-
-    <form class="mail" data-contact-form data-key={CONTACT.web3formsKey} data-prefix={CONTACT.subjectPrefix} novalidate>
-      <div class="mail__row">
-        <label for="c-name">Von:</label>
-        <input id="c-name" name="name" class="mail__input" autocomplete="name" placeholder="Dein Name" required maxlength="120" />
-      </div>
-      <div class="mail__row">
-        <label for="c-email">E-Mail:</label>
-        <input id="c-email" name="email" type="email" class="mail__input" autocomplete="email" placeholder="du@beispiel.ch" required maxlength="200" />
-      </div>
-      <div class="mail__row">
-        <label for="c-subject">Betreff:</label>
-        <input id="c-subject" name="subject" class="mail__input" placeholder="Worum geht's?" required maxlength="160" />
-      </div>
-
-      <label for="c-message" class="sr-only">Nachricht</label>
-      <textarea id="c-message" name="message" class="mail__body" placeholder="Deine Nachricht …" required maxlength="5000"></textarea>
-
-      <!-- Spam-Schutz (Honeypot): für Menschen unsichtbar -->
-      <input type="checkbox" name="botcheck" class="mail__hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
-
-      <div class="mail__footer">
-        <label class="checkbox">
-          <input type="checkbox" name="consent" required />
-          <span>Ich bin einverstanden, dass meine Angaben zur Beantwortung verarbeitet werden. Details in der <a href="/datenschutz/">Datenschutzerklärung</a>.</span>
-        </label>
-        <button type="submit" class="btn btn--primary btn--lg mail__send" data-submit>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z"></path></svg>
-          Senden
-        </button>
-      </div>
-
-      <p class="mail__status" role="status" aria-live="polite" data-status hidden></p>
+  <div class="container page contact">
+    <div class="contact__intro">
+      <h1 class="page-title">Kontakt</h1>
+      <p class="page-lead">Fragen, Ideen oder ein Fehler in einem Beitrag? Schreib mir, ich antworte so bald wie möglich.</p>
       {
         !configured && (
-          <p class="mail__notice">
-            <Icon name="shield" size={14} /> Das Kontaktformular wird gerade eingerichtet und ist bald verfügbar.
-          </p>
+          <p class="contact__notice">Das Kontaktformular wird gerade eingerichtet. Nachrichten können noch nicht gesendet werden.</p>
         )
       }
+    </div>
+
+    <form class="contact__form" data-contact-form data-key={CONTACT.web3formsKey} data-prefix={CONTACT.subjectPrefix} novalidate>
+      <div class="contact__row">
+        <div class="field">
+          <label for="c-name">Name</label>
+          <input id="c-name" name="name" class="input" autocomplete="name" required maxlength="120" />
+        </div>
+        <div class="field">
+          <label for="c-email">E-Mail</label>
+          <input id="c-email" name="email" type="email" class="input" autocomplete="email" required maxlength="200" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="c-subject">Betreff</label>
+        <input id="c-subject" name="subject" class="input" required maxlength="160" />
+      </div>
+      <div class="field">
+        <label for="c-message">Nachricht</label>
+        <textarea id="c-message" name="message" class="textarea" required maxlength="5000"></textarea>
+      </div>
+
+      <!-- Spam-Schutz (Honeypot): für Menschen unsichtbar -->
+      <input type="checkbox" name="botcheck" class="contact__hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+      <label class="checkbox">
+        <input type="checkbox" name="consent" required />
+        <span>Meine Angaben dürfen zur Beantwortung der Anfrage verarbeitet werden. Mehr dazu in der <a href="/datenschutz/">Datenschutzerklärung</a>.</span>
+      </label>
+
+      <div class="contact__submit">
+        <button type="submit" class="btn btn--primary" data-submit>Nachricht senden</button>
+        <p class="contact__status" role="status" aria-live="polite" data-status hidden></p>
+      </div>
     </form>
-  </Window>
+  </div>
 </BaseLayout>
 
 <style>
-  .mail {
+  .contact {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    gap: clamp(40px, 7vw, 96px);
+    align-items: start;
+  }
+
+  .contact__notice {
+    margin: 24px 0 0;
+    padding: 12px 16px;
+    border-left: 2px solid var(--ch-orange);
+    color: var(--text-2);
+    font-size: 15px;
+  }
+
+  .contact__form {
     display: flex;
     flex-direction: column;
-    margin: calc(clamp(20px, 4vw, 40px) * -1);
+    gap: 22px;
   }
 
-  .mail__row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 0 20px;
-    border-bottom: 1px solid var(--separator);
+  .contact__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
   }
 
-  .mail__row label {
-    width: 64px;
-    flex: none;
-    font-size: 13px;
-    color: var(--text-3);
-  }
-
-  .mail__input {
-    flex: 1;
-    min-width: 0;
-    height: 42px;
-    border: 0;
-    background: transparent;
-    font-size: 14px;
-  }
-
-  .mail__input:focus,
-  .mail__body:focus {
-    outline: none;
-  }
-
-  .mail__row:focus-within {
-    background: color-mix(in srgb, var(--accent) 6%, transparent);
-  }
-
-  .mail__body {
-    min-height: 260px;
-    padding: 18px 20px;
-    border: 0;
-    background: transparent;
-    resize: vertical;
-    font-size: 15px;
-    line-height: 1.6;
-  }
-
-  .mail__hp {
+  .contact__hp {
     position: absolute;
     left: -9999px;
   }
 
-  .mail__footer {
+  .contact__submit {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: 18px;
-    padding: 14px 20px;
-    border-top: 1px solid var(--separator);
-    background: var(--titlebar-bg);
+    gap: 12px 20px;
   }
 
-  .mail__send {
-    flex: none;
-  }
-
-  .mail__send[disabled] {
+  .contact__submit .btn[disabled] {
     opacity: 0.6;
     cursor: progress;
   }
 
-  .mail__status {
+  .contact__status {
     margin: 0;
-    padding: 12px 20px;
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 500;
   }
 
-  .mail__status[data-type='ok'] {
-    color: var(--green);
+  .contact__status[data-type='ok'] {
+    color: var(--ch-green);
   }
 
-  .mail__status[data-type='error'] {
-    color: var(--red);
+  .contact__status[data-type='error'] {
+    color: var(--ch-red);
   }
 
-  .mail__notice {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    margin: 0;
-    padding: 10px 20px 14px;
-    font-size: 12px;
-    color: var(--text-3);
+  @media (max-width: 860px) {
+    .contact {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 
-  [aria-invalid='true'] {
-    color: var(--red);
-  }
-
-  @media (max-width: 600px) {
-    .mail__footer {
-      flex-direction: column;
-      align-items: stretch;
+  @media (max-width: 560px) {
+    .contact__row {
+      grid-template-columns: 1fr;
     }
   }
 </style>
@@ -181,7 +141,6 @@ const configured = CONTACT.web3formsKey.length > 0;
     e.preventDefault();
     const key = form.dataset.key ?? '';
 
-    // Validierung
     let firstInvalid: HTMLElement | null = null;
     form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[required]').forEach((el) => {
       const ok = el.type === 'checkbox' ? (el as HTMLInputElement).checked : el.checkValidity() && el.value.trim() !== '';
@@ -195,12 +154,12 @@ const configured = CONTACT.web3formsKey.length > 0;
     }
 
     if (!key) {
-      show('Das Kontaktformular ist noch nicht aktiv. Bitte versuch es später nochmals.', 'error');
+      show('Das Formular ist noch nicht aktiv. Nachrichten können noch nicht gesendet werden.', 'error');
       return;
     }
 
     const fd = new FormData(form);
-    if (fd.get('botcheck')) return; // Bot
+    if (fd.get('botcheck')) return;
 
     const payload = {
       access_key: key,
@@ -213,7 +172,7 @@ const configured = CONTACT.web3formsKey.length > 0;
     };
 
     if (submit) submit.disabled = true;
-    show('Wird gesendet …', 'ok');
+    show('Nachricht wird gesendet …', 'ok');
     try {
       const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
@@ -223,12 +182,12 @@ const configured = CONTACT.web3formsKey.length > 0;
       const json = (await res.json()) as { success?: boolean; message?: string };
       if (res.ok && json.success) {
         form.reset();
-        show('Danke! Deine Nachricht ist angekommen.', 'ok');
+        show('Nachricht gesendet. Danke!', 'ok');
       } else {
-        show(`Senden fehlgeschlagen: ${json.message ?? res.statusText}`, 'error');
+        show(`Nachricht nicht gesendet: ${json.message ?? res.statusText}. Bitte später nochmals versuchen.`, 'error');
       }
     } catch {
-      show('Senden fehlgeschlagen. Bitte prüf deine Verbindung und versuch es nochmals.', 'error');
+      show('Nachricht nicht gesendet: keine Verbindung. Bitte Internetverbindung prüfen und nochmals senden.', 'error');
     } finally {
       if (submit) submit.disabled = false;
     }

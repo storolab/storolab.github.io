@@ -1,6 +1,4 @@
 ---
-import Icon from './Icon.astro';
-
 interface Props {
   prev?: string | undefined;
   next?: string | undefined;
@@ -14,8 +12,8 @@ const { prev, next, current, last } = Astro.props;
   last > 1 && (
     <nav class="pager" aria-label="Seiten">
       {prev ? (
-        <a class="btn" href={prev} rel="prev">
-          <Icon name="arrow-left" size={14} /> Neuere
+        <a class="btn btn--sm" href={prev} rel="prev">
+          Neuere Beiträge
         </a>
       ) : (
         <span />
@@ -24,8 +22,8 @@ const { prev, next, current, last } = Astro.props;
         Seite {current} von {last}
       </span>
       {next ? (
-        <a class="btn" href={next} rel="next">
-          Ältere <Icon name="arrow-right" size={14} />
+        <a class="btn btn--sm" href={next} rel="next">
+          Ältere Beiträge
         </a>
       ) : (
         <span />
@@ -39,7 +37,7 @@ const { prev, next, current, last } = Astro.props;
     display: grid;
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    margin-top: 28px;
+    margin-top: 40px;
   }
 
   .pager > :last-child {
@@ -47,7 +45,7 @@ const { prev, next, current, last } = Astro.props;
   }
 
   .pager__info {
-    font-size: 13px;
+    font-size: 14px;
     color: var(--text-3);
   }
 </style>

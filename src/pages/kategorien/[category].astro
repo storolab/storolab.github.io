@@ -1,9 +1,8 @@
 ---
 import type { GetStaticPaths } from 'astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Window from '../../components/Window.astro';
-import BlogSidebar from '../../components/BlogSidebar.astro';
-import PostGrid from '../../components/PostGrid.astro';
+import PostList from '../../components/PostList.astro';
+import CategoryFilter from '../../components/CategoryFilter.astro';
 import { CATEGORIES, type Category } from '../../config';
 import { getPosts, type Post } from '../../lib/posts';
 
@@ -18,39 +17,32 @@ export const getStaticPaths = (async () => {
 const { category, posts, all } = Astro.props as { category: Category; posts: Post[]; all: Post[] };
 ---
 
-<BaseLayout title={category.label} description={category.description}>
-  <Window title={category.label} subtitle={`${posts.length} Beiträge`} width="wide" main>
-    <BlogSidebar slot="sidebar" posts={all} active={`cat:${category.slug}`} />
-    <header class="list-head" data-color={category.color}>
-      <h1><span class="tag-dot"></span>{category.label}</h1>
-      <p class="muted">{category.description}</p>
+<BaseLayout title={category.label} description={category.description} color={category.color}>
+  <div class="container page" data-color={category.color}>
+    <header class="page-head">
+      <div>
+        <h1 class="page-title cat-title">{category.label}</h1>
+        <p class="page-lead">{category.description}</p>
+      </div>
+      <CategoryFilter posts={all} active={category.slug} />
     </header>
-    <PostGrid posts={posts} />
-  </Window>
+    <PostList posts={posts} hideCategory />
+  </div>
 </BaseLayout>
 
 <style>
-  .list-head {
-    margin-bottom: 22px;
-  }
-
-  .list-head h1 {
+  .cat-title {
     display: flex;
     align-items: center;
-    gap: 12px;
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: 30px;
-    font-weight: 750;
-    letter-spacing: -0.025em;
+    gap: 18px;
   }
 
-  .list-head .tag-dot {
-    width: 16px;
-    height: 16px;
-  }
-
-  .list-head p {
-    margin: 4px 0 0;
+  .cat-title::before {
+    content: '';
+    width: 0.6em;
+    height: 4px;
+    border-radius: 4px;
+    background: var(--ch);
+    box-shadow: 0 0 16px var(--ch);
   }
 </style>

@@ -1,269 +1,148 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Window from '../components/Window.astro';
-import PostCard from '../components/PostCard.astro';
-import PostGrid from '../components/PostGrid.astro';
-import Icon from '../components/Icon.astro';
-import Logo from '../components/Logo.astro';
-import { CATEGORIES, SITE } from '../config';
-import { formatDate, getPosts, postUrl } from '../lib/posts';
+import Scope from '../components/Scope.astro';
+import Signal from '../components/Signal.astro';
+import PostList from '../components/PostList.astro';
+import { formatDate, getCategory, getPosts, postUrl, readingTime } from '../lib/posts';
 
 const posts = await getPosts();
 const featured = posts.find((p) => p.data.featured) ?? posts[0];
-const latest = posts.filter((p) => p !== featured).slice(0, 6);
-const newest = posts.find((p) => p !== featured) ?? posts[0];
-const countFor = (slug: string) => posts.filter((p) => p.data.category === slug).length;
+const rest = posts.filter((p) => p !== featured).slice(0, 4);
+const fcat = featured ? getCategory(featured.data.category) : undefined;
 ---
 
 <BaseLayout>
-  <section class="hero" aria-labelledby="hero-title">
-    <Logo size={84} class="hero__logo" />
-    <h1 id="hero-title" class="hero__title">{SITE.title}</h1>
-    <p class="hero__tagline">{SITE.tagline}</p>
-    <div class="hero__actions">
-      <a href="/blog/" class="btn btn--primary btn--lg">Zum Blog <Icon name="arrow-right" size={15} /></a>
-      <button type="button" class="btn btn--lg" data-spotlight-open>
-        <Icon name="search" size={15} /> Suchen <kbd>⌘K</kbd>
-      </button>
+  <Scope posts={posts} />
+
+  <section class="latest container" aria-labelledby="latest-title">
+    <header class="latest__head">
+      <h2 id="latest-title">Neueste Beiträge</h2>
+      <a href="/blog/" class="btn btn--sm">Alle Beiträge</a>
+    </header>
+
+    <div class="latest__grid">
+      {
+        featured && fcat && (
+          <article class="feature" data-color={fcat.color}>
+            <a href={postUrl(featured)} class="feature__link">
+              <div class="feature__signal">
+                <Signal seed={featured.id} shape={fcat.signal} color={fcat.color} />
+              </div>
+              <div class="feature__body">
+                <span class="channel">{fcat.label}</span>
+                <h3 class="feature__title">{featured.data.title}</h3>
+                <p class="feature__desc">{featured.data.description}</p>
+                <p class="feature__meta">
+                  <time datetime={featured.data.pubDate.toISOString()}>{formatDate(featured.data.pubDate)}</time>,{' '}
+                  {readingTime(featured.body)} Min. Lesezeit
+                </p>
+              </div>
+            </a>
+          </article>
+        )
+      }
+
+      <div class="latest__list">
+        <PostList posts={rest} compact />
+      </div>
     </div>
   </section>
-
-  <section class="widgets" aria-label="Übersicht">
-    <div class="widget widget--stat">
-      <span class="widget__label">Beiträge</span>
-      <span class="widget__big">{posts.length}</span>
-      <span class="widget__foot">in {CATEGORIES.length} Kategorien</span>
-    </div>
-
-    <div class="widget widget--cats">
-      <span class="widget__label">Kategorien</span>
-      <ul>
-        {
-          CATEGORIES.map((c) => (
-            <li>
-              <a href={`/kategorien/${c.slug}/`} data-color={c.color}>
-                <span class="tag-dot" />
-                <span>{c.label}</span>
-                <span class="widget__count">{countFor(c.slug)}</span>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-
-    {
-      newest && (
-        <a class="widget widget--new" href={postUrl(newest)}>
-          <span class="widget__label">
-            <Icon name="sparkles" size={13} /> Neu
-          </span>
-          <span class="widget__headline">{newest.data.title}</span>
-          <span class="widget__foot">{formatDate(newest.data.pubDate)}</span>
-        </a>
-      )
-    }
-  </section>
-
-  {
-    featured && (
-      <Window title="Empfohlen" width="wide" main>
-        <PostCard post={featured} featured />
-      </Window>
-    )
-  }
-
-  <Window title="Neueste Beiträge" subtitle={`${posts.length} insgesamt`} width="wide">
-    <Fragment slot="toolbar">
-      <a href="/blog/" class="btn">Alle anzeigen</a>
-    </Fragment>
-    <PostGrid posts={latest} />
-  </Window>
 </BaseLayout>
 
 <style>
-  .hero {
+  .latest {
+    padding-block: clamp(56px, 7vw, 88px);
+  }
+
+  .latest__head .btn {
+    white-space: nowrap;
+  }
+
+  .latest__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+
+  .latest__head h2 {
+    margin: 0;
+    font-size: clamp(30px, 3.6vw, 42px);
+    font-weight: 750;
+    letter-spacing: -0.03em;
+  }
+
+  .latest__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(32px, 5vw, 64px);
+    align-items: start;
+  }
+
+  .latest__list :global(.posts) {
+    border-top: 1px solid var(--rule);
+  }
+
+  .feature__link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .feature__link:hover {
+    text-decoration: none;
+  }
+
+  .feature__signal {
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-l);
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .feature__link:hover .feature__signal {
+    border-color: color-mix(in srgb, var(--ch) 60%, var(--rule));
+  }
+
+  .feature__body {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    text-align: center;
-    padding: clamp(24px, 6vh, 64px) 12px 8px;
+    align-items: flex-start;
+    gap: 12px;
+    padding-top: 24px;
   }
 
-  .hero :global(.hero__logo) {
-    border-radius: 20px;
-    filter: drop-shadow(0 18px 30px rgb(10 132 255 / 0.35));
-    animation: float 6s ease-in-out infinite;
+  .feature__title {
+    margin: 0;
+    font-size: clamp(30px, 3.6vw, 44px);
+    font-weight: 750;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
   }
 
-  @keyframes float {
-    50% {
-      transform: translateY(-8px) rotate(-2deg);
-    }
+  .feature__link:hover .feature__title {
+    color: color-mix(in srgb, var(--text) 80%, var(--ch));
   }
 
-  .hero__title {
-    margin: 22px 0 6px;
-    font-family: var(--font-display);
-    font-size: clamp(44px, 9vw, 92px);
-    font-weight: 800;
-    line-height: 1;
-    letter-spacing: -0.045em;
-    background: linear-gradient(120deg, var(--text) 30%, var(--accent) 65%, #bf5af2 90%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  .hero__tagline {
-    margin: 8px 0 26px;
-    font-size: clamp(17px, 2.4vw, 22px);
+  .feature__desc {
+    margin: 0;
+    max-width: 52ch;
+    font-size: 18px;
     color: var(--text-2);
   }
 
-  .hero__actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-  }
-
-  .hero__actions kbd {
-    margin-left: 4px;
-  }
-
-  @media (pointer: coarse) {
-    .hero__actions kbd {
-      display: none;
-    }
-  }
-
-  /* macOS-Widgets */
-  .widgets {
-    width: 100%;
-    max-width: 1180px;
-    display: grid;
-    grid-template-columns: 170px 1fr 1.3fr;
-    gap: 18px;
-  }
-
-  .widget {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    min-height: 170px;
-    padding: 16px 18px;
-    border-radius: 22px;
-    background: var(--window-bg);
-    -webkit-backdrop-filter: var(--blur);
-    backdrop-filter: var(--blur);
-    box-shadow: var(--shadow-card);
-    color: var(--text);
-    text-decoration: none;
-  }
-
-  a.widget:hover {
-    text-decoration: none;
-    transform: translateY(-2px);
-  }
-
-  a.widget {
-    transition: transform 0.25s var(--ease-out);
-  }
-
-  .widget__label {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--accent);
-  }
-
-  .widget__big {
-    font-family: var(--font-display);
-    font-size: 64px;
-    font-weight: 300;
-    line-height: 1;
-    letter-spacing: -0.04em;
-    margin-top: auto;
-  }
-
-  .widget__foot {
-    font-size: 12px;
+  .feature__meta {
+    margin: 0;
     color: var(--text-3);
+    font-size: 14px;
   }
 
-  .widget--cats ul {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    margin: 4px 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .widget--cats a {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 6px 8px;
-    border-radius: 9px;
-    color: var(--text);
-    font-weight: 500;
-    text-decoration: none;
-  }
-
-  .widget--cats a:hover {
-    background: var(--hover);
-  }
-
-  .widget__count {
-    margin-left: auto;
-    color: var(--text-3);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .widget--new {
-    background:
-      radial-gradient(120% 120% at 100% 0%, rgb(191 90 242 / 0.55), transparent 55%),
-      radial-gradient(120% 120% at 0% 100%, rgb(10 132 255 / 0.6), transparent 60%),
-      linear-gradient(135deg, #3b3ce0, #0a84ff);
-    color: #fff;
-  }
-
-  .widget--new .widget__label,
-  .widget--new .widget__foot {
-    color: rgb(255 255 255 / 0.85);
-  }
-
-  .widget__headline {
-    margin-top: auto;
-    font-family: var(--font-display);
-    font-size: 22px;
-    font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: -0.02em;
-  }
-
-  @media (max-width: 860px) {
-    .widgets {
-      grid-template-columns: 1fr 1fr;
-    }
-
-    .widget--new {
-      grid-column: 1 / -1;
-      order: -1;
-    }
-  }
-
-  @media (max-width: 520px) {
-    .widget {
-      min-height: 140px;
-    }
-
-    .widget__big {
-      font-size: 52px;
+  @media (max-width: 900px) {
+    .latest__grid {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>

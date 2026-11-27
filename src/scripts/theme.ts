@@ -1,61 +1,44 @@
-export type ThemePref = 'auto' | 'light' | 'dark';
+export type Theme = 'dark' | 'light';
 
 const KEY = 'theme';
-const ORDER: ThemePref[] = ['auto', 'light', 'dark'];
-const LABELS: Record<ThemePref, string> = {
-  auto: 'Darstellung: Automatisch',
-  light: 'Darstellung: Hell',
-  dark: 'Darstellung: Dunkel',
-};
 
-const media = window.matchMedia('(prefers-color-scheme: dark)');
-
-export function getPref(): ThemePref {
+export function getTheme(): Theme {
   try {
-    const v = localStorage.getItem(KEY);
-    if (v === 'light' || v === 'dark' || v === 'auto') return v;
+    return localStorage.getItem(KEY) === 'light' ? 'light' : 'dark';
+  } catch {
+    return 'dark';
+  }
+}
+
+function apply(theme: Theme): void {
+  document.documentElement.dataset.theme = theme;
+  document
+    .querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')
+    .forEach((m) => m.setAttribute('content', theme === 'dark' ? '#0a0f1e' : '#f4f6fb'));
+  const label = theme === 'dark' ? 'Helles Design einschalten' : 'Dunkles Design einschalten';
+  document.querySelectorAll<HTMLElement>('[data-theme-toggle]').forEach((btn) => {
+    btn.setAttribute('aria-label', label);
+    btn.setAttribute('title', label);
+  });
+  window.dispatchEvent(new CustomEvent('themechange', { detail: { theme } }));
+}
+
+export function setTheme(theme: Theme): void {
+  try {
+    localStorage.setItem(KEY, theme);
   } catch {
     /* Storage nicht verfügbar */
   }
-  return 'auto';
+  apply(theme);
 }
 
-function apply(pref: ThemePref): void {
-  const dark = pref === 'dark' || (pref === 'auto' && media.matches);
-  const root = document.documentElement;
-  root.dataset.theme = dark ? 'dark' : 'light';
-  root.dataset.themePref = pref;
-  document
-    .querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')
-    .forEach((m) => m.setAttribute('content', dark ? '#1e1e20' : '#f5f5f7'));
-  document.querySelectorAll<HTMLElement>('[data-theme-toggle]').forEach((btn) => {
-    btn.setAttribute('aria-label', LABELS[pref]);
-    btn.setAttribute('title', LABELS[pref]);
-  });
-  window.dispatchEvent(new CustomEvent('themechange', { detail: { pref, dark } }));
-}
-
-export function setPref(pref: ThemePref): void {
-  try {
-    localStorage.setItem(KEY, pref);
-  } catch {
-    /* ignore */
-  }
-  apply(pref);
-}
-
-export function cyclePref(): ThemePref {
-  const next = ORDER[(ORDER.indexOf(getPref()) + 1) % ORDER.length] ?? 'auto';
-  setPref(next);
-  return next;
+export function toggleTheme(): void {
+  setTheme(getTheme() === 'dark' ? 'light' : 'dark');
 }
 
 export function initTheme(): void {
-  apply(getPref());
-  media.addEventListener('change', () => {
-    if (getPref() === 'auto') apply('auto');
-  });
+  apply(getTheme());
   document.querySelectorAll<HTMLElement>('[data-theme-toggle]').forEach((btn) => {
-    btn.addEventListener('click', () => cyclePref());
+    btn.addEventListener('click', toggleTheme);
   });
 }

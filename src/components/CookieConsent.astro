@@ -1,11 +1,10 @@
 ---
 /**
- * Consent-Banner im Stil einer macOS-Mitteilung.
+ * Consent-Banner für optionale Statistik.
  * Wird nur gerendert, wenn in src/config.ts ein Analytics-Anbieter eingetragen ist.
  * Ohne Zustimmung wird kein Tracking-Script geladen.
  */
 import { ANALYTICS } from '../config';
-import Logo from './Logo.astro';
 
 const enabled = ANALYTICS.provider !== null && ANALYTICS.src !== '';
 ---
@@ -23,19 +22,16 @@ const enabled = ANALYTICS.provider !== null && ANALYTICS.src !== '';
       aria-describedby="consent-text"
       hidden
     >
-      <div class="consent__head">
-        <Logo size={20} />
-        <strong id="consent-title">Statistik erlauben?</strong>
-      </div>
+      <strong id="consent-title" class="consent__title">Statistik erlauben?</strong>
       <p id="consent-text">
         Ich möchte anonym messen, welche Beiträge gelesen werden. Das ist freiwillig – ohne Zustimmung wird nichts
         geladen. <a href="/datenschutz/">Datenschutz</a>
       </p>
       <div class="consent__actions">
-        <button type="button" class="btn" data-consent-choice="denied">
+        <button type="button" class="btn btn--sm" data-consent-choice="denied">
           Ablehnen
         </button>
-        <button type="button" class="btn btn--primary" data-consent-choice="granted">
+        <button type="button" class="btn btn--sm btn--primary" data-consent-choice="granted">
           Erlauben
         </button>
       </div>
@@ -46,39 +42,28 @@ const enabled = ANALYTICS.provider !== null && ANALYTICS.src !== '';
 <style>
   .consent {
     position: fixed;
-    top: calc(var(--menubar-h) + 10px);
-    right: 12px;
+    left: 16px;
+    bottom: 16px;
     z-index: 120;
-    width: min(360px, calc(100vw - 24px));
-    padding: 14px 16px;
-    border-radius: 18px;
-    background: var(--window-bg);
-    -webkit-backdrop-filter: var(--blur);
-    backdrop-filter: var(--blur);
-    box-shadow: var(--shadow-pop);
-    font-size: 13px;
-    animation: slide-in 0.4s var(--ease-spring);
+    width: min(380px, calc(100vw - 32px));
+    padding: 18px 20px;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-l);
+    background: var(--ink-2);
+    box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.7);
+    font-size: 14px;
   }
 
   .consent[hidden] {
     display: none;
   }
 
-  @keyframes slide-in {
-    from {
-      opacity: 0;
-      transform: translateX(30px);
-    }
-  }
-
-  .consent__head {
-    display: flex;
-    align-items: center;
-    gap: 8px;
+  .consent__title {
+    font-size: 16px;
   }
 
   .consent p {
-    margin: 8px 0 12px;
+    margin: 6px 0 14px;
     color: var(--text-2);
   }
 

@@ -28,7 +28,7 @@ Geordnet:
 
 ## Code
 
-Code-Blöcke bekommen automatisch Syntax-Highlighting, ein Terminal-Fenster und einen Kopieren-Button.
+Code-Blöcke bekommen automatisch Syntax-Highlighting, eine Sprachangabe und einen Kopieren-Button.
 
 ```ts
 interface Post {

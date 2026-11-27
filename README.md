@@ -1,6 +1,6 @@
 # storolab
 
-Persönliche Website & Blog im macOS-Stil – gebaut mit [Astro](https://astro.build) und TypeScript, gehostet auf GitHub Pages.
+Persönliche Website & Blog – dunkles Design mit Oszilloskop-Startseite, gebaut mit [Astro](https://astro.build) und TypeScript, gehostet auf GitHub Pages.
 
 **Live:** https://storolab.github.io
 
@@ -45,13 +45,13 @@ Fast alles steht in **`src/config.ts`**:
 | Was | Wo |
 | --- | --- |
 | Titel, Untertitel, Autorname | `SITE` |
-| Kategorien (Name, Farbe, Beschreibung) | `CATEGORIES` |
-| Menü / Dock | `NAV` |
+| Kategorien (Name, Farbe, Signalform, Beschreibung) | `CATEGORIES` |
+| Menü | `NAV` |
 | Kontaktformular-Key | `CONTACT` |
 | Impressum / Datenschutz-Angaben | `LEGAL` |
 | Optionale Statistik (aktiviert Consent-Banner) | `ANALYTICS` |
 
-Design-Tokens (Farben, Radien, Schatten) stehen in `src/styles/global.css`.
+Design-Tokens (Farben, Schriften, Abstände) stehen in `src/styles/global.css`, das Oszilloskop in `src/scripts/scope.ts`.
 
 ## Kontaktformular aktivieren
 
@@ -64,16 +64,17 @@ Das Formular nutzt [Web3Forms](https://web3forms.com) (gratis bis 250 Nachrichte
 
 ## Features
 
-- macOS-Look: Menüleiste mit Uhr, Fenster mit funktionierenden Ampel-Buttons, Dock mit Vergrösserung, Widgets, Finder-Tags
-- Dark Mode (System / Hell / Dunkel), ohne Aufblitzen beim Laden
-- Spotlight-Suche (⌘K / Ctrl+K / `/`) mit Volltextindex via Pagefind
+- Startseite mit Oszilloskop: jede Kategorie ist ein Kanal mit eigener Farbe und Signalform (`signal` in `CATEGORIES`), die Maus wirkt als Tastkopf
+- Jeder Beitrag bekommt eine eigene, gleichbleibende Signalform als Titelbild (oder ein eigenes Bild via `cover`)
+- Dunkles Design als Standard, hell umschaltbar, ohne Aufblitzen beim Laden
+- Suche (⌘K / Ctrl+K / `/`) mit Volltextindex via Pagefind
 - Kategorien, Tags, Pagination, Entwürfe, Lesezeit, Inhaltsverzeichnis, Lesefortschritt
-- Code-Blöcke im Terminal-Look mit Kopieren-Button, Hell/Dunkel-Syntax-Highlighting
+- Code-Blöcke mit Sprachangabe, Kopieren-Button und Syntax-Highlighting für beide Designs
 - RSS-Feed, Sitemap, robots.txt, Open-Graph-Bilder, Web-Manifest
 - Kein Tracking, keine Cookies, Schriften self-hosted → kein Cookie-Banner nötig
 - Consent-Banner wird automatisch aktiv, sobald Analytics konfiguriert ist
 - View Transitions zwischen Seiten, `prefers-reduced-motion` wird respektiert
-- Mobile: Dock wird zur Tab-Bar
+- Schriften: Bricolage Grotesque (Titel), Geist (Text), Geist Mono (Code), alle self-hosted
 
 ## Befehle
 

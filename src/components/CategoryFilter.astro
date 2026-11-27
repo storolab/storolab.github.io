@@ -1,0 +1,47 @@
+---
+import { CATEGORIES } from '../config';
+import type { Post } from '../lib/posts';
+
+interface Props {
+  posts: Post[];
+  /** 'all' oder Slug der aktiven Kategorie */
+  active?: string;
+}
+const { posts, active = 'all' } = Astro.props;
+const count = (slug: string) => posts.filter((p) => p.data.category === slug).length;
+---
+
+<nav class="filter" aria-label="Nach Thema filtern">
+  <a href="/blog/" class="pill" aria-current={active === 'all' ? 'page' : undefined}>
+    Alle <span class="filter__n">{posts.length}</span>
+  </a>
+  {
+    CATEGORIES.map((c) => (
+      <a href={`/kategorien/${c.slug}/`} class="pill" data-color={c.color} aria-current={active === c.slug ? 'page' : undefined}>
+        <span class="channel">{c.label}</span>
+        <span class="filter__n">{count(c.slug)}</span>
+      </a>
+    ))
+  }
+</nav>
+
+<style>
+  .filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .filter .pill {
+    gap: 8px;
+  }
+
+  .filter .channel {
+    color: inherit;
+  }
+
+  .filter__n {
+    color: var(--text-3);
+    font-variant-numeric: tabular-nums;
+  }
+</style>

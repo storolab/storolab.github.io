@@ -1,11 +1,12 @@
 ---
-import '@fontsource-variable/inter';
+import '@fontsource-variable/bricolage-grotesque/opsz.css';
+import '@fontsource-variable/geist';
+import '@fontsource-variable/geist-mono';
 import '../styles/global.css';
 import { SITE } from '../config';
-import MenuBar from '../components/MenuBar.astro';
-import Dock from '../components/Dock.astro';
-import Spotlight from '../components/Spotlight.astro';
+import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import SearchDialog from '../components/SearchDialog.astro';
 import CookieConsent from '../components/CookieConsent.astro';
 
 interface Props {
@@ -17,6 +18,8 @@ interface Props {
   modifiedTime?: Date | undefined;
   noindex?: boolean;
   progress?: boolean;
+  /** Kanalfarbe der Seite (z. B. Kategorie eines Beitrags) */
+  color?: string | undefined;
 }
 
 const {
@@ -28,15 +31,16 @@ const {
   modifiedTime,
   noindex = false,
   progress = false,
+  color,
 } = Astro.props;
 
-const fullTitle = title ? `${title} · ${SITE.title}` : `${SITE.title} – ${SITE.tagline}`;
+const fullTitle = title ? `${title} – ${SITE.title}` : `${SITE.title} – ${SITE.tagline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
 ---
 
 <!doctype html>
-<html lang={SITE.lang} data-theme="light">
+<html lang={SITE.lang} data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -45,21 +49,14 @@ const ogImage = new URL(image, Astro.site);
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
 
-    <!-- Theme vor dem ersten Rendern setzen (verhindert Aufblitzen) -->
+    <!-- Gewähltes Design vor dem ersten Rendern setzen (Standard: dunkel) -->
     <script is:inline>
-      (() => {
-        let p = 'auto';
-        try {
-          p = localStorage.getItem('theme') || 'auto';
-        } catch (e) {}
-        const d = p === 'dark' || (p === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
-        document.documentElement.dataset.theme = d ? 'dark' : 'light';
-        document.documentElement.dataset.themePref = p;
-      })();
+      try {
+        if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';
+      } catch (e) {}
     </script>
 
-    <meta name="theme-color" content="#f5f5f7" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#0a0f1e" />
     <meta name="author" content={SITE.author} />
     <meta name="generator" content={Astro.generator} />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
@@ -70,7 +67,6 @@ const ogImage = new URL(image, Astro.site);
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="application/rss+xml" title={SITE.title} href="/rss.xml" />
 
-    <!-- Open Graph / Social -->
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={SITE.title} />
     <meta property="og:locale" content={SITE.locale.replace('-', '_')} />
@@ -87,21 +83,12 @@ const ogImage = new URL(image, Astro.site);
   </head>
   <body>
     <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
-    <div class="wallpaper" aria-hidden="true">
-      <span class="wallpaper__blob"></span>
-      <span class="wallpaper__blob"></span>
-      <span class="wallpaper__blob"></span>
-    </div>
-
-    <MenuBar progress={progress} />
-
-    <main id="inhalt" class="desktop">
+    <Header progress={progress} color={color} />
+    <main id="inhalt">
       <slot />
-      <Footer />
     </main>
-
-    <Dock />
-    <Spotlight />
+    <Footer />
+    <SearchDialog />
     <CookieConsent />
   </body>
 </html>

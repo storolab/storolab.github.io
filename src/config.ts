@@ -5,13 +5,18 @@
 
 export type CategoryColor = 'red' | 'orange' | 'yellow' | 'green' | 'blue' | 'purple' | 'gray';
 
+/** Signalform des Kanals im Oszilloskop auf der Startseite */
+export type SignalShape = 'square' | 'saw' | 'sine' | 'triangle' | 'pulse';
+
 export interface Category {
   /** URL-Slug, wird im Frontmatter eines Beitrags als `category` verwendet */
   slug: string;
   label: string;
   description: string;
-  /** Farbe im Stil der macOS-Finder-Tags */
+  /** Kanalfarbe (Startseite, Listen, Beiträge) */
   color: CategoryColor;
+  /** Signalform im Oszilloskop */
+  signal: SignalShape;
 }
 
 export const SITE = {
@@ -37,19 +42,18 @@ export const SOCIAL = {
  * Kategorien. Neue Kategorie = neuer Eintrag hier, danach im Beitrag `category: <slug>` setzen.
  */
 export const CATEGORIES: readonly Category[] = [
-  { slug: 'tech', label: 'Tech', description: 'Software, Cloud und alles mit Kabeln.', color: 'blue' },
-  { slug: 'projekte', label: 'Projekte', description: 'Eigene Projekte, Builds und Experimente.', color: 'green' },
-  { slug: 'notizen', label: 'Notizen', description: 'Kurze Gedanken, Learnings und Fundstücke.', color: 'orange' },
+  { slug: 'tech', label: 'Tech', description: 'Software, Cloud und alles mit Kabeln.', color: 'blue', signal: 'square' },
+  { slug: 'projekte', label: 'Projekte', description: 'Eigene Projekte, Builds und Experimente.', color: 'green', signal: 'saw' },
+  { slug: 'notizen', label: 'Notizen', description: 'Kurze Gedanken, Learnings und Fundstücke.', color: 'orange', signal: 'sine' },
 ] as const;
 
 export const CATEGORY_SLUGS = CATEGORIES.map((c) => c.slug) as [string, ...string[]];
 
 export const NAV = [
-  { href: '/', label: 'Start', icon: 'home' },
-  { href: '/blog/', label: 'Blog', icon: 'blog' },
-  { href: '/kategorien/', label: 'Kategorien', icon: 'folder' },
-  { href: '/ueber/', label: 'Über', icon: 'user' },
-  { href: '/kontakt/', label: 'Kontakt', icon: 'mail' },
+  { href: '/blog/', label: 'Blog' },
+  { href: '/kategorien/', label: 'Themen' },
+  { href: '/ueber/', label: 'Über' },
+  { href: '/kontakt/', label: 'Kontakt' },
 ] as const;
 
 /**

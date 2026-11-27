@@ -22,10 +22,10 @@ Die Website ist komplett statisch und läuft auf GitHub Pages. Jeder Beitrag ist
 Ein paar Details, auf die ich Wert gelegt habe:
 
 - **Kein Tracking, keine Cookies.** Darum gibt es auch kein Cookie-Banner.
-- **Dark Mode**, der sich nach deinem System richtet – oder oben rechts in der Menüleiste umschaltbar ist.
+- **Dunkles Design** als Standard, oben rechts auf hell umschaltbar.
 - **Suche** mit <kbd>⌘</kbd> <kbd>K</kbd> (bzw. <kbd>Ctrl</kbd> <kbd>K</kbd>), komplett im Browser.
 - **RSS-Feed**, falls du lieber im Feed-Reader liest.
 
-> Tipp: Die Ampel-Knöpfe oben links in jedem Fenster funktionieren. Probier mal Gelb und Grün.
+> Tipp: Fahr auf der Startseite mit der Maus über die Signale. Jedes Thema hat seinen eigenen Kanal mit eigener Signalform.
 
 Bis bald!

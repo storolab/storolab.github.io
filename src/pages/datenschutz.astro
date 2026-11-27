@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Window from '../components/Window.astro';
 import LegalField from '../components/LegalField.astro';
 import '../styles/prose.css';
 import { ANALYTICS, CONTACT, LEGAL, SITE } from '../config';
@@ -11,7 +10,7 @@ const contactActive = CONTACT.web3formsKey.length > 0;
 ---
 
 <BaseLayout title="Datenschutz" description="Datenschutzerklärung">
-  <Window title="Datenschutz" width="normal" main>
+  <div class="container page">
     <article class="prose legal">
       <h1>Datenschutzerklärung</h1>
       <p>
@@ -92,26 +91,28 @@ const contactActive = CONTACT.web3formsKey.length > 0;
       </p>
       <p class="legal__date">Stand: {formatDate(new Date(LEGAL.lastUpdated))} · {SITE.title}</p>
     </article>
-  </Window>
+  </div>
 </BaseLayout>
 
 <style>
   .legal {
-    margin-inline: auto;
-    font-size: 15.5px;
+    max-width: 68ch;
+    font-size: 17px;
   }
 
   .legal h1 {
-    margin: 0;
+    margin: 0 0 0.6em;
     font-family: var(--font-display);
-    font-size: 32px;
-    letter-spacing: -0.025em;
+    font-size: clamp(40px, 6vw, 64px);
+    font-weight: 750;
+    line-height: 1;
+    letter-spacing: -0.035em;
     color: var(--text);
   }
 
   .legal h2 {
-    font-size: 1.15em;
-    margin-top: 1.8em;
+    font-size: 1.3em;
+    margin-top: 2em;
   }
 
   .legal__date {

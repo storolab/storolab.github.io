@@ -1,55 +1,109 @@
 ---
-import { ANALYTICS, SITE, SOCIAL } from '../config';
-import Icon from './Icon.astro';
+import { ANALYTICS, NAV, SITE, SOCIAL } from '../config';
+import Mark from './Mark.astro';
 
 const year = new Date().getFullYear();
 const analytics = ANALYTICS.provider !== null && ANALYTICS.src !== '';
 ---
 
 <footer class="footer">
-  <span>© {year} {SITE.title}</span>
-  <nav aria-label="Rechtliches">
-    <a href="/impressum/">Impressum</a>
-    <a href="/datenschutz/">Datenschutz</a>
-    {analytics && <a href="#" data-consent-open>Cookie-Einstellungen</a>}
-    <a href="/rss.xml" class="footer__icon" aria-label="RSS-Feed"><Icon name="rss" size={14} /></a>
-    <a href={SOCIAL.github} class="footer__icon" aria-label="GitHub" rel="me noopener" target="_blank"><Icon name="github" size={14} /></a>
-  </nav>
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <a href="/" class="footer__logo"><Mark size={22} /> {SITE.title}</a>
+      <p>{SITE.tagline}</p>
+    </div>
+
+    <nav class="footer__col" aria-label="Seiten">
+      {NAV.map((n) => <a href={n.href}>{n.label}</a>)}
+    </nav>
+
+    <nav class="footer__col" aria-label="Weiteres">
+      <a href="/rss.xml">RSS-Feed</a>
+      <a href={SOCIAL.github} rel="me noopener" target="_blank">GitHub</a>
+      <a href="/impressum/">Impressum</a>
+      <a href="/datenschutz/">Datenschutz</a>
+      {
+        analytics && (
+          <a href="#" data-consent-open>
+            Cookie-Einstellungen
+          </a>
+        )
+      }
+    </nav>
+  </div>
+  <div class="container">
+    <div class="footer__base">
+      <span>© {year} {SITE.title}</span>
+      <span>Ohne Tracking und ohne Cookies.</span>
+    </div>
+  </div>
 </footer>
 
 <style>
   .footer {
-    display: flex;
-    flex-wrap: wrap;
+    margin-top: auto;
+    border-top: 1px solid var(--rule);
+    background: var(--ink-2);
+    font-size: 15px;
+  }
+
+  .footer__inner {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 32px;
+    padding-block: 48px 36px;
+  }
+
+  .footer__logo {
+    display: inline-flex;
     align-items: center;
-    justify-content: center;
-    gap: 8px 18px;
-    padding: 6px 16px;
-    border-radius: 999px;
-    background: var(--menubar-bg);
-    -webkit-backdrop-filter: var(--blur);
-    backdrop-filter: var(--blur);
-    box-shadow: 0 0 0 0.5px var(--separator);
-    font-size: 12px;
-    color: var(--text-2);
+    gap: 10px;
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 750;
+    letter-spacing: -0.03em;
+    text-decoration: none;
   }
 
-  nav {
+  .footer__brand p {
+    margin: 10px 0 0;
+    color: var(--text-3);
+  }
+
+  .footer__col {
     display: flex;
-    align-items: center;
-    gap: 14px;
+    flex-direction: column;
+    gap: 10px;
   }
 
-  a {
+  .footer__col a {
     color: var(--text-2);
+    text-decoration: none;
   }
 
-  a:hover {
+  .footer__col a:hover {
     color: var(--text);
   }
 
-  .footer__icon {
-    display: grid;
-    place-items: center;
+  .footer__base {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 24px;
+    padding-block: 18px 28px;
+    border-top: 1px solid var(--rule);
+    color: var(--text-3);
+    font-size: 13px;
+  }
+
+  @media (max-width: 700px) {
+    .footer__inner {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .footer__brand {
+      grid-column: 1 / -1;
+    }
   }
 </style>
