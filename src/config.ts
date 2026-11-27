@@ -5,18 +5,13 @@
 
 export type CategoryColor = 'red' | 'orange' | 'yellow' | 'green' | 'blue' | 'purple' | 'gray';
 
-/** Signalform des Kanals im Oszilloskop auf der Startseite */
-export type SignalShape = 'square' | 'saw' | 'sine' | 'triangle' | 'pulse';
-
 export interface Category {
   /** URL-Slug, wird im Frontmatter eines Beitrags als `category` verwendet */
   slug: string;
   label: string;
   description: string;
-  /** Kanalfarbe (Startseite, Listen, Beiträge) */
+  /** Themenfarbe (Punkt neben dem Namen) */
   color: CategoryColor;
-  /** Signalform im Oszilloskop */
-  signal: SignalShape;
 }
 
 export const SITE = {
@@ -35,7 +30,7 @@ export const SITE = {
 
 export const SOCIAL = {
   github: 'https://github.com/storolab',
-  // linkedin: 'https://www.linkedin.com/in/…',
+  linkedin: 'https://www.linkedin.com/in/robin-s-236047180/',
   // mastodon: 'https://…',
 } as const;
 
@@ -48,28 +43,24 @@ export const CATEGORIES: readonly Category[] = [
     label: 'Microsoft 365',
     description: 'Exchange, SharePoint, Intune, Teams und der Betrieb eines Tenants.',
     color: 'blue',
-    signal: 'square',
   },
   {
     slug: 'ki',
     label: 'KI',
     description: 'Copilot, Claude, ChatGPT und Automatisierung im Arbeitsalltag.',
     color: 'orange',
-    signal: 'sine',
   },
   {
     slug: 'betrieb',
     label: 'Betrieb',
     description: 'Patching, Backups, Prozesse und was im IT-Betrieb wirklich zählt.',
     color: 'green',
-    signal: 'saw',
   },
   {
     slug: 'notizen',
     label: 'Notizen',
     description: 'Kurze Learnings, Fehlersuchen und Fundstücke.',
     color: 'purple',
-    signal: 'triangle',
   },
 ] as const;
 
@@ -78,7 +69,7 @@ export const CATEGORY_SLUGS = CATEGORIES.map((c) => c.slug) as [string, ...strin
 export const NAV = [
   { href: '/blog/', label: 'Blog' },
   { href: '/kategorien/', label: 'Themen' },
-  { href: '/ueber/', label: 'Über' },
+  { href: '/ueber/', label: 'Über mich' },
   { href: '/kontakt/', label: 'Kontakt' },
 ] as const;
 

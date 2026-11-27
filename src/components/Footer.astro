@@ -19,6 +19,7 @@ const analytics = ANALYTICS.provider !== null && ANALYTICS.src !== '';
 
     <nav class="footer__col" aria-label="Weiteres">
       <a href="/rss.xml">RSS-Feed</a>
+      <a href={SOCIAL.linkedin} rel="me noopener" target="_blank">LinkedIn</a>
       <a href={SOCIAL.github} rel="me noopener" target="_blank">GitHub</a>
       <a href="/impressum/">Impressum</a>
       <a href="/datenschutz/">Datenschutz</a>
@@ -43,8 +44,7 @@ const analytics = ANALYTICS.provider !== null && ANALYTICS.src !== '';
   .footer {
     margin-top: auto;
     border-top: 1px solid var(--rule);
-    background: var(--ink-2);
-    font-size: 15px;
+    font-size: 14px;
   }
 
   .footer__inner {
@@ -59,10 +59,9 @@ const analytics = ANALYTICS.provider !== null && ANALYTICS.src !== '';
     align-items: center;
     gap: 10px;
     color: var(--text);
-    font-family: var(--font-display);
-    font-size: 22px;
-    font-weight: 750;
-    letter-spacing: -0.03em;
+    font-size: 17px;
+    font-weight: 650;
+    letter-spacing: -0.02em;
     text-decoration: none;
   }
 

@@ -1,6 +1,6 @@
 # Storo
 
-Persönliche Website & Blog – dunkles Design mit Oszilloskop-Startseite, gebaut mit [Astro](https://astro.build) und TypeScript, gehostet auf GitHub Pages.
+Persönliche Website & Blog zu Microsoft 365, KI und IT-Betrieb – schlichtes, dunkles Design, gebaut mit [Astro](https://astro.build) und TypeScript, gehostet auf GitHub Pages.
 
 **Live:** https://storolab.github.io
 
@@ -45,13 +45,13 @@ Fast alles steht in **`src/config.ts`**:
 | Was | Wo |
 | --- | --- |
 | Titel, Untertitel, Autorname | `SITE` |
-| Kategorien (Name, Farbe, Signalform, Beschreibung) | `CATEGORIES` |
+| Kategorien (Name, Farbe, Beschreibung) | `CATEGORIES` |
 | Menü | `NAV` |
 | Kontaktformular-Key | `CONTACT` |
 | Impressum / Datenschutz-Angaben | `LEGAL` |
 | Optionale Statistik (aktiviert Consent-Banner) | `ANALYTICS` |
 
-Design-Tokens (Farben, Schriften, Abstände) stehen in `src/styles/global.css`, das Oszilloskop in `src/scripts/scope.ts`.
+Design-Tokens (Farben, Schriften, Abstände) stehen in `src/styles/global.css`.
 
 ## Kontaktformular aktivieren
 
@@ -64,8 +64,8 @@ Das Formular nutzt [Web3Forms](https://web3forms.com) (gratis bis 250 Nachrichte
 
 ## Features
 
-- Startseite mit Oszilloskop: jede Kategorie ist ein Kanal mit eigener Farbe und Signalform (`signal` in `CATEGORIES`), die Maus wirkt als Tastkopf
-- Jeder Beitrag bekommt eine eigene, gleichbleibende Signalform als Titelbild (oder ein eigenes Bild via `cover`)
+- Übersichtliche Startseite: Einleitung, Themenkarten, Raster mit den neuesten Beiträgen
+- Über-mich-Seite mit Werdegang, Ausbildung und Schwerpunkten (`src/pages/ueber.astro`)
 - Dunkles Design als Standard, hell umschaltbar, ohne Aufblitzen beim Laden
 - Suche (⌘K / Ctrl+K / `/`) mit Volltextindex via Pagefind
 - Kategorien, Tags, Pagination, Entwürfe, Lesezeit, Inhaltsverzeichnis, Lesefortschritt
@@ -74,7 +74,7 @@ Das Formular nutzt [Web3Forms](https://web3forms.com) (gratis bis 250 Nachrichte
 - Kein Tracking, keine Cookies, Schriften self-hosted → kein Cookie-Banner nötig
 - Consent-Banner wird automatisch aktiv, sobald Analytics konfiguriert ist
 - View Transitions zwischen Seiten, `prefers-reduced-motion` wird respektiert
-- Schriften: Bricolage Grotesque (Titel), Geist (Text), Geist Mono (Code), alle self-hosted
+- Schriften: Geist und Geist Mono, self-hosted
 
 ## Befehle
 

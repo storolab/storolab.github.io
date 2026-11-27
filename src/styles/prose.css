@@ -1,7 +1,7 @@
 /* Typografie für Beiträge und Textseiten */
 
 .prose {
-  font-size: 18px;
+  font-size: 17px;
   line-height: 1.75;
   color: var(--text-2);
   overflow-wrap: break-word;
@@ -20,23 +20,23 @@
   color: var(--text);
   line-height: 1.2;
   letter-spacing: -0.025em;
-  margin: 2.2em 0 0;
+  margin: 2em 0 0;
   scroll-margin-top: calc(var(--header-h) + 24px);
 }
 
 .prose h2 {
-  font-size: 1.75em;
-  font-weight: 750;
+  font-size: 1.45em;
+  font-weight: 650;
 }
 
 .prose h3 {
-  font-size: 1.3em;
-  font-weight: 700;
+  font-size: 1.2em;
+  font-weight: 600;
 }
 
 .prose h4 {
   font-size: 1.05em;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .prose :where(h2, h3, h4) + * {

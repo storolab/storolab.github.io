@@ -1,111 +1,224 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE, SOCIAL } from '../config';
-import { getPosts } from '../lib/posts';
 
-const posts = await getPosts();
-const since = posts.length ? Math.min(...posts.map((p) => p.data.pubDate.getFullYear())) : new Date().getFullYear();
+// Beruflicher Werdegang – nur berufliche Angaben, keine persönlichen Daten
+const career = [
+  { period: 'seit 2026', role: 'Operations & Support Lead', org: 'Online Consulting AG' },
+  { period: '2024 – 2026', role: 'Deputy Head of Cloud Security & Infrastructure', org: 'Online Consulting AG' },
+  { period: '2022 – 2024', role: 'Head of Service Desk', org: 'Entec AG' },
+];
 
-// Eckdaten – frei anpassbar
-const facts = [
-  ['Autor', SITE.author],
-  ['Themen', 'Microsoft 365, KI, Betrieb'],
-  ['Online seit', String(since)],
-  ['Beiträge', String(posts.length)],
-  ['Gebaut mit', 'Astro und TypeScript'],
-  ['Gehostet auf', 'GitHub Pages'],
+const education = [
+  { title: 'Eidg. dipl. Wirtschaftsinformatiker HF', detail: 'AKAD, 2021' },
+  { title: 'IT-Generalist EFZ', detail: '' },
+];
+
+const focus = [
+  'Microsoft 365: Exchange Online, SharePoint, Intune und Tenant-Betrieb',
+  'IT-Betrieb und Service Management',
+  'Cloud Security und Infrastruktur',
+  'KI-Werkzeuge im Arbeitsalltag',
+  'Führung und Coaching eines Engineering-Teams',
 ];
 ---
 
-<BaseLayout title="Über" description={`Über ${SITE.title} und ${SITE.author}.`}>
+<BaseLayout title="Über mich" description={`Wer hinter ${SITE.title} steht: beruflicher Werdegang und Schwerpunkte.`}>
   <div class="container page about">
-    <div class="about__text">
-      <h1 class="page-title">Über {SITE.title}</h1>
-      <p class="about__lead">
-        Hier schreibt {SITE.author} über Microsoft 365, KI und den IT-Betrieb, aus dem Alltag im Betrieb und aus Kundenprojekten.
+    <header class="about__head">
+      <h1 class="page-title">Über mich</h1>
+      <p class="page-lead">
+        Ich leite den Bereich Operations & Support bei einem Schweizer IT-Dienstleister. Mein Alltag dreht sich um
+        Microsoft 365, den Betrieb von Kundenumgebungen und zunehmend um KI. Unter dem Namen {SITE.author} schreibe ich auf,
+        was ich dabei lerne.
       </p>
-      <p>
-        Es geht um Migrationen, Patching, Automatisierung und KI-Werkzeuge: was funktioniert hat, was nicht, und was andere
-        daraus mitnehmen können. Kunden und Firmen bleiben dabei ungenannt.
-      </p>
-      <p>Kein Newsletter, kein Tracking. Wer dranbleiben will, nimmt den <a href="/rss.xml">RSS-Feed</a>.</p>
       <div class="about__actions">
-        <a href="/kontakt/" class="btn btn--primary">Nachricht schreiben</a>
-        <a href={SOCIAL.github} class="btn" rel="me noopener" target="_blank">GitHub</a>
+        <a href={SOCIAL.linkedin} class="btn btn--primary" rel="me noopener" target="_blank">LinkedIn-Profil</a>
+        <a href="/kontakt/" class="btn">Kontakt</a>
       </div>
-    </div>
+    </header>
 
-    <dl class="facts">
-      {
-        facts.map(([k, v]) => (
-          <div>
-            <dt>{k}</dt>
-            <dd>{v}</dd>
-          </div>
-        ))
-      }
-    </dl>
+    <div class="about__grid">
+      <section aria-labelledby="career-title">
+        <h2 id="career-title" class="about__h2">Werdegang</h2>
+        <ol class="timeline">
+          {
+            career.map((c) => (
+              <li class="timeline__item">
+                <span class="timeline__period">{c.period}</span>
+                <span class="timeline__role">{c.role}</span>
+                <span class="timeline__org">{c.org}</span>
+              </li>
+            ))
+          }
+        </ol>
+
+        <h2 class="about__h2 about__h2--spaced">Ausbildung</h2>
+        <ul class="plain">
+          {
+            education.map((e) => (
+              <li>
+                <span class="plain__title">{e.title}</span>
+                {e.detail && <span class="plain__detail">{e.detail}</span>}
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section aria-labelledby="focus-title">
+        <h2 id="focus-title" class="about__h2">Schwerpunkte</h2>
+        <ul class="focus">
+          {focus.map((f) => <li>{f}</li>)}
+        </ul>
+
+        <h2 class="about__h2 about__h2--spaced">Über diese Seite</h2>
+        <p class="about__text">
+          Die Beiträge stammen aus echten Projekten und aus dem Betrieb. Kunden nenne ich nicht, und wo ich mich auf
+          Herstellerangaben stütze, steht die Quelle dabei. Kein Newsletter, kein Tracking. Neue Beiträge gibt es im <a
+            href="/rss.xml">RSS-Feed</a
+          >.
+        </p>
+      </section>
+    </div>
   </div>
 </BaseLayout>
 
 <style>
-  .about {
-    display: grid;
-    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-    gap: clamp(40px, 7vw, 96px);
-    align-items: start;
-  }
-
-  .about__text {
-    max-width: 60ch;
-    font-size: 18px;
-    color: var(--text-2);
-  }
-
-  .about__text p {
-    margin: 0 0 1em;
-  }
-
-  .about__lead {
-    margin-top: 28px !important;
-    font-size: clamp(21px, 2.4vw, 26px);
-    line-height: 1.4;
-    color: var(--text);
+  .about__head {
+    padding-bottom: 32px;
+    margin-bottom: 40px;
+    border-bottom: 1px solid var(--rule);
   }
 
   .about__actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 32px;
+    gap: 10px;
+    margin-top: 24px;
   }
 
-  .facts {
+  .about__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(32px, 6vw, 72px);
+  }
+
+  .about__h2 {
+    margin: 0 0 16px;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  .about__h2--spaced {
+    margin-top: 40px;
+  }
+
+  .timeline {
     margin: 0;
+    padding: 0;
+    list-style: none;
+    border-left: 1px solid var(--rule-strong);
+  }
+
+  .timeline__item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 0 0 22px 22px;
+  }
+
+  .timeline__item:last-child {
+    padding-bottom: 0;
+  }
+
+  .timeline__item::before {
+    content: '';
+    position: absolute;
+    left: -5px;
+    top: 6px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--ink);
+    border: 2px solid var(--text-3);
+  }
+
+  .timeline__item:first-child::before {
+    border-color: var(--ch-blue);
+    background: var(--ch-blue);
+  }
+
+  .timeline__period {
+    color: var(--text-3);
+    font-size: 13px;
+  }
+
+  .timeline__role {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .timeline__org {
+    color: var(--text-2);
+    font-size: 15px;
+  }
+
+  .plain {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .plain li {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px 0;
     border-top: 1px solid var(--rule);
   }
 
-  .facts div {
-    display: flex;
-    justify-content: space-between;
-    gap: 24px;
-    padding: 16px 0;
+  .plain li:last-child {
     border-bottom: 1px solid var(--rule);
   }
 
-  .facts dt {
-    color: var(--text-3);
-  }
-
-  .facts dd {
-    margin: 0;
+  .plain__title {
     color: var(--text);
     font-weight: 500;
-    text-align: right;
   }
 
-  @media (max-width: 860px) {
-    .about {
+  .plain__detail {
+    color: var(--text-3);
+    font-size: 14px;
+  }
+
+  .focus {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .focus li {
+    padding: 12px 16px;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-m);
+    background: var(--ink-2);
+    color: var(--text);
+    font-size: 15px;
+  }
+
+  .about__text {
+    margin: 0;
+    color: var(--text-2);
+    font-size: 16px;
+  }
+
+  @media (max-width: 760px) {
+    .about__grid {
       grid-template-columns: minmax(0, 1fr);
     }
   }

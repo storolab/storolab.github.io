@@ -17,7 +17,7 @@ Hallo! Hier schreibe ich über die Themen, die mich im Arbeitsalltag beschäftig
 
 ## Wie ich schreibe
 
-Die Beiträge kommen aus echten Projekten und aus dem Betrieb. Kunden und Firmen nenne ich nicht. Wo ich mich auf Herstellerangaben stütze, steht die Quelle dabei.
+Die Beiträge kommen aus echten Projekten und aus dem Betrieb. Kunden nenne ich nicht. Wo ich mich auf Herstellerangaben stütze, steht die Quelle dabei.
 
 Wenn etwas nicht funktioniert hat, steht das auch drin. Davon lernt man meistens mehr.
 

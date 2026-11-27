@@ -1,0 +1,35 @@
+---
+import type { Post } from '../lib/posts';
+import PostCard from './PostCard.astro';
+
+interface Props {
+  posts: Post[];
+  hideCategory?: boolean;
+}
+const { posts, hideCategory = false } = Astro.props;
+---
+
+{
+  posts.length > 0 ? (
+    <div class="grid">
+      {posts.map((p) => (
+        <PostCard post={p} hideCategory={hideCategory} />
+      ))}
+    </div>
+  ) : (
+    <p class="empty">Zu diesem Thema gibt es noch keine Beiträge. Neue Beiträge erscheinen auch im RSS-Feed.</p>
+  )
+}
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: 16px;
+  }
+
+  .empty {
+    padding: 32px 0;
+    color: var(--text-2);
+  }
+</style>

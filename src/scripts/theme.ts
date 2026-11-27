@@ -14,7 +14,7 @@ function apply(theme: Theme): void {
   document.documentElement.dataset.theme = theme;
   document
     .querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')
-    .forEach((m) => m.setAttribute('content', theme === 'dark' ? '#0a0f1e' : '#f4f6fb'));
+    .forEach((m) => m.setAttribute('content', theme === 'dark' ? '#0b0d12' : '#ffffff'));
   const label = theme === 'dark' ? 'Helles Design einschalten' : 'Dunkles Design einschalten';
   document.querySelectorAll<HTMLElement>('[data-theme-toggle]').forEach((btn) => {
     btn.setAttribute('aria-label', label);

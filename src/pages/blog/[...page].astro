@@ -1,7 +1,7 @@
 ---
 import type { GetStaticPaths, PaginateFunction } from 'astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PostList from '../../components/PostList.astro';
+import PostGrid from '../../components/PostGrid.astro';
 import CategoryFilter from '../../components/CategoryFilter.astro';
 import Pagination from '../../components/Pagination.astro';
 import { SITE } from '../../config';
@@ -21,14 +21,24 @@ const title = page.currentPage > 1 ? `Blog, Seite ${page.currentPage}` : 'Blog';
 
 <BaseLayout title={title} description={`Alle Beiträge auf ${SITE.title}.`}>
   <div class="container page">
-    <header class="page-head">
-      <div>
-        <h1 class="page-title">Blog</h1>
-        <p class="page-lead">Alle Beiträge, die neuesten zuerst.</p>
-      </div>
-      <CategoryFilter posts={all} active="all" />
+    <header class="list-head">
+      <h1 class="page-title">Blog</h1>
+      <p class="page-lead">Alle Beiträge, die neuesten zuerst. Filtere nach Thema oder durchsuche alles mit ⌘K.</p>
     </header>
-    <PostList posts={page.data} />
+    <div class="list-filter">
+      <CategoryFilter posts={all} active="all" />
+    </div>
+    <PostGrid posts={page.data} />
     <Pagination prev={page.url.prev} next={page.url.next} current={page.currentPage} last={page.lastPage} />
   </div>
 </BaseLayout>
+
+<style>
+  .list-head {
+    margin-bottom: 28px;
+  }
+
+  .list-filter {
+    margin-bottom: 24px;
+  }
+</style>

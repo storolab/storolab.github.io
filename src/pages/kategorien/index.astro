@@ -1,46 +1,43 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Signal from '../../components/Signal.astro';
 import { CATEGORIES } from '../../config';
-import { formatDate, getPosts, postUrl } from '../../lib/posts';
+import { getPosts, postUrl } from '../../lib/posts';
 
 const posts = await getPosts();
 const topics = CATEGORIES.map((c) => {
   const items = posts.filter((p) => p.data.category === c.slug);
-  return { ...c, count: items.length, latest: items[0] };
+  return { ...c, count: items.length, latest: items.slice(0, 3) };
 });
 ---
 
 <BaseLayout title="Themen" description="Alle Themen im Überblick.">
   <div class="container page">
-    <header class="page-head">
-      <div>
-        <h1 class="page-title">Themen</h1>
-        <p class="page-lead">Jedes Thema hat seinen eigenen Kanal, mit eigener Farbe und Signalform.</p>
-      </div>
+    <header class="list-head">
+      <h1 class="page-title">Themen</h1>
+      <p class="page-lead">Alle Beiträge nach Thema geordnet.</p>
     </header>
 
     <ul class="topics">
       {
         topics.map((t) => (
           <li class="topic" data-color={t.color}>
-            <a href={`/kategorien/${t.slug}/`} class="topic__link">
-              <div class="topic__signal">
-                <Signal seed={`topic-${t.slug}`} shape={t.signal} color={t.color} grid={false} />
-              </div>
-              <div class="topic__body">
-                <h2 class="topic__name">{t.label}</h2>
-                <p class="topic__desc">{t.description}</p>
-              </div>
-              <p class="topic__count">
+            <a href={`/kategorien/${t.slug}/`} class="topic__head">
+              <h2 class="channel topic__name">{t.label}</h2>
+              <span class="topic__count">
                 {t.count} {t.count === 1 ? 'Beitrag' : 'Beiträge'}
-              </p>
+              </span>
             </a>
-            {t.latest && (
-              <p class="topic__latest">
-                Zuletzt: <a href={postUrl(t.latest)}>{t.latest.data.title}</a>
-                <span class="muted">, {formatDate(t.latest.data.pubDate)}</span>
-              </p>
+            <p class="topic__desc">{t.description}</p>
+            {t.latest.length > 0 ? (
+              <ul class="topic__posts">
+                {t.latest.map((p) => (
+                  <li>
+                    <a href={postUrl(p)}>{p.data.title}</a>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p class="topic__empty">Noch keine Beiträge.</p>
             )}
           </li>
         ))
@@ -50,82 +47,101 @@ const topics = CATEGORIES.map((c) => {
 </BaseLayout>
 
 <style>
+  .list-head {
+    margin-bottom: 28px;
+  }
+
   .topics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
   .topic {
-    padding: 32px 0;
-    border-bottom: 1px solid var(--rule);
+    padding: 22px;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-l);
+    background: var(--ink-2);
   }
 
-  .topic__link {
-    display: grid;
-    grid-template-columns: 220px minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 16px 40px;
+  .topic__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
     color: inherit;
     text-decoration: none;
   }
 
-  .topic__link:hover {
-    text-decoration: none;
-  }
-
-  .topic__signal {
-    height: 72px;
-    border-radius: var(--radius-m);
-    overflow: hidden;
-  }
-
-  .topic__signal :global(.signal) {
-    background: transparent;
+  .topic__head:hover .topic__name {
+    color: var(--link);
   }
 
   .topic__name {
     margin: 0;
-    font-size: clamp(32px, 4vw, 48px);
-    font-weight: 750;
-    line-height: 1;
-    letter-spacing: -0.035em;
-    transition: color 0.15s;
+    color: var(--text);
+    font-size: 20px;
+    font-weight: 600;
   }
 
-  .topic__link:hover .topic__name {
-    color: var(--ch);
-  }
-
-  .topic__desc {
-    margin: 8px 0 0;
-    color: var(--text-2);
-    font-size: 17px;
+  .topic__name::before {
+    width: 10px;
+    height: 10px;
   }
 
   .topic__count {
-    margin: 0;
     color: var(--text-3);
+    font-size: 13px;
     white-space: nowrap;
   }
 
-  .topic__latest {
-    margin: 14px 0 0 260px;
-    font-size: 15px;
+  .topic__desc {
+    margin: 8px 0 16px;
     color: var(--text-2);
+    font-size: 15px;
+  }
+
+  .topic__posts {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--rule);
+  }
+
+  .topic__posts li {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .topic__posts li:last-child {
+    border-bottom: 0;
+  }
+
+  .topic__posts a {
+    display: block;
+    padding: 10px 0;
+    color: var(--text);
+    font-size: 15px;
+    text-decoration: none;
+  }
+
+  .topic__posts a:hover {
+    color: var(--link);
+  }
+
+  .topic__empty {
+    margin: 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--rule);
+    color: var(--text-3);
+    font-size: 14px;
   }
 
   @media (max-width: 760px) {
-    .topic__link {
+    .topics {
       grid-template-columns: minmax(0, 1fr);
-    }
-
-    .topic__signal {
-      height: 56px;
-    }
-
-    .topic__latest {
-      margin-left: 0;
     }
   }
 </style>

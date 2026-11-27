@@ -1,7 +1,7 @@
 ---
 import type { GetStaticPaths } from 'astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PostList from '../../components/PostList.astro';
+import PostGrid from '../../components/PostGrid.astro';
 import { collectTags, getPosts, tagSlug, type Post } from '../../lib/posts';
 
 export const getStaticPaths = (async () => {
@@ -17,15 +17,19 @@ const { label, posts } = Astro.props as { label: string; posts: Post[] };
 
 <BaseLayout title={`#${label}`} description={`Beiträge mit dem Schlagwort ${label}.`}>
   <div class="container page">
-    <header class="page-head">
-      <div>
-        <h1 class="page-title">#{label}</h1>
-        <p class="page-lead">
-          {posts.length}
-          {posts.length === 1 ? 'Beitrag' : 'Beiträge'} mit diesem Schlagwort. <a href="/blog/">Alle Beiträge ansehen</a>
-        </p>
-      </div>
+    <header class="list-head">
+      <h1 class="page-title">#{label}</h1>
+      <p class="page-lead">
+        {posts.length}
+        {posts.length === 1 ? 'Beitrag' : 'Beiträge'} mit diesem Schlagwort. <a href="/blog/">Alle Beiträge ansehen</a>
+      </p>
     </header>
-    <PostList posts={posts} />
+    <PostGrid posts={posts} />
   </div>
 </BaseLayout>
+
+<style>
+  .list-head {
+    margin-bottom: 28px;
+  }
+</style>

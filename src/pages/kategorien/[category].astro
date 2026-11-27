@@ -1,7 +1,7 @@
 ---
 import type { GetStaticPaths } from 'astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PostList from '../../components/PostList.astro';
+import PostGrid from '../../components/PostGrid.astro';
 import CategoryFilter from '../../components/CategoryFilter.astro';
 import { CATEGORIES, type Category } from '../../config';
 import { getPosts, type Post } from '../../lib/posts';
@@ -19,30 +19,37 @@ const { category, posts, all } = Astro.props as { category: Category; posts: Pos
 
 <BaseLayout title={category.label} description={category.description} color={category.color}>
   <div class="container page" data-color={category.color}>
-    <header class="page-head">
-      <div>
-        <h1 class="page-title cat-title">{category.label}</h1>
-        <p class="page-lead">{category.description}</p>
-      </div>
-      <CategoryFilter posts={all} active={category.slug} />
+    <header class="list-head">
+      <h1 class="page-title cat-title">{category.label}</h1>
+      <p class="page-lead">{category.description}</p>
     </header>
-    <PostList posts={posts} hideCategory />
+    <div class="list-filter">
+      <CategoryFilter posts={all} active={category.slug} />
+    </div>
+    <PostGrid posts={posts} hideCategory />
   </div>
 </BaseLayout>
 
 <style>
+  .list-head {
+    margin-bottom: 28px;
+  }
+
+  .list-filter {
+    margin-bottom: 24px;
+  }
+
   .cat-title {
     display: flex;
     align-items: center;
-    gap: 18px;
+    gap: 14px;
   }
 
   .cat-title::before {
     content: '';
-    width: 0.6em;
-    height: 4px;
-    border-radius: 4px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
     background: var(--ch);
-    box-shadow: 0 0 16px var(--ch);
   }
 </style>
