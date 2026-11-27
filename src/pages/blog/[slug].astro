@@ -3,7 +3,6 @@ import type { GetStaticPaths } from 'astro';
 import { render } from 'astro:content';
 import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Icon from '../../components/Icon.astro';
 import '../../styles/prose.css';
 import { formatDate, getCategory, getPosts, postUrl, readingTime, tagSlug, type Post } from '../../lib/posts';
 
@@ -28,147 +27,126 @@ const minutes = readingTime(post.body);
   image={post.data.cover?.src}
   publishedTime={post.data.pubDate}
   modifiedTime={post.data.updatedDate}
-  color={cat.color}
   progress
 >
-  <article class="article" data-color={cat.color}>
+  <article class="article container">
     <header class="article__head">
-      <p class="article__eyebrow">
-        <a class="channel" href={`/kategorien/${cat.slug}/`}>{cat.label}</a>
-        <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
-      </p>
+      <ul class="label-row label">
+        <li><a class="channel" href={`/kategorien/${cat.slug}/`}>{cat.label}</a></li>
+        <li><time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time></li>
+        <li>{minutes} Min. Lesezeit</li>
+      </ul>
       <h1 class="article__title" data-pagefind-meta="title">{post.data.title}</h1>
       <p class="article__lead">{post.data.description}</p>
-      <div class="article__meta">
-        <span>{minutes} Min. Lesezeit</span>
-        {
-          post.data.updatedDate && (
-            <span>
-              Aktualisiert am <time datetime={post.data.updatedDate.toISOString()}>{formatDate(post.data.updatedDate)}</time>
-            </span>
-          )
-        }
-        <button type="button" class="share" data-share>
-          <Icon name="link" size={14} /> <span data-share-label>Link kopieren</span>
-        </button>
-      </div>
     </header>
 
     {
       post.data.cover && (
         <figure class="article__cover">
-          <Image src={post.data.cover} alt={post.data.coverAlt ?? ''} widths={[800, 1400, 2000]} sizes="(max-width: 1060px) 100vw, 980px" loading="eager" />
+          <Image src={post.data.cover} alt={post.data.coverAlt ?? ''} widths={[800, 1400, 2000]} sizes="(max-width: 1300px) 100vw, 1240px" loading="eager" />
         </figure>
       )
     }
 
-    <div class="article__body" data-pagefind-body data-pagefind-meta={`category:${cat.label}`}>
-      <div class="prose">
-        <Content />
+    <div class="article__grid">
+      <div class="article__body" data-pagefind-body data-pagefind-meta={`category:${cat.label}`}>
+        <div class="prose">
+          <Content />
+        </div>
       </div>
 
-      {
-        post.data.tags.length > 0 && (
-          <footer class="article__tags" data-pagefind-ignore>
-            {post.data.tags.map((t) => (
-              <a class="tag" href={`/tags/${tagSlug(t)}/`}>
-                {t}
-              </a>
-            ))}
-          </footer>
-        )
-      }
+      <aside class="article__aside" data-pagefind-ignore aria-label="Angaben zum Beitrag">
+        <dl class="facts">
+          <div>
+            <dt class="label">Thema</dt>
+            <dd><a href={`/kategorien/${cat.slug}/`}>{cat.label}</a></dd>
+          </div>
+          <div>
+            <dt class="label">Veröffentlicht</dt>
+            <dd><time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time></dd>
+          </div>
+          {
+            post.data.updatedDate && (
+              <div>
+                <dt class="label">Aktualisiert</dt>
+                <dd>
+                  <time datetime={post.data.updatedDate.toISOString()}>{formatDate(post.data.updatedDate)}</time>
+                </dd>
+              </div>
+            )
+          }
+          <div>
+            <dt class="label">Lesezeit</dt>
+            <dd>{minutes} Minuten</dd>
+          </div>
+          {
+            post.data.tags.length > 0 && (
+              <div>
+                <dt class="label">Schlagwörter</dt>
+                <dd class="facts__tags">
+                  {post.data.tags.map((t) => (
+                    <a href={`/tags/${tagSlug(t)}/`}>{t}</a>
+                  ))}
+                </dd>
+              </div>
+            )
+          }
+        </dl>
+        <button type="button" class="more share" data-share>
+          <span data-share-label>Link kopieren</span>
+        </button>
+      </aside>
     </div>
   </article>
 
   {
     (newer || older) && (
-      <section class="next" aria-label="Weitere Beiträge">
-        <div class="next__inner">
-          {older && (
-            <a href={postUrl(older)} class="sibling">
-              <span class="sibling__dir">Vorheriger Beitrag</span>
-              <span class="sibling__title">{older.data.title}</span>
-            </a>
-          )}
-          {newer && (
-            <a href={postUrl(newer)} class="sibling">
-              <span class="sibling__dir">Nächster Beitrag</span>
-              <span class="sibling__title">{newer.data.title}</span>
-            </a>
-          )}
-        </div>
-      </section>
+      <nav class="next container" aria-label="Weitere Beiträge">
+        {older && (
+          <a href={postUrl(older)} class="sibling">
+            <span class="label">Vorheriger Beitrag</span>
+            <span class="sibling__title">{older.data.title}</span>
+          </a>
+        )}
+        {newer && (
+          <a href={postUrl(newer)} class="sibling sibling--next">
+            <span class="label">Nächster Beitrag</span>
+            <span class="sibling__title">{newer.data.title}</span>
+          </a>
+        )}
+      </nav>
     )
   }
 </BaseLayout>
 
 <style>
   .article {
-    width: 100%;
-    max-width: calc(720px + 2 * var(--gutter));
-    margin: 0 auto;
-    padding: clamp(48px, 8vw, 88px) var(--gutter) clamp(56px, 8vw, 96px);
+    padding-block: clamp(48px, 8vw, 104px) clamp(56px, 8vw, 104px);
   }
 
-  .article__eyebrow {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 6px 14px;
-    margin: 0 0 14px;
-    color: var(--text-3);
-    font-size: 14px;
+  .article__head {
+    max-width: 1000px;
   }
 
   .article__title {
-    margin: 0;
-    font-size: clamp(32px, 5vw, 48px);
-    line-height: 1.08;
-    letter-spacing: -0.02em;
+    margin: clamp(20px, 2.4vw, 32px) 0 0;
+    max-width: 18ch;
+    font-size: clamp(40px, 6.4vw, 88px);
+    line-height: 1;
+    letter-spacing: -0.045em;
   }
 
   .article__lead {
-    margin: 18px 0 0;
+    margin: clamp(20px, 2.4vw, 32px) 0 0;
+    max-width: 52ch;
     color: var(--text-2);
-    font-size: clamp(19px, 2vw, 21px);
-    line-height: 1.4;
-    letter-spacing: 0;
-  }
-
-  .article__meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 20px;
-    margin-top: 24px;
-    padding-bottom: 32px;
-    border-bottom: 1px solid var(--rule);
-    color: var(--text-3);
-    font-size: 14px;
-  }
-
-  .share {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    margin-left: auto;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: var(--link);
-    font-size: 14px;
-    cursor: pointer;
-  }
-
-  .share:hover {
-    text-decoration: underline;
+    font-size: clamp(18px, 1.7vw, 22px);
+    font-weight: 300;
+    line-height: 1.55;
   }
 
   .article__cover {
-    margin: 32px 0 0;
-    border-radius: var(--radius-l);
-    overflow: hidden;
+    margin: clamp(40px, 5vw, 64px) 0 0;
   }
 
   .article__cover :global(img) {
@@ -176,79 +154,121 @@ const minutes = readingTime(post.body);
     height: auto;
   }
 
-  .article__body {
-    padding-top: 36px;
+  .article__grid {
+    display: grid;
+    grid-template-columns: minmax(0, var(--measure)) minmax(200px, 260px);
+    justify-content: space-between;
+    gap: 48px;
+    margin-top: clamp(40px, 5vw, 72px);
+    padding-top: clamp(32px, 4vw, 48px);
+    border-top: 1px solid var(--rule);
   }
 
-  .article__tags {
+  .article__aside {
+    position: sticky;
+    top: calc(var(--header-h) + 32px);
+    align-self: start;
+  }
+
+  .facts {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin: 0 0 28px;
+  }
+
+  .facts dd {
+    margin: 4px 0 0;
+    font-size: 15px;
+    font-weight: 300;
+  }
+
+  .facts a {
+    color: var(--text);
+  }
+
+  .facts a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+
+  .facts__tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 48px;
+    gap: 2px 12px;
   }
 
-  .tag {
-    padding: 6px 14px;
-    border-radius: 980px;
-    background: var(--ink-2);
-    color: var(--text-2);
-    font-size: 13px;
-  }
-
-  .tag:hover {
-    color: var(--text);
-    text-decoration: none;
+  .share {
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
   }
 
   .next {
-    padding-block: clamp(40px, 6vw, 64px);
-    background: var(--ink-2);
-  }
-
-  :global(:root[data-theme='dark']) .next {
-    background: #101011;
-  }
-
-  .next__inner {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-    gap: 20px;
-    max-width: calc(980px + 2 * var(--gutter));
-    margin: 0 auto;
-    padding-inline: var(--gutter);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--rule);
   }
 
   .sibling {
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    padding: 26px 28px;
-    border-radius: var(--radius-l);
-    background: var(--ink);
+    gap: 10px;
+    padding: clamp(32px, 4vw, 56px) 0;
     color: var(--text);
     text-decoration: none;
-    transition: transform 0.3s var(--ease-out);
   }
 
-  :global(:root[data-theme='light']) .sibling {
-    background: #ffffff;
-  }
-
-  .sibling:hover {
-    transform: scale(1.012);
-    text-decoration: none;
-  }
-
-  .sibling__dir {
-    color: var(--text-3);
-    font-size: 13px;
+  .sibling--next {
+    grid-column: 2;
+    align-items: flex-end;
+    text-align: right;
   }
 
   .sibling__title {
-    font-size: 19px;
-    font-weight: 600;
-    line-height: 1.3;
-    letter-spacing: -0.012em;
+    max-width: 26ch;
+    font-size: clamp(20px, 2.2vw, 28px);
+    font-weight: 300;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    transition: opacity 0.2s;
+  }
+
+  .sibling:hover .sibling__title {
+    opacity: 0.6;
+  }
+
+  @media (max-width: 960px) {
+    .article__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .article__aside {
+      position: static;
+      padding-top: 28px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .facts {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 16px 32px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .next {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .sibling--next {
+      grid-column: 1;
+      align-items: flex-start;
+      text-align: left;
+      border-top: 1px solid var(--rule);
+    }
   }
 </style>
 

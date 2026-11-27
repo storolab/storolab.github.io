@@ -4,9 +4,9 @@ const KEY = 'theme';
 
 export function getTheme(): Theme {
   try {
-    return localStorage.getItem(KEY) === 'light' ? 'light' : 'dark';
+    return localStorage.getItem(KEY) === 'dark' ? 'dark' : 'light';
   } catch {
-    return 'dark';
+    return 'light';
   }
 }
 
@@ -14,7 +14,7 @@ function apply(theme: Theme): void {
   document.documentElement.dataset.theme = theme;
   document
     .querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')
-    .forEach((m) => m.setAttribute('content', theme === 'dark' ? '#0b0d12' : '#ffffff'));
+    .forEach((m) => m.setAttribute('content', theme === 'dark' ? '#121211' : '#f2f1ee'));
   const label = theme === 'dark' ? 'Helles Design einschalten' : 'Dunkles Design einschalten';
   document.querySelectorAll<HTMLElement>('[data-theme-toggle]').forEach((btn) => {
     btn.setAttribute('aria-label', label);

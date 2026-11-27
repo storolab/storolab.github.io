@@ -8,7 +8,7 @@ const configured = CONTACT.web3formsKey.length > 0;
 <BaseLayout title="Kontakt" description={`Nachricht an ${SITE.author} senden.`}>
   <div class="container page contact">
     <div class="page-hero contact__intro">
-      <h1 class="page-title">Kontakt.</h1>
+      <h1 class="page-title">Kontakt</h1>
       <p class="page-lead">Fragen, Ideen oder ein Fehler in einem Beitrag? Schreib mir.</p>
       {
         !configured && (
@@ -56,26 +56,28 @@ const configured = CONTACT.web3formsKey.length > 0;
 <style>
   .contact__notice {
     display: inline-block;
-    margin: 24px 0 0;
-    padding: 10px 18px;
-    border-radius: 980px;
-    background: var(--ink-2);
+    margin: 28px 0 0;
+    padding: 10px 14px;
+    border: 1px solid var(--rule);
     color: var(--text-2);
-    font-size: 14px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
   }
 
   .contact__form {
     display: flex;
     flex-direction: column;
-    gap: 22px;
-    max-width: 680px;
-    margin: 0 auto;
+    gap: 32px;
+    max-width: 760px;
   }
 
   .contact__row {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 22px;
+    gap: 32px;
   }
 
   .contact__hp {
@@ -87,8 +89,7 @@ const configured = CONTACT.web3formsKey.length > 0;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: center;
-    gap: 12px 20px;
+    gap: 12px 24px;
     margin-top: 8px;
   }
 
@@ -104,11 +105,11 @@ const configured = CONTACT.web3formsKey.length > 0;
   }
 
   .contact__status[data-type='ok'] {
-    color: var(--ch-green);
+    color: var(--ok);
   }
 
   .contact__status[data-type='error'] {
-    color: var(--ch-red);
+    color: var(--error);
   }
 
   @media (max-width: 560px) {

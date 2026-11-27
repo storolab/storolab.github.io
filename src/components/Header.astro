@@ -4,17 +4,20 @@ import Icon from './Icon.astro';
 
 interface Props {
   progress?: boolean;
-  /** Themenfarbe für den Lesefortschritt */
+  /** Kategorie-Farbe (im aktuellen Design nicht mehr genutzt) */
   color?: string | undefined;
 }
-const { progress = false, color } = Astro.props;
+const { progress = false } = Astro.props;
 const path = Astro.url.pathname;
 const isActive = (href: string) => path.startsWith(href);
 ---
 
-<header class="header" data-header data-color={color}>
+<header class="header" data-header>
   <div class="header__inner container">
-    <a href="/" class="brand" aria-label={`${SITE.title}, zur Startseite`}>{SITE.title}</a>
+    <a href="/" class="brand" aria-label={`${SITE.title}, zur Startseite`}>
+      <span class="brand__name">{SITE.title}</span>
+      <span class="brand__sub">M365, KI und IT-Betrieb</span>
+    </a>
 
     <nav class="nav" aria-label="Hauptnavigation">
       <ul>
@@ -32,13 +35,20 @@ const isActive = (href: string) => path.startsWith(href);
 
     <div class="header__tools">
       <button type="button" class="icon-btn" data-search-open aria-label="Suche öffnen">
-        <Icon name="search" size={16} stroke={1.8} />
+        <Icon name="search" size={15} stroke={1.6} />
       </button>
       <button type="button" class="icon-btn" data-theme-toggle aria-label="Design umschalten">
-        <span class="theme-ico theme-ico--sun"><Icon name="sun" size={16} stroke={1.8} /></span>
-        <span class="theme-ico theme-ico--moon"><Icon name="moon" size={16} stroke={1.8} /></span>
+        <span class="theme-ico theme-ico--sun"><Icon name="sun" size={15} stroke={1.6} /></span>
+        <span class="theme-ico theme-ico--moon"><Icon name="moon" size={15} stroke={1.6} /></span>
       </button>
-      <button type="button" class="icon-btn menu-btn" data-menu-toggle aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobile-nav">
+      <button
+        type="button"
+        class="icon-btn menu-btn"
+        data-menu-toggle
+        aria-label="Menü öffnen"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+      >
         <span class="menu-btn__bars" aria-hidden="true"></span>
       </button>
     </div>
@@ -67,65 +77,81 @@ const isActive = (href: string) => path.startsWith(href);
     top: 0;
     z-index: 100;
     height: var(--header-h);
-    background: color-mix(in srgb, var(--ink-2) 80%, transparent);
-    -webkit-backdrop-filter: saturate(180%) blur(20px);
-    backdrop-filter: saturate(180%) blur(20px);
+    background: color-mix(in srgb, var(--ink) 88%, transparent);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
     view-transition-name: header;
-  }
-
-  :global(:root[data-theme='light']) .header {
-    background: rgb(255 255 255 / 0.8);
-    box-shadow: 0 1px 0 var(--rule);
   }
 
   .header__inner {
     display: flex;
     align-items: center;
+    gap: 32px;
     height: 100%;
   }
 
   .brand {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
     color: var(--text);
-    font-size: 19px;
+    font-size: 11px;
     font-weight: 600;
-    letter-spacing: -0.02em;
+    line-height: 1.3;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
     text-decoration: none;
   }
 
-  .brand:hover {
-    text-decoration: none;
+  .brand__sub {
+    color: var(--text-3);
+    font-weight: 500;
   }
 
   .nav {
-    flex: 1;
+    margin-left: auto;
   }
 
   .nav ul {
     display: flex;
-    justify-content: center;
-    gap: clamp(18px, 3vw, 36px);
+    gap: clamp(18px, 2.4vw, 32px);
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
   .nav a {
-    color: color-mix(in srgb, var(--text) 80%, transparent);
-    font-size: 12.5px;
-    letter-spacing: -0.01em;
+    position: relative;
+    color: var(--text);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
     text-decoration: none;
-    transition: color 0.2s;
   }
 
-  .nav a:hover,
-  .nav a[aria-current='page'] {
-    color: var(--text);
+  .nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s var(--ease-out);
+  }
+
+  .nav a:hover::after,
+  .nav a[aria-current='page']::after {
+    transform: scaleX(1);
   }
 
   .header__tools {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 2px;
   }
 
   .icon-btn {
@@ -135,15 +161,15 @@ const isActive = (href: string) => path.startsWith(href);
     height: 34px;
     padding: 0;
     border: 0;
-    border-radius: 50%;
     background: transparent;
-    color: color-mix(in srgb, var(--text) 80%, transparent);
+    color: var(--text);
     cursor: pointer;
-    transition: color 0.2s;
+    opacity: 0.75;
+    transition: opacity 0.2s;
   }
 
   .icon-btn:hover {
-    color: var(--text);
+    opacity: 1;
   }
 
   .theme-ico {
@@ -163,9 +189,8 @@ const isActive = (href: string) => path.startsWith(href);
   .menu-btn__bars::before,
   .menu-btn__bars::after {
     display: block;
-    width: 16px;
-    height: 1.5px;
-    border-radius: 2px;
+    width: 18px;
+    height: 1px;
     background: currentColor;
     transition:
       transform 0.2s var(--ease-out),
@@ -212,17 +237,21 @@ const isActive = (href: string) => path.startsWith(href);
     display: flex;
     flex-direction: column;
     margin: 0 auto;
-    padding-block: 12px 24px;
+    padding-block: 8px 28px;
     list-style: none;
+  }
+
+  .mobile-nav li + li {
+    border-top: 1px solid var(--rule);
   }
 
   .mobile-nav a {
     display: block;
-    padding: 10px 0;
+    padding: 14px 0;
     color: var(--text);
-    font-size: 28px;
-    font-weight: 600;
-    letter-spacing: -0.02em;
+    font-size: 32px;
+    font-weight: 300;
+    letter-spacing: -0.03em;
     text-decoration: none;
   }
 
@@ -230,14 +259,14 @@ const isActive = (href: string) => path.startsWith(href);
     position: absolute;
     left: 0;
     bottom: 0;
-    height: 2px;
+    height: 1px;
     width: 100%;
     transform-origin: left;
     transform: scaleX(var(--p, 0));
-    background: var(--ch, var(--link));
+    background: var(--text);
   }
 
-  @media (max-width: 760px) {
+  @media (max-width: 800px) {
     .nav {
       display: none;
     }

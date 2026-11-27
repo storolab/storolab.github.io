@@ -3,107 +3,181 @@ import { formatDate, getCategory, postUrl, readingTime, type Post } from '../lib
 
 interface Props {
   post: Post;
+  /** laufende Nummer in einer Liste (1-basiert) */
+  index?: number | undefined;
   hideCategory?: boolean;
-  /** grosse Kachel über die volle Breite */
+  /** grosser Eintrag für den neusten Beitrag */
   large?: boolean;
 }
 
-const { post, hideCategory = false, large = false } = Astro.props;
+const { post, index, hideCategory = false, large = false } = Astro.props;
 const cat = getCategory(post.data.category);
+const nr = index !== undefined ? String(index).padStart(2, '0') : undefined;
+const minutes = readingTime(post.body);
 ---
 
-<article class:list={['tile', { 'tile--large': large }]} data-color={cat.color}>
-  <a href={postUrl(post)} class="tile__link">
-    {
-      !hideCategory && (
-        <span class="channel">
-          {cat.label}
-          {post.data.draft && ' · Entwurf'}
+{
+  large ? (
+    <article class="feature">
+      <ul class="label-row label feature__meta">
+        <li>Neuster Beitrag</li>
+        <li>
+          <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+        </li>
+        <li>{cat.label}</li>
+        <li>{minutes} Min.</li>
+      </ul>
+      <h3 class="feature__title">
+        <a href={postUrl(post)}>{post.data.title}</a>
+      </h3>
+      <p class="feature__desc">{post.data.description}</p>
+      <a href={postUrl(post)} class="more" aria-hidden="true" tabindex="-1">
+        Lesen
+      </a>
+    </article>
+  ) : (
+    <li class="row">
+      <a href={postUrl(post)} class="row__link">
+        {nr && <span class="row__nr label">{nr}</span>}
+        <span class="row__main">
+          <span class="row__title">{post.data.title}</span>
+          <span class="row__desc">{post.data.description}</span>
         </span>
-      )
-    }
-    <h3 class="tile__title">{post.data.title}</h3>
-    <p class="tile__desc">{post.data.description}</p>
-    <p class="tile__meta">
-      <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
-      <span>{readingTime(post.body)} Min. Lesezeit</span>
-    </p>
-  </a>
-</article>
+        <span class="row__meta label">
+          <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+          <span class="row__tags">
+            {!hideCategory && <span>{cat.label}</span>}
+            <span>{minutes} Min.</span>
+            {post.data.draft && <span>Entwurf</span>}
+          </span>
+        </span>
+      </a>
+    </li>
+  )
+}
 
 <style>
-  .tile {
-    border-radius: var(--radius-l);
-    background: var(--ink-2);
-    transition: transform 0.3s var(--ease-out);
+  /* ---------- Zeile ---------- */
+  .row {
+    border-top: 1px solid var(--rule);
   }
 
-  .tile:hover {
-    transform: scale(1.012);
-  }
-
-  .tile__link {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    height: 100%;
-    padding: 30px 28px 26px;
+  .row__link {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr) 190px;
+    align-items: baseline;
+    gap: 8px 24px;
+    padding: clamp(24px, 3vw, 36px) 0;
     color: inherit;
     text-decoration: none;
   }
 
-  .tile__link:hover {
-    text-decoration: none;
+  .row__main {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    grid-column: 2;
   }
 
-  .tile__title {
-    margin: 2px 0 0;
-    font-size: 21px;
-    line-height: 1.24;
-    letter-spacing: -0.012em;
+  .row__title {
+    font-size: clamp(22px, 2.4vw, 30px);
+    font-weight: 300;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+    transition: opacity 0.2s;
   }
 
-  .tile__desc {
-    margin: 0;
+  .row__desc {
+    max-width: 62ch;
     color: var(--text-2);
     font-size: 15px;
-    line-height: 1.47;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+    font-weight: 300;
+    line-height: 1.6;
   }
 
-  .tile__meta {
+  .row__meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    text-align: right;
+  }
+
+  .row__tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px 14px;
-    margin: auto 0 0;
-    padding-top: 16px;
-    color: var(--text-3);
-    font-size: 12px;
+    justify-content: flex-end;
+    gap: 2px 14px;
   }
 
-  .tile--large .tile__link {
-    padding: clamp(32px, 5vw, 56px);
-    align-items: center;
-    text-align: center;
+  .row__meta time,
+  .row__tags > span {
+    white-space: nowrap;
   }
 
-  .tile--large .tile__title {
-    max-width: 22ch;
-    font-size: clamp(28px, 3.6vw, 40px);
-    line-height: 1.1;
-    letter-spacing: -0.02em;
+  .row__link:hover .row__title {
+    opacity: 0.6;
   }
 
-  .tile--large .tile__desc {
-    max-width: 56ch;
-    font-size: clamp(17px, 1.8vw, 19px);
+  /* ---------- Neuster Beitrag ---------- */
+  .feature {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
   }
 
-  .tile--large .tile__meta {
-    justify-content: center;
+  .feature__title {
+    margin: 24px 0 0;
+    max-width: 20ch;
+    font-size: clamp(38px, 5.4vw, 72px);
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+  }
+
+  .feature__title a {
+    color: inherit;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+
+  .feature__title a:hover {
+    opacity: 0.6;
+  }
+
+  .feature__desc {
+    margin: 24px 0 28px;
+    max-width: 52ch;
+    color: var(--text-2);
+    font-size: clamp(16px, 1.5vw, 19px);
+    font-weight: 300;
+  }
+
+  @media (max-width: 760px) {
+    .row__link {
+      grid-template-columns: 40px minmax(0, 1fr);
+    }
+
+    .row__meta {
+      grid-column: 2;
+      grid-row: 1;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 2px 14px;
+      align-items: baseline;
+      text-align: left;
+    }
+
+    .row__tags {
+      justify-content: flex-start;
+    }
+
+    .row__main {
+      grid-row: 2;
+    }
+
+    .row__nr {
+      grid-row: 1 / span 2;
+    }
   }
 </style>

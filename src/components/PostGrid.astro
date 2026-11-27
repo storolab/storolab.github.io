@@ -5,32 +5,29 @@ import PostCard from './PostCard.astro';
 interface Props {
   posts: Post[];
   hideCategory?: boolean;
+  /** Nummer des ersten Eintrags (für Seite 2 ff.) */
+  start?: number;
 }
-const { posts, hideCategory = false } = Astro.props;
+const { posts, hideCategory = false, start = 1 } = Astro.props;
 ---
 
 {
   posts.length > 0 ? (
-    <div class="grid">
-      {posts.map((p) => (
-        <PostCard post={p} hideCategory={hideCategory} />
+    <ol class="rows">
+      {posts.map((p, i) => (
+        <PostCard post={p} index={start + i} hideCategory={hideCategory} />
       ))}
-    </div>
+    </ol>
   ) : (
     <p class="empty">Zu diesem Thema gibt es noch keine Beiträge. Neue Beiträge erscheinen auch im RSS-Feed.</p>
   )
 }
 
 <style>
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
-    gap: 20px;
-  }
-
   .empty {
     padding: 32px 0;
+    border-top: 1px solid var(--rule);
     color: var(--text-2);
-    text-align: center;
+    font-weight: 300;
   }
 </style>

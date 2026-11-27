@@ -7,24 +7,27 @@ const analytics = ANALYTICS.provider !== null && ANALYTICS.src !== '';
 
 <footer class="footer">
   <div class="container">
-    <p class="footer__note">
-      {SITE.title} ist ein privater Blog. Beiträge geben persönliche Erfahrungen wieder, Kunden werden nicht genannt. Keine
-      Cookies, kein Tracking.
-    </p>
+    <div class="footer__top">
+      <div class="footer__about">
+        <p class="footer__brand">{SITE.title}</p>
+        <p class="footer__note">
+          Ein privater Blog über Microsoft 365, KI und IT-Betrieb. Kunden werden nicht genannt. Keine Cookies, kein
+          Tracking.
+        </p>
+      </div>
 
-    <div class="footer__cols">
-      <nav aria-label="Seiten">
-        <h2>Entdecken</h2>
+      <nav aria-label="Seiten" class="footer__col">
+        <h2 class="label">Seiten</h2>
         {NAV.map((n) => <a href={n.href}>{n.label}</a>)}
       </nav>
-      <nav aria-label="Folgen">
-        <h2>Folgen</h2>
+      <nav aria-label="Folgen" class="footer__col">
+        <h2 class="label">Folgen</h2>
         <a href="/rss.xml">RSS-Feed</a>
         <a href={SOCIAL.linkedin} rel="me noopener" target="_blank">LinkedIn</a>
         <a href={SOCIAL.github} rel="me noopener" target="_blank">GitHub</a>
       </nav>
-      <nav aria-label="Rechtliches">
-        <h2>Rechtliches</h2>
+      <nav aria-label="Rechtliches" class="footer__col">
+        <h2 class="label">Rechtliches</h2>
         <a href="/impressum/">Impressum</a>
         <a href="/datenschutz/">Datenschutz</a>
         {
@@ -37,67 +40,77 @@ const analytics = ANALYTICS.provider !== null && ANALYTICS.src !== '';
       </nav>
     </div>
 
-    <p class="footer__base">Copyright © {year} {SITE.title}. Alle Rechte vorbehalten.</p>
+    <p class="footer__base label">© {year} {SITE.title}</p>
   </div>
 </footer>
 
 <style>
   .footer {
     margin-top: auto;
-    padding-block: 20px 24px;
-    background: var(--ink-2);
-    color: var(--text-3);
-    font-size: 12px;
-    line-height: 1.4;
-    letter-spacing: -0.01em;
+    padding-block: clamp(48px, 6vw, 72px) 28px;
+    border-top: 1px solid var(--rule);
+    font-size: 15px;
   }
 
-  :global(:root[data-theme='dark']) .footer {
-    background: #161617;
+  .footer__top {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
+    gap: 40px;
+  }
+
+  .footer__brand {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 300;
+    letter-spacing: -0.03em;
   }
 
   .footer__note {
-    margin: 0;
-    padding-bottom: 16px;
-    border-bottom: 1px solid var(--rule);
+    margin: 12px 0 0;
+    max-width: 38ch;
+    color: var(--text-2);
+    font-size: 14px;
+    font-weight: 300;
   }
 
-  .footer__cols {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 24px;
-    padding-block: 20px;
-    border-bottom: 1px solid var(--rule);
-  }
-
-  .footer__cols nav {
+  .footer__col {
     display: flex;
     flex-direction: column;
     gap: 8px;
   }
 
-  .footer__cols h2 {
-    margin: 0 0 2px;
-    color: var(--text);
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
+  .footer__col h2 {
+    margin: 0 0 6px;
   }
 
-  .footer__cols a {
-    color: var(--text-2);
+  .footer__col a {
+    color: var(--text);
+    font-weight: 300;
+    width: fit-content;
   }
 
-  .footer__cols a:hover {
-    color: var(--text);
+  .footer__col a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
   }
 
   .footer__base {
-    margin: 16px 0 0;
+    margin: clamp(40px, 6vw, 72px) 0 0;
   }
 
-  @media (max-width: 560px) {
-    .footer__cols {
+  @media (max-width: 860px) {
+    .footer__top {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .footer__about {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .footer__top {
       grid-template-columns: 1fr 1fr;
     }
   }

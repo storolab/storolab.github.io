@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Icon from '../../components/Icon.astro';
 import { CATEGORIES } from '../../config';
 import { getPosts, postUrl } from '../../lib/posts';
 
@@ -9,22 +8,34 @@ const topics = CATEGORIES.map((c) => {
   const items = posts.filter((p) => p.data.category === c.slug);
   return { ...c, count: items.length, latest: items.slice(0, 3) };
 });
+const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
 <BaseLayout title="Themen" description="Alle Themen im Überblick.">
   <div class="container page">
     <header class="page-hero">
-      <h1 class="page-title">Themen.</h1>
+      <h1 class="page-title">Themen</h1>
+      <ul class="label-row label page-meta">
+        <li>{CATEGORIES.length} Themen</li>
+        <li>{posts.length} Beiträge</li>
+      </ul>
       <p class="page-lead">Alle Beiträge, nach Thema geordnet.</p>
     </header>
 
-    <ul class="topics">
+    <ul class="rows">
       {
-        topics.map((t) => (
-          <li class="topic" data-color={t.color}>
-            <Icon name={t.icon} size={36} stroke={1.6} class="topic__icon" />
-            <h2 class="topic__name">{t.label}</h2>
-            <p class="topic__desc">{t.description}</p>
+        topics.map((t, i) => (
+          <li class="topic">
+            <span class="label">{pad(i + 1)}</span>
+            <div class="topic__head">
+              <h2 class="topic__name">
+                <a href={`/kategorien/${t.slug}/`}>{t.label}</a>
+              </h2>
+              <p class="topic__desc">{t.description}</p>
+              <a href={`/kategorien/${t.slug}/`} class="more">
+                {t.count} {t.count === 1 ? 'Beitrag' : 'Beiträge'}
+              </a>
+            </div>
             {t.latest.length > 0 ? (
               <ul class="topic__posts">
                 {t.latest.map((p) => (
@@ -36,9 +47,6 @@ const topics = CATEGORIES.map((c) => {
             ) : (
               <p class="topic__empty">Noch keine Beiträge.</p>
             )}
-            <a href={`/kategorien/${t.slug}/`} class="more topic__more">
-              Alle {t.count} {t.count === 1 ? 'Beitrag' : 'Beiträge'} ansehen
-            </a>
           </li>
         ))
       }
@@ -47,46 +55,44 @@ const topics = CATEGORIES.map((c) => {
 </BaseLayout>
 
 <style>
-  .topics {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
   .topic {
-    display: flex;
-    flex-direction: column;
-    padding: clamp(28px, 4vw, 40px);
-    border-radius: var(--radius-l);
-    background: var(--ink-2);
-  }
-
-  .topic :global(.topic__icon) {
-    color: var(--ch);
-    margin-bottom: 16px;
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 16px 24px;
+    padding: clamp(28px, 4vw, 48px) 0;
+    border-top: 1px solid var(--rule);
   }
 
   .topic__name {
     margin: 0;
-    font-size: 28px;
-    line-height: 1.14;
+    font-size: clamp(30px, 3.6vw, 48px);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+  }
+
+  .topic__name a {
+    color: inherit;
+    transition: opacity 0.2s;
+  }
+
+  .topic__name a:hover {
+    opacity: 0.6;
   }
 
   .topic__desc {
-    margin: 8px 0 20px;
+    margin: 12px 0 20px;
+    max-width: 36ch;
     color: var(--text-2);
+    font-weight: 300;
   }
 
   .topic__posts {
-    margin: 0 0 20px;
+    margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .topic__posts li {
+  .topic__posts li + li {
     border-top: 1px solid var(--rule);
   }
 
@@ -94,29 +100,35 @@ const topics = CATEGORIES.map((c) => {
     display: block;
     padding: 12px 0;
     color: var(--text);
-    font-size: 15px;
+    font-size: 17px;
+    font-weight: 300;
+    line-height: 1.4;
+  }
+
+  .topic__posts li:first-child a {
+    padding-top: 0;
   }
 
   .topic__posts a:hover {
-    color: var(--link);
-    text-decoration: none;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
   }
 
   .topic__empty {
-    margin: 0 0 20px;
-    padding-top: 12px;
-    border-top: 1px solid var(--rule);
+    margin: 0;
     color: var(--text-3);
-    font-size: 15px;
+    font-weight: 300;
   }
 
-  .topic__more {
-    margin-top: auto;
-  }
+  @media (max-width: 860px) {
+    .topic {
+      grid-template-columns: 40px minmax(0, 1fr);
+    }
 
-  @media (max-width: 760px) {
-    .topics {
-      grid-template-columns: minmax(0, 1fr);
+    .topic__posts,
+    .topic__empty {
+      grid-column: 2;
     }
   }
 </style>

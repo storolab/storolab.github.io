@@ -1,5 +1,5 @@
 ---
-import '@fontsource-variable/inter';
+import '@fontsource-variable/manrope';
 import '../styles/global.css';
 import { SITE } from '../config';
 import Header from '../components/Header.astro';
@@ -38,7 +38,7 @@ const ogImage = new URL(image, Astro.site);
 ---
 
 <!doctype html>
-<html lang={SITE.lang} data-theme="dark">
+<html lang={SITE.lang} data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -47,14 +47,14 @@ const ogImage = new URL(image, Astro.site);
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
 
-    <!-- Gewähltes Design vor dem ersten Rendern setzen (Standard: dunkel) -->
+    <!-- Gewähltes Design vor dem ersten Rendern setzen (Standard: hell) -->
     <script is:inline>
       try {
-        if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';
+        if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
       } catch (e) {}
     </script>
 
-    <meta name="theme-color" content="#0b0d12" />
+    <meta name="theme-color" content="#f2f1ee" />
     <meta name="author" content={SITE.author} />
     <meta name="generator" content={Astro.generator} />
     <meta name="referrer" content="strict-origin-when-cross-origin" />

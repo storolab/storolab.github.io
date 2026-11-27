@@ -6,24 +6,25 @@ interface Props {
   last: number;
 }
 const { prev, next, current, last } = Astro.props;
+const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
 {
   last > 1 && (
     <nav class="pager" aria-label="Seiten">
       {prev ? (
-        <a class="more" href={prev} rel="prev">
-          Neuere Beiträge
+        <a class="more more--back" href={prev} rel="prev">
+          Neuere
         </a>
       ) : (
         <span />
       )}
-      <span class="pager__info">
-        Seite {current} von {last}
+      <span class="label">
+        {pad(current)} / {pad(last)}
       </span>
       {next ? (
         <a class="more" href={next} rel="next">
-          Ältere Beiträge
+          Ältere
         </a>
       ) : (
         <span />
@@ -37,15 +38,22 @@ const { prev, next, current, last } = Astro.props;
     display: grid;
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    margin-top: 40px;
+    margin-top: 48px;
   }
 
   .pager > :last-child {
     justify-self: end;
   }
 
-  .pager__info {
-    font-size: 14px;
-    color: var(--text-3);
+  .more--back {
+    flex-direction: row-reverse;
+  }
+
+  .more--back::after {
+    content: '←';
+  }
+
+  .more--back:hover::after {
+    translate: -4px 0;
   }
 </style>

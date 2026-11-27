@@ -13,28 +13,35 @@ export const getStaticPaths = (async ({ paginate }: { paginate: PaginateFunction
 }) satisfies GetStaticPaths;
 
 const { page, all } = Astro.props as {
-  page: { data: Post[]; currentPage: number; lastPage: number; url: { prev?: string; next?: string } };
+  page: { data: Post[]; start: number; currentPage: number; lastPage: number; url: { prev?: string; next?: string } };
   all: Post[];
 };
 const title = page.currentPage > 1 ? `Blog, Seite ${page.currentPage}` : 'Blog';
+const years = all.map((p) => p.data.pubDate.getFullYear());
+const range = years.length ? (Math.min(...years) === Math.max(...years) ? `${Math.max(...years)}` : `${Math.min(...years)} bis ${Math.max(...years)}`) : '';
 ---
 
 <BaseLayout title={title} description={`Alle Beiträge auf ${SITE.title}.`}>
   <div class="container page">
     <header class="page-hero">
-      <h1 class="page-title">Blog.</h1>
-      <p class="page-lead">Alle Beiträge, die neuesten zuerst.</p>
+      <h1 class="page-title">Blog</h1>
+      <ul class="label-row label page-meta">
+        <li>{all.length} Beiträge</li>
+        {range && <li>{range}</li>}
+        <li>M365, KI, Betrieb</li>
+      </ul>
+      <p class="page-lead">Leitfäden, Fehlersuchen und Erfahrungen aus dem IT-Alltag. Die neusten zuerst.</p>
     </header>
     <div class="list-filter">
       <CategoryFilter posts={all} active="all" />
     </div>
-    <PostGrid posts={page.data} />
+    <PostGrid posts={page.data} start={page.start + 1} />
     <Pagination prev={page.url.prev} next={page.url.next} current={page.currentPage} last={page.lastPage} />
   </div>
 </BaseLayout>
 
 <style>
   .list-filter {
-    margin-bottom: 40px;
+    margin-bottom: 24px;
   }
 </style>
